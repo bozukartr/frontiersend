@@ -21,7 +21,7 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
 - **İki dil**: Türkçe ve İngilizce. Arayüz dili tarayıcıdan, `?lang=` parametresinden ya da sağ üstteki
   düğmeden seçilir ve hatırlanır. Arama her iki dilde de çalışır: Türkçe arayüzde İngilizce soru da bulunur.
 - **Tüm konular**: kategorilere göre bütün başlıklar (`#/topics`); altında “Oyun verisi” bölümü.
-- **Veri sayfaları**: 119 eşya, 9 silah, 7 at cinsi, 17 hayvan, 13 kasaba, 25 önemli yer ve 40 başarım için
+- **Veri sayfaları**: 155 eşya, 9 silah, 7 at cinsi, 17 hayvan, 13 kasaba, 25 önemli yer ve 44 başarım için
   kısa bir giriş cümlesi ve bir bilgi tablosu: fiyatı, satıldığı yerler, nasıl bulunduğu (av, balık, toplama,
   tarif, iş, sandık), satınca kabaca ne getirdiği ve en iyi alıcıları, etkisi, hangi tariflerde kullanıldığı,
   hayvanın canı ve yaşadığı yerler, atın hızı ve dayanıklılığı, kasabanın binaları… “kinin nerede satılır”,
@@ -37,6 +37,16 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
   harita odaklıyken S tuşu) bütün keşif noktalarını açar; seçim tarayıcıda hatırlanır. "Haritada göster" ile
   gelinen yer spoiler kapalıyken de görünür; birden çok noktaya bağlı sayfalarda (yol hikâyeleri, mezarlıklar)
   hepsi vurgulanır.
+- **Her alanda SPOILER**: oyunun sürprizini açan bilgi her sayfada kapalı gelir; **SPOILER** düğmesine basınca
+  açılır, yeniden basınca (bölümlerde **Gizle**) kapanır. Kapalıyken metin bulanıktır, ekran okuyucudan gizlidir
+  ve içindeki bağlantılara tıklanmaz; sayfa yenilenince yine kapalıdır. Arama sonuçlarının özetleri gizli metni
+  göstermez (▒▒▒), ama gizli metin yine aranır. Kapalı gelenler:
+  - eşya sayfalarında gizli kaynaklar: sandıklar, efsaneler ve Ashcombe yadigârlarının yerleri (avlanma, balık,
+    toplama, tarif, iş gibi sıradan kaynaklar açık);
+  - önemli yer sayfalarında yerin içindekiler (sandık ve satılanlar);
+  - Efsaneler makalesinde her efsanenin adı, yöresi ve vakti; Hazine makalesinde koleksiyon eşyalarının yeri;
+    Keşif makalesinde önemli yerlerin listesi; Kulüp makalesinde koleksiyoncu Cornelius Ashcombe;
+  - Tüm konular sayfasında önemli yerlerin ve Ashcombe yadigârlarının listesi.
 - Hikâye bölümleri yoktur; metinler oyunun kurallarına dayanır ama oyundan birebir alınmamış, sadeleştirilmiştir.
 
 ## Dünya haritası nasıl üretilir?
@@ -152,7 +162,11 @@ Her makale `assets/data/articles-*.js` dosyalarından birinde bir nesnedir:
 }
 ```
 
-- Metinde `**kalın**`, `[[E]]` (tuş simgesi) ve `[metin](#/a/konu)` (bağlantı) kullanılabilir; HTML yazılmaz.
+- Metinde `**kalın**`, `[[E]]` (tuş simgesi), `[metin](#/a/konu)` (bağlantı) ve `||spoiler||` kullanılabilir;
+  HTML yazılmaz. `||…||` arasındaki metin (bağlantı ve kalın yazı dahil) SPOILER düğmesinin arkasında kapalı gelir.
+  Bir bölümün tamamı için makaleye `spoil: ['tips']` yazılır (`lead`, `steps`, `tips`; veri sayfalarında
+  `facts`): o bölüm tek bir SPOILER düğmesiyle kapanır. Oyunun sürprizini açan her bilgi (yer, gizli kaynak,
+  efsane, hikâye ayrıntısı) böyle işaretlenir; `tests/search.test.js` işaretlerin çift olduğunu denetler.
   Kalın yazılan bir eşya, silah, at, hayvan, kasaba ya da yer adı kendi veri sayfasına bağlanır; başarım adları
   yalnız “başarım” geçen cümlede bağlanır.
 - `tags` kavram sözlüğündeki kimliklerdir (`assets/data/concepts.js`). Yeni bir eş anlamlı ya da yeni bir

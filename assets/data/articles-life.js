@@ -249,13 +249,13 @@
           'Aranırken, maskeliyken ya da kirliyken (temizlik 30’un altında) içeri alınmazsın.',
           'Okuma odasında günün gazetesi okunur; üyelerin konuştuğu bilinmeyen bir yer haritanda işaretlenir.',
           'Barda puro, konyak, şampanya, istiridye ve peynir satılır.',
-          'Okuma odasında, şöminenin karşısındaki koltukta **Cornelius Ashcombe** oturur: ailesinin on yadigârını getirene **$20.000** öder. Yanında teslim edilmemiş bir yadigâr taşıyorsan üye olmasan da içeri alınırsın.',
+          '||Okuma odasında, şöminenin karşısındaki koltukta **Cornelius Ashcombe** oturur: ailesinin on yadigârını getirene **$20.000** öder. Yanında teslim edilmemiş bir yadigâr taşıyorsan üye olmasan da içeri alınırsın.||',
         ],
         en: [
           'You are turned away while wanted, masked or dirty (cleanliness below 30).',
           'In the reading room you can read the day’s paper, and an unknown place the members mention gets marked on your map.',
           'The bar sells cigars, cognac, champagne, oysters and cheese.',
-          '**Cornelius Ashcombe** sits in the armchair facing the reading-room fireplace: he pays **$20,000** to whoever brings back his family’s ten heirlooms. If you carry an heirloom you haven’t handed over, you are let in even without a membership.',
+          '||**Cornelius Ashcombe** sits in the armchair facing the reading-room fireplace: he pays **$20,000** to whoever brings back his family’s ten heirlooms. If you carry an heirloom you haven’t handed over, you are let in even without a membership.||',
         ],
       },
       tips: {

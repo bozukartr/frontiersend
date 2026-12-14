@@ -135,7 +135,7 @@
       rel: ['cooking', 'money', 'achievements'],
     },
     {
-      id: 'legends', cat: 'nature', tags: ['legend'],
+      id: 'legends', cat: 'nature', tags: ['legend'], spoil: ['tips'],   // her efsanenin adı, yöresi ve vakti: SPOILER düğmesinin arkasında
       title: { tr: 'Efsaneler: nadir av ve balıklar', en: 'Legends of the wild' },
       chip: { tr: 'Efsaneler', en: 'Legends' },
       q: {
@@ -301,8 +301,8 @@
         ],
       },
       tips: {
-        tr: ['Dinozor kemikleri Kemik Vadisi’nde, göktaşı parçası Göktaşı Krateri’nde bulunur.'],
-        en: ['Dinosaur bones are found in the Valley of Bones, meteorite fragments at the Meteor Crater.'],
+        tr: ['||Dinozor kemikleri Kemik Vadisi’nde, göktaşı parçası Göktaşı Krateri’nde bulunur.||'],
+        en: ['||Dinosaur bones are found in the Valley of Bones, meteorite fragments at the Meteor Crater.||'],
       },
       rel: ['explore', 'bounty', 'trade'],
     },
@@ -315,8 +315,8 @@
         en: ['what places can I discover', 'landmarks', 'where are the hot springs', 'lighthouse', 'how to reveal the map'],
       },
       a: {
-        tr: 'Dünyada 25 önemli yer vardır: göktaşı krateri, bin yıllık sekoya, misyon harabesi, hayalet kasaba, terk edilmiş maden, sıcak kaynaklar, kemik vadisi, karaya oturmuş gemi ve daha fazlası. Gezdikçe harita açılır.',
-        en: 'The world has 25 landmarks: a meteor crater, an ancient sequoia, mission ruins, a ghost town, an abandoned mine, hot springs, a valley of bones, a beached ship and more. The map fills in as you travel.',
+        tr: 'Dünyada 25 önemli yer vardır: ||göktaşı krateri, bin yıllık sekoya, misyon harabesi, hayalet kasaba, terk edilmiş maden, sıcak kaynaklar, kemik vadisi, karaya oturmuş gemi ve daha fazlası.|| Gezdikçe harita açılır.',
+        en: 'The world has 25 landmarks: ||a meteor crater, an ancient sequoia, mission ruins, a ghost town, an abandoned mine, hot springs, a valley of bones, a beached ship and more.|| The map fills in as you travel.',
       },
       steps: {
         tr: [

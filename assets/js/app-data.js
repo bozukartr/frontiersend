@@ -68,6 +68,8 @@
         showOnMap: 'Haritada göster',
         mapNote: (seed, px, v) => `Örnek dünya (tohum ${seed}), en yakın görünümde ${px.toLocaleString('tr-TR')} × ${px.toLocaleString('tr-TR')} piksel · oyun sürümü ${v}`,
         mapUi: { label: 'Dünya haritası', zoomIn: 'Yakınlaştır', zoomOut: 'Uzaklaştır', fit: 'Tamamını göster', full: 'Tam ekran', spoiler: 'SPOILER', spoilerOff: 'Keşif noktalarını göster', spoilerOn: 'Keşif noktaları açık' },
+        // her alandaki SPOILER düğmesi (oyunun sürprizini açan bilgi: gizli kaynaklar, yerler, efsaneler)
+        spoil: { show: 'Göster', hide: 'Gizle', hint: 'Oyunun sürprizlerini açar' },
       },
       en: {
         htmlTitle: 'Frontier’s End Wiki',
@@ -106,6 +108,7 @@
         showOnMap: 'Show on the map',
         mapNote: (seed, px, v) => `Example world (seed ${seed}), ${px.toLocaleString('en-US')} × ${px.toLocaleString('en-US')} pixels at the closest zoom · game version ${v}`,
         mapUi: { label: 'World map', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Show all', full: 'Full screen', spoiler: 'SPOILER', spoilerOff: 'Reveal points of interest', spoilerOn: 'Points of interest shown' },
+        spoil: { show: 'Show', hide: 'Hide', hint: 'Reveals the game’s surprises' },
       },
     },
   };

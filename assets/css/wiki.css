@@ -323,3 +323,38 @@ a.ent:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .wm-thumb img { display: block; width: 100%; height: auto; }
 @media (max-width: 560px) { .wm { height: 62vh; } }
 @media (prefers-reduced-motion: reduce) { .wm-on .wm-ic, .wm-on .wm-dot { animation: none; box-shadow: 0 0 0 3px #e6c47a; } }
+
+/* ---------- SPOILER: oyunun sürprizini açan bilgi her alanda kapalı gelir ----------
+   Satır içi (span.spoil): metnin önünde küçük SPOILER düğmesi, metin bulanık; açılınca düğme kaybolur.
+   Bölüm (div.spoil.blk): bölüm bulanık ve çizgili bir kutuda, düğme ortada; açılınca düğme üstte küçük "Gizle" olur. */
+.spoil-b {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--accent-soft); color: var(--text); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .12em; line-height: 1.1;
+  cursor: pointer; vertical-align: 1px; -webkit-tap-highlight-color: transparent;
+}
+.spoil-b b { font-weight: 800; color: var(--accent); }
+.spoil-b:hover { background: var(--surface); border-color: var(--accent); }
+.spoil-b:focus-visible { outline: 2px solid #e6c47a; outline-offset: 2px; }
+.spoil-b .ico { width: 16px; height: 16px; flex: none; }
+.spoil-b .ico.on { display: none; }
+.spoil.open > .spoil-b .ico.on { display: block; }
+.spoil.open > .spoil-b .ico.off { display: none; }
+.spoil-s { font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.spoil > .spoil-c { filter: blur(6px); opacity: .55; user-select: none; -webkit-user-select: none; pointer-events: none; transition: filter .25s, opacity .25s; }
+.spoil.open > .spoil-c { filter: none; opacity: 1; user-select: text; -webkit-user-select: text; pointer-events: auto; }
+/* satır içi */
+span.spoil > .spoil-b { margin-right: 6px; color: var(--accent); }
+span.spoil.open > .spoil-b { display: none; }
+/* bölüm */
+.spoil.blk { position: relative; margin: 14px 0 0; }
+.spoil.blk:not(.open) { min-height: 66px; border: 1px dashed var(--line); border-radius: 12px; overflow: hidden;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(163, 96, 42, .06) 10px 20px); }
+.spoil.blk:not(.open) > .spoil-c { padding: 4px 12px 10px; }
+.spoil.blk:not(.open) > .spoil-c > :first-child { margin-top: 6px; }
+.spoil.blk > .spoil-b { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 9px 15px 9px 11px; font-size: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .16); white-space: nowrap; }
+.spoil.blk.open > .spoil-b { position: static; transform: none; margin: 0 0 2px; padding: 4px 10px 4px 8px; font-size: 11px; box-shadow: none; }
+.spoil.blk.open > .spoil-b b { display: none; }
+.catbox .spoil.blk { margin-top: 4px; }
+.catbox .spoil.blk:not(.open) { min-height: 56px; }
+@media (prefers-reduced-motion: reduce) { .spoil > .spoil-c { transition: none; } }
