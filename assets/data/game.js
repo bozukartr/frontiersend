@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   const D = {
-    "meta": {"game":"Frontier's End","version":"0.9.0","hash":"f02ede4a22d8"},
+    "meta": {"game":"Frontier's End","version":"0.9.0","hash":"99de581cd1d6"},
     "items": {
       "beans": {"n":{"tr":"Konserve Fasulye","en":"Canned Beans"},"c":"food","p":0.2,"max":10,"e":{"hunger":32,"health":4}},
       "bread": {"n":{"tr":"Ekmek","en":"Bread"},"c":"food","p":0.1,"max":10,"e":{"hunger":18}},
@@ -104,6 +104,16 @@
       "dino_bone": {"n":{"tr":"Dinozor Kemiği","en":"Dinosaur Bone"},"c":"collect","p":5.75,"max":30},
       "old_coin": {"n":{"tr":"Eski Sikke","en":"Old Coin"},"c":"collect","p":2.1,"max":50},
       "cig_card": {"n":{"tr":"Sigara Kartı","en":"Cigarette Card"},"c":"collect","p":0.2,"max":50},
+      "hl_watch": {"n":{"tr":"Ashcombe Cep Saati","en":"Ashcombe Pocket Watch"},"c":"heirloom","p":0,"max":1},
+      "hl_spyglass": {"n":{"tr":"Kaptanın Dürbünü","en":"Captain's Spyglass"},"c":"heirloom","p":0,"max":1},
+      "hl_ring": {"n":{"tr":"Armalı Mühür Yüzüğü","en":"Crested Signet Ring"},"c":"heirloom","p":0,"max":1},
+      "hl_compass": {"n":{"tr":"Gümüş Pusula","en":"Silver Compass"},"c":"heirloom","p":0,"max":1},
+      "hl_derringer": {"n":{"tr":"Sedef Kabzalı Derringer","en":"Pearl-Handled Derringer"},"c":"heirloom","p":0,"max":1},
+      "hl_deed": {"n":{"tr":"Ashcombe Tapusu","en":"Ashcombe Deed"},"c":"heirloom","p":0,"max":1},
+      "hl_locket": {"n":{"tr":"Altın Madalyon","en":"Gold Locket"},"c":"heirloom","p":0,"max":1},
+      "hl_musicbox": {"n":{"tr":"Ceviz Müzik Kutusu","en":"Walnut Music Box"},"c":"heirloom","p":0,"max":1},
+      "hl_brooch": {"n":{"tr":"Yakut Broş","en":"Ruby Brooch"},"c":"heirloom","p":0,"max":1},
+      "hl_cufflinks": {"n":{"tr":"Armalı Kol Düğmeleri","en":"Crested Cufflinks"},"c":"heirloom","p":0,"max":1},
       "bedroll": {"n":{"tr":"Uyku Tulumu","en":"Bedroll"},"c":"tool","p":4.25,"max":1},
       "fishing_rod": {"n":{"tr":"Olta","en":"Fishing Rod"},"c":"tool","p":2.1,"max":1},
       "gold_pan": {"n":{"tr":"Altın Eleği","en":"Gold Pan"},"c":"tool","p":1.5,"max":1},

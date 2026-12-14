@@ -107,15 +107,17 @@
     food: T2('Yiyecek ve içecek', 'Food and drink'), med: T2('İlaç ve tütün', 'Medicine and tobacco'), herb: T2('Bitki', 'Herbs'),
     animal: T2('Post ve av ürünü', 'Pelts and animal parts'), valuable: T2('Değerli eşya', 'Valuables'), collect: T2('Koleksiyon', 'Collectibles'),
     tool: T2('Alet', 'Tools'), doc: T2('Belge', 'Documents'), clothing: T2('Giysi', 'Clothing'), horse: T2('At malzemesi', 'Horse supplies'),
-    ammo: T2('Patlayıcı', 'Explosives'),
+    ammo: T2('Patlayıcı', 'Explosives'), heirloom: T2('Ashcombe yadigârı', 'Ashcombe heirlooms'),
   };
-  const IREL = { food: 'hunger', med: 'medicine', herb: 'herbs', animal: 'pelts', valuable: 'trade', collect: 'explore', clothing: 'clothes', horse: 'horse-bond', ammo: 'weapons' };
+  const IREL = { food: 'hunger', med: 'medicine', herb: 'herbs', animal: 'pelts', valuable: 'trade', collect: 'explore', clothing: 'clothes', horse: 'horse-bond', ammo: 'weapons', heirloom: 'club' };
   const IDEF = {
     animal: T2('Avdan elde edilir ve satılır.', 'Comes from hunting and can be sold.'),
     valuable: T2('Değerli bir eşya; satıp para kazanırsın.', 'A valuable you can sell for money.'),
     collect: T2('Bir koleksiyon eşyası; bulup satabilirsin.', 'A collectible you can find and sell.'),
     herb: T2('Doğada toplanan bir bitki.', 'A plant you gather in the wild.'),
     clothing: T2('Bir giysi; görünüşünü değiştirir.', 'A piece of clothing that changes your look.'),
+    heirloom: T2('Ashcombe ailesinin on yadigârından biri; satılmaz, çantadan atılmaz. Saint Clement’teki özel kulüpte Cornelius Ashcombe’a götür: on parçanın hepsi teslim edilince $20.000 öder.',
+      'One of the ten Ashcombe heirlooms; it can’t be sold or thrown away. Take it to Cornelius Ashcombe at the private club in Saint Clement: once all ten pieces are handed over, he pays $20,000.'),
   };
   const HAT = T2('Bir şapka; görünüşünü değiştirir.', 'A hat that changes your look.');
   const GIFT = T2('Hediye olarak da verilebilir.', 'It also works as a gift.');
@@ -167,6 +169,17 @@
     gold_ring: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
     necklace: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
     pocket_watch: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
+    // Ashcombe yadigârları: oyunda tablodan değil koddan verilir (js/heirlooms.js), her biri tek bir yerde
+    hl_watch: [T2('Devrilmiş Posta Arabası’nın sandığı', 'The Overturned Stagecoach’s chest'), 'place-wreck'],
+    hl_spyglass: [T2('Karaya Oturmuş Gemi’nin sandığı', 'The Beached Ship’s chest'), 'place-ship'],
+    hl_ring: [T2('Hollow Rock’taki harabe evin çekmeceli dolabı', 'The dresser in the ruined house in Hollow Rock'), 'place-ghost'],
+    hl_compass: [T2('Gull Point Feneri’nin tepesi', 'The top of Gull Point Lighthouse'), 'place-lighthouse'],
+    hl_derringer: [T2('Sterling Kalesi kışlasının gizli mahzenindeki maaş sandığı', 'The payroll chest in the hidden cellar under the Fort Sterling barracks'), 'place-fortruin'],
+    hl_deed: [T2('Bir ilçe binasının (yoksa bankanın) arka ofisindeki kilitli kasa', 'The locked safe in the back office of a county building (or a bank)'), 'lockpick'],
+    hl_locket: [T2('Yolda devrilmiş yük arabasının sürücüsüne yardım edince (bir kez)', 'Helping the driver of an overturned freight wagon on the road (once)'), 'roadevents'],
+    hl_musicbox: [T2('Münzevinin Kulübesi: üç kök ginseng karşılığında', 'The Hermit’s Hut: in exchange for three ginseng roots'), 'place-hermit'],
+    hl_brooch: [T2('Terk Edilmiş Maden’in galerileri (fenerle)', 'The tunnels of the Abandoned Mine (with a lantern)'), 'place-oldmine'],
+    hl_cufflinks: [T2('Darağacı Tepesi’ndeki direğin dibi', 'The foot of the gallows post on Gallows Hill'), 'place-hanging'],
   };
   /* etkiler: cümle parçası, eksi değer için ayrı parça, tablo etiketi */
   const EFF = {
