@@ -428,5 +428,39 @@ console.log('Davranış');
   ok(ms < 30, `sorgu süresi ${ms.toFixed(1)} ms`);
 }
 
+/* ---------------- Spoiler ---------------- */
+console.log('Spoiler');
+{
+  const ES = WS.create(all, concepts);
+  // ||…|| her metinde çift: açılan her spoiler kapanır
+  const texts = [];
+  for (const A of all) for (const L of ['tr', 'en']) texts.push([A.id, A.a[L], ...((A.steps && A.steps[L]) || []), ...((A.tips && A.tips[L]) || []), ...((A.facts && A.facts[L]) || []).map(f => f[1])]);
+  const odd = texts.filter(([, ...ts]) => ts.some(t => ((String(t).match(/\|\|/g) || []).length % 2))).map(x => x[0]);
+  ok(!odd.length, 'spoiler işaretleri çift: ' + odd.join(', '));
+  // makalenin spoil alanında yalnız bilinen bölümler
+  const bad = all.filter(A => A.spoil && (!Array.isArray(A.spoil) || A.spoil.some(k => !['lead', 'steps', 'tips', 'facts'].includes(k)))).map(A => A.id);
+  ok(!bad.length, 'spoil yalnız lead, steps, tips, facts: ' + bad.join(', '));
+  // işleyici: düğme, bulanık ve ekran okuyucudan gizli içerik; içerideki bağlantı ve kalın yazı çalışır
+  const h = ES.render('Açık ||gizli **yer** [Kinin](#/a/item-quinine)|| son', '', 'tr');
+  ok(/^Açık <span class="spoil"><button type="button" class="spoil-b" aria-expanded="false">SPOILER<\/button><span class="spoil-c" aria-hidden="true">gizli <b>yer<\/b> <a class="ent" href="#\/a\/item-quinine">Kinin<\/a><\/span><\/span> son$/.test(h), 'satır içi spoiler: ' + h);
+  ok(WS.plain('a ||b|| c') === 'a b c', 'düz metin: spoiler işareti atılır');
+  ok(ES.search('kemik vadisi dinozor', { lang: 'tr' }).results.some(x => x.id === 'treasure'), 'spoiler içindeki metin yine aranır');
+  // sonuç özetleri gizli metni göstermez
+  const tr = all.find(A => A.id === 'treasure'), lg = all.find(A => A.id === 'legends');
+  ok(!/Kemik Vadisi/.test(ES.snippet(tr, 'kemik vadisi', 'tr')), 'özette satır içi spoiler görünmez');
+  ok(!/\{\{|beyaz/i.test(ES.snippet(lg, 'beyaz kurt nerede', 'tr')) && lg.spoil.includes('tips'), 'özette spoiler bölümü görünmez');
+  // oyunun sürprizini açan bilgiler spoiler
+  const ent = (id) => entities.find(A => A.id === id);
+  const get = (A, L) => (A.facts[L].find(f => /Nasıl bulunur|How to get/.test(f[0])) || [])[1] || '';
+  const hl = entities.filter(A => A.group === 'heirloom');
+  ok(hl.length === 10 && hl.every(A => ['tr', 'en'].every(L => /^\|\|.+\|\|$/.test(get(A, L)))), 'yadigârların kaynağı spoiler');
+  ok(/\|\|(Sandık|Chest): /.test(get(ent('item-meteorite'), 'tr') + get(ent('item-meteorite'), 'en')), 'sandık kaynağı spoiler');
+  ok(/^\|\|.*Efsane: /.test(get(ent('item-pelt_ghostwolf') || ent(Object.keys(GAME.legends).map(k => 'item-' + GAME.legends[k].pelt).find(id => ent(id))), 'tr')), 'efsane kaynağı spoiler');
+  ok(!/\|\|/.test(get(ent('item-bread'), 'tr') + get(ent('item-deer_pelt') || ent('item-bread'), 'tr')), 'sıradan kaynaklar açık');
+  const places = entities.filter(A => A.entity === 'place');
+  ok(places.length >= 20 && places.every(A => A.spoil && A.spoil.includes('facts')), 'yer sayfalarında içindekiler spoiler');
+  ok(/^\|\|.*Ashcombe/.test(all.find(A => A.id === 'club').steps.tr.find(s => /Ashcombe/.test(s)) || ''), 'kulüpte Ashcombe spoiler');
+}
+
 console.log(`\n${pass} geçti, ${fail} kaldı`);
 process.exit(fail ? 1 : 0);

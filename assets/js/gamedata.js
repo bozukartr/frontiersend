@@ -169,17 +169,18 @@
     gold_ring: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
     necklace: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
     pocket_watch: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
-    // Ashcombe yadigârları: oyunda tablodan değil koddan verilir (js/heirlooms.js), her biri tek bir yerde
-    hl_watch: [T2('Devrilmiş Posta Arabası’nın sandığı', 'The Overturned Stagecoach’s chest'), 'place-wreck'],
-    hl_spyglass: [T2('Karaya Oturmuş Gemi’nin sandığı', 'The Beached Ship’s chest'), 'place-ship'],
-    hl_ring: [T2('Hollow Rock’taki harabe evin çekmeceli dolabı', 'The dresser in the ruined house in Hollow Rock'), 'place-ghost'],
-    hl_compass: [T2('Gull Point Feneri’nin tepesi', 'The top of Gull Point Lighthouse'), 'place-lighthouse'],
-    hl_derringer: [T2('Sterling Kalesi kışlasının gizli mahzenindeki maaş sandığı', 'The payroll chest in the hidden cellar under the Fort Sterling barracks'), 'place-fortruin'],
-    hl_deed: [T2('Bir ilçe binasının (yoksa bankanın) arka ofisindeki kilitli kasa', 'The locked safe in the back office of a county building (or a bank)'), 'lockpick'],
-    hl_locket: [T2('Yolda devrilmiş yük arabasının sürücüsüne yardım edince (bir kez)', 'Helping the driver of an overturned freight wagon on the road (once)'), 'roadevents'],
-    hl_musicbox: [T2('Münzevinin Kulübesi: üç kök ginseng karşılığında', 'The Hermit’s Hut: in exchange for three ginseng roots'), 'place-hermit'],
-    hl_brooch: [T2('Terk Edilmiş Maden’in galerileri (fenerle)', 'The tunnels of the Abandoned Mine (with a lantern)'), 'place-oldmine'],
-    hl_cufflinks: [T2('Darağacı Tepesi’ndeki direğin dibi', 'The foot of the gallows post on Gallows Hill'), 'place-hanging'],
+    // Ashcombe yadigârları: oyunda tablodan değil koddan verilir (js/heirlooms.js), her biri tek bir yerde.
+    // Üçüncü öğe: kaynak oyunun sürprizini açar, sayfada SPOILER düğmesinin arkasında durur
+    hl_watch: [T2('Devrilmiş Posta Arabası’nın sandığı', 'The Overturned Stagecoach’s chest'), 'place-wreck', 1],
+    hl_spyglass: [T2('Karaya Oturmuş Gemi’nin sandığı', 'The Beached Ship’s chest'), 'place-ship', 1],
+    hl_ring: [T2('Hollow Rock’taki harabe evin çekmeceli dolabı', 'The dresser in the ruined house in Hollow Rock'), 'place-ghost', 1],
+    hl_compass: [T2('Gull Point Feneri’nin tepesi', 'The top of Gull Point Lighthouse'), 'place-lighthouse', 1],
+    hl_derringer: [T2('Sterling Kalesi kışlasının gizli mahzenindeki maaş sandığı', 'The payroll chest in the hidden cellar under the Fort Sterling barracks'), 'place-fortruin', 1],
+    hl_deed: [T2('Bir ilçe binasının (yoksa bankanın) arka ofisindeki kilitli kasa', 'The locked safe in the back office of a county building (or a bank)'), 'lockpick', 1],
+    hl_locket: [T2('Yolda devrilmiş yük arabasının sürücüsüne yardım edince (bir kez)', 'Helping the driver of an overturned freight wagon on the road (once)'), 'roadevents', 1],
+    hl_musicbox: [T2('Münzevinin Kulübesi: üç kök ginseng karşılığında', 'The Hermit’s Hut: in exchange for three ginseng roots'), 'place-hermit', 1],
+    hl_brooch: [T2('Terk Edilmiş Maden’in galerileri (fenerle)', 'The tunnels of the Abandoned Mine (with a lantern)'), 'place-oldmine', 1],
+    hl_cufflinks: [T2('Darağacı Tepesi’ndeki direğin dibi', 'The foot of the gallows post on Gallows Hill'), 'place-hanging', 1],
   };
   /* etkiler: cümle parçası, eksi değer için ayrı parça, tablo etiketi */
   const EFF = {
@@ -329,18 +330,20 @@
         ...COAT_FX.filter(([k]) => it[k] !== undefined).map(([k, f]) => f(it[k], L)),
       ]);
       const sellers = sellersOf(id, 'sell');
+      // ||…||: oyunun sürprizini açan kaynak (sandıklar, efsaneler, yadigârlar) SPOILER düğmesinin arkasında
+      const sp = (x, on) => (on ? '||' + x + '||' : x);
       const src = both(L => {
         const s = [];
         if (hunted[id]) s.push((L === 'tr' ? 'Av: ' : 'Hunting: ') + [...hunted[id]].map(a => link(G.animals[a].n[L], 'animal-' + a)).join(', '));
         if (fished[id]) s.push(link(L === 'tr' ? 'Balık tutarak' : 'Fishing', 'fishing') + ' (' + fished[id].map(p => POOL[p] ? POOL[p][L] : p).join(', ') + ')');
         if (gather.has(id)) s.push(it.c === 'herb' ? link(L === 'tr' ? 'Doğada toplanır' : 'Gathered in the wild', 'herbs') : (L === 'tr' ? 'Doğada toplanır' : 'Gathered in the wild'));
         if (ore.has(id)) s.push(link(L === 'tr' ? 'Cevher kayası kazarak' : 'Mining ore rocks', 'ore'));
-        if (SRC[id]) s.push(link(SRC[id][0][L], SRC[id][1]));
-        if (legendSrc[id]) s.push(link((L === 'tr' ? 'Efsane: ' : 'Legend: ') + legendSrc[id].n[L], 'legends'));
+        if (SRC[id]) s.push(sp(link(SRC[id][0][L], SRC[id][1]), SRC[id][2]));
+        if (legendSrc[id]) s.push(sp(link((L === 'tr' ? 'Efsane: ' : 'Legend: ') + legendSrc[id].n[L], 'legends'), 1));
         if (tailored[id]) s.push(link(L === 'tr' ? 'Terzi diker' : 'Sewn by a tailor', 'crafting') + ': ' + Object.entries(tailored[id].need).map(([x, n]) => (n > 1 ? n + ' ' : '') + iLink(x, L)).join(' + ') + ' + ' + money(tailored[id].fee, L));
         for (const r of crafted[id] || []) s.push((L === 'tr' ? 'Yapılır: ' : 'Crafted: ') + Object.entries(r.need).map(([x, n]) => (n > 1 ? n + ' ' : '') + iLink(x, L)).join(' + '));
         for (const j of jobsFor[id] || []) s.push((L === 'tr' ? 'İş: ' : 'Job: ') + link(G.jobs[j].n[L], 'jobs'));
-        if (chests[id]) s.push((L === 'tr' ? 'Sandık: ' : 'Chest: ') + chests[id].map(l => link(l.n[L], 'place-' + l.id)).join(', '));
+        if (chests[id]) s.push(sp((L === 'tr' ? 'Sandık: ' : 'Chest: ') + chests[id].map(l => link(l.n[L], 'place-' + l.id)).join(', '), 1));
         return s.join(' · ');
       });
       const buyers = Object.keys(shops).map(s => [s, shops[s].buy && shops[s].buy[it.c]]).filter(([, r]) => r > 0 && it.p > 0)
@@ -463,7 +466,7 @@
       page('place', l.id, l.n, both(L => [(Y.d || T2('', ''))[L], PLACE_NOTE[L]].filter(Boolean).join(' ')), [
         ['chest', l.chest && l.chest.length ? joined(L => l.chest.map(id => iLink(id, L))) : null],
         ['shop', shopId ? joined(L => (shops[shopId].sell || []).map(id => iLink(id, L))) : null],
-      ], ['explore', Y.rel]);
+      ], ['explore', Y.rel], { spoil: ['facts'] });   // keşif noktasının içindekiler: SPOILER düğmesinin arkasında
     }
 
     /* ---------- başarımlar ---------- */

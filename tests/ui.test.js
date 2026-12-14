@@ -126,6 +126,45 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
     ok(await p.locator('#cat-db-item h3').count() >= 8, 'eşyalar türlerine göre gruplanır');
     ok(/\d{3} konu/.test(await p.locator('.foot-topics').innerText()), 'alt bilgide toplam konu sayısı');
 
+    console.log('Spoiler');
+    p = await page({ locale: 'tr-TR' });
+    // kapalı spoiler: içerik bulanık ve ekran okuyucudan gizli, içindeki bağlantıya tıklanmaz
+    const spoilState = (sel) => p.evaluate((sel) => {
+      const b = document.querySelector(sel); if (!b) return null;
+      const c = b.querySelector(':scope > .spoil-c'), btn = b.querySelector(':scope > .spoil-b'), cs = getComputedStyle(c);
+      return { open: b.classList.contains('open'), hidden: c.getAttribute('aria-hidden'), exp: btn.getAttribute('aria-expanded'), blur: /blur/.test(cs.filter), click: cs.pointerEvents !== 'none', btn: getComputedStyle(btn).display !== 'none' };
+    }, sel);
+    await p.goto(base + 'index.html?lang=tr#/a/item-hl_watch');
+    await p.waitForSelector('.article .facts .spoil');
+    ok(JSON.stringify(await spoilState('.article .facts .spoil')) === JSON.stringify({ open: false, hidden: 'true', exp: 'false', blur: true, click: false, btn: true }), 'yadigârın kaynağı kapalı gelir');
+    await p.click('.article .facts .spoil-b');
+    await p.waitForTimeout(400);   // bulanıklık 0,25 sn'de kalkar
+    const st1 = await spoilState('.article .facts .spoil');
+    ok(st1.open && st1.hidden === 'false' && st1.exp === 'true' && !st1.blur && st1.click && !st1.btn, 'düğmeye basınca açılır, düğme kaybolur ' + JSON.stringify(st1));
+    ok(/Devrilmiş Posta Arabası/.test(await p.locator('.article .facts .spoil-c').innerText()), 'açılınca kaynak okunur');
+    await p.goto(base + 'index.html?lang=tr#/a/place-wreck');
+    await p.waitForSelector('.article .spoil.blk .facts');
+    ok((await spoilState('.article .spoil.blk')).open === false, 'yer sayfasında içindekiler kapalı');
+    await p.click('.article .spoil.blk > .spoil-b');
+    ok((await spoilState('.article .spoil.blk')).open === true && /Gizle/.test(await p.locator('.article .spoil.blk > .spoil-b').innerText()), 'bölüm açılır, düğme Gizle olur');
+    await p.click('.article .spoil.blk > .spoil-b');
+    ok((await spoilState('.article .spoil.blk')).open === false, 'yeniden basınca kapanır');
+    await p.goto(base + 'index.html?lang=tr#/a/legends');
+    await p.waitForSelector('.article .spoil.blk .tips');
+    ok((await spoilState('.article .spoil.blk')).open === false && await p.locator('.article .steps').count() === 1, 'efsanelerin listesi kapalı, nasıl yapılır açık');
+    await p.goto(base + 'index.html?lang=tr#/q/' + encodeURIComponent('kemik vadisi'));
+    await p.waitForSelector('.card');
+    const visible = await p.evaluate(() => [...document.querySelectorAll('.others .item .s, .card')].map(n => {
+      const c = n.cloneNode(true); c.querySelectorAll('.spoil-c').forEach(x => x.remove()); return c.innerText; }).join(' '));
+    ok(!/Kemik Vadisi’nde/.test(visible), 'arama sonuçlarında spoiler metni görünmez');
+    await p.goto(base + 'index.html?lang=tr#/topics');
+    await p.waitForSelector('.dbcats');
+    ok(await p.locator('#cat-db-place .spoil.blk .inl a').count() >= 20 && (await spoilState('#cat-db-place .spoil.blk')).open === false, 'tüm konularda yerlerin listesi kapalı');
+    ok(await p.locator('#cat-db-item .spoil.blk .inl a').count() === 10, 'tüm konularda yadigârların listesi kapalı');
+    await p.goto(base + 'index.html?lang=en#/a/item-hl_watch');
+    await p.waitForSelector('.article .facts .spoil');
+    ok(/SPOILER/.test(await p.locator('.article .facts .spoil-b').innerText()), 'İngilizcede de SPOILER düğmesi');
+
     console.log('Dünya haritası');
     p = await page({ locale: 'tr-TR' });
     await p.goto(base + 'index.html?lang=tr#/map');
@@ -199,6 +238,12 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
     await p.waitForSelector('.article .facts');
     const over2 = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     ok(over2 <= 0, `veri sayfasında yatay kaydırma yok (${over2}px)`);
+    await p.goto(base + 'index.html?lang=tr#/a/place-wreck');
+    await p.waitForSelector('.article .spoil.blk');
+    const overS = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    ok(overS <= 0, `spoiler bölümünde yatay kaydırma yok (${overS}px)`);
+    await p.tap('.article .spoil.blk > .spoil-b');
+    ok(await p.evaluate(() => document.querySelector('.article .spoil.blk').classList.contains('open')), 'telefonda dokununca açılır');
     await p.goto(base + 'index.html?lang=tr#/map');
     await p.waitForSelector('.wm');
     const over3 = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

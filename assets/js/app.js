@@ -43,6 +43,8 @@
     back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
     link: '<path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
     ask: '<path d="M7 17 17 7M9 7h8v8"/>',
+    eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.2 3.9M6.6 7.1C3.8 8.9 2 12 2 12s3.6 6.5 10 6.5a9.6 9.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   };
   const ico = (k, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k] || ''}</svg>`;
 
@@ -98,8 +100,15 @@
     return A.id;
   };
   const r = (text, q) => ENGINE.render(text, q, lang, linkName);
-  const stepsHtml = (A, q) => `<ol class="steps">${A.steps[lang].map(s => `<li>${r(s, q)}</li>`).join('')}</ol>`;
-  const factsHtml = (A, q) => (A.facts[lang].length ? `<dl class="facts">${A.facts[lang].map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${r(v, q)}</dd></div>`).join('')}</dl>` : '');
+  /* SPOILER: oyunun sürprizini açan bilgi kapalı gelir. Satır içi ||…|| (assets/js/search.js render) ya da bölüm:
+     makalenin spoil alanında adı geçen bölüm (lead, steps, tips, facts) ya da Tüm Konular'daki bir liste. Düğmeye basınca
+     açılır, yeniden basınca kapanır (yalnız o sayfada; sayfa yenilenince yine kapalı) */
+  const spoilBlock = (html) => { const S = T().spoil; return `<div class="spoil blk"><button type="button" class="spoil-b" aria-expanded="false">${ico('eyeOff', 'off')}${ico('eye', 'on')}<b>SPOILER</b><span class="spoil-s">${esc(S.show)}</span></button><div class="spoil-c" aria-hidden="true">${html}</div></div>`; };
+  const spoilSec = (A, sec, html) => (html && Array.isArray(A.spoil) && A.spoil.includes(sec) ? spoilBlock(html) : html);
+  const stepsHtml = (A, q) => spoilSec(A, 'steps', `<ol class="steps">${A.steps[lang].map(s => `<li>${r(s, q)}</li>`).join('')}</ol>`);
+  const factsHtml = (A, q) => (A.facts[lang].length ? spoilSec(A, 'facts', `<dl class="facts">${A.facts[lang].map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${r(v, q)}</dd></div>`).join('')}</dl>`) : '');
+  const tipsHtml = (A, q, tips) => spoilSec(A, 'tips', `<ul class="tips">${tips.map(s => `<li>${r(s, q)}</li>`).join('')}</ul>`);
+  const leadHtml = (A, q) => spoilSec(A, 'lead', `<p class="lead">${r(A.a[lang], q)}</p>`);
   const bodyHtml = (A, q) => (A.entity ? factsHtml(A, q) : stepsHtml(A, q));
 
   function answerCard(A, q) {
@@ -107,7 +116,7 @@
     const html = `<section class="card">
       ${catLabel(A)}
       <h2><a href="#/a/${A.id}">${esc(A.title[lang])}</a></h2>
-      <p class="lead">${r(A.a[lang], q)}</p>
+      ${leadHtml(A, q)}
       ${A.map && MAP ? `<a class="wm-thumb" href="#/a/${A.id}"><img src="${MAP.tiles.path}/0/0-0.${MAP.tiles.ext}" alt="" width="${MAP.tiles.sizes[0]}" height="${MAP.tiles.sizes[0]}"></a>` : bodyHtml(A, q)}
       <a class="more" href="#/a/${A.id}">${esc(T().readMore)}${ico('arrow')}</a>
     </section>`;
@@ -177,10 +186,10 @@
     view.innerHTML = `<article class="article${map ? ' wide' : ''}">
       ${catLabel(A)}
       <h1>${esc(A.title[lang])}</h1>
-      <p class="lead">${r(A.a[lang], q)}</p>
+      ${leadHtml(A, q)}
       ${map ? `<div class="wm-wrap"></div><p class="wm-note">${esc(t.mapNote(MAP.meta.seed, MAP.tiles.sizes[MAP.tiles.sizes.length - 1], MAP.meta.version))}</p>` : ''}
       ${A.entity ? factsHtml(A, q) : `<h3>${esc((A.stepsTitle && A.stepsTitle[lang]) || t.steps)}</h3>${stepsHtml(A, q)}`}
-      ${tips.length ? `<h3>${esc(t.tips)}</h3><ul class="tips">${tips.map(s => `<li>${r(s, q)}</li>`).join('')}</ul>` : ''}
+      ${tips.length ? `<h3>${esc(t.tips)}</h3>${tipsHtml(A, q, tips)}` : ''}
       ${A.entity ? `<p class="dbnote">${money ? esc(t.priceNote) + ' ' : ''}${esc(t.dbNote(G.meta.version))}</p>` : ''}
       ${rel.length ? `<h3>${esc(t.related)}</h3><div class="rel">${rel.map(R => `<a class="chip" href="#/a/${R.id}">${ico(CATS[R.cat].icon)}${esc(R.title[lang])}</a>`).join('')}</div>` : ''}
       <div class="actions">
@@ -215,15 +224,33 @@
     const dbBoxes = Object.entries(CATS).filter(([, C]) => C.db).map(([k, C]) => {
       const items = ARTICLES.filter(A => A.cat === k).sort((a, b) => a.title[lang].localeCompare(b.title[lang], lang));
       if (!items.length) return '';
-      if (k !== 'db-item') return box(k, C, `<p class="inl">${links(items)}</p>`, items.length);
+      // keşif noktalarının adları ve yadigârlar oyunun sürprizidir: liste SPOILER düğmesinin arkasında
+      const list = (as, sp) => (sp ? spoilBlock(`<p class="inl">${links(as)}</p>`) : `<p class="inl">${links(as)}</p>`);
+      if (k !== 'db-item') return box(k, C, list(items, SPOIL_LISTS.has(k)), items.length);
       const groups = Object.keys(DATA.ICAT).map(g => [g, items.filter(A => A.group === g)]).filter(([, as]) => as.length);
-      return box(k, C, groups.map(([g, as]) => `<h3>${esc(DATA.ICAT[g][lang])}</h3><p class="inl">${links(as)}</p>`).join(''), items.length);
+      return box(k, C, groups.map(([g, as]) => `<h3>${esc(DATA.ICAT[g][lang])}</h3>${list(as, SPOIL_LISTS.has('group-' + g))}`).join(''), items.length);
     }).join('');
     view.innerHTML = `<section class="topics"><h1>${esc(t.allTopics)}</h1><div class="cats">${boxes}</div>
       ${dbBoxes ? `<h2 class="dbhead">${esc(t.db)}</h2><p class="dbhint">${esc(t.dbHint)}</p><div class="cats dbcats">${dbBoxes}</div>` : ''}</section>`;
     const focus = focusCat && document.getElementById('cat-' + focusCat);
     if (focus) focus.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
   }
+
+  const SPOIL_LISTS = new Set(['db-place', 'group-heirloom']);
+
+  /* SPOILER düğmesi: aç / kapat (satır içi ve bölüm) */
+  view.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.spoil-b');
+    if (!b || !view.contains(b)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const box = b.closest('.spoil'), open = !box.classList.contains('open');
+    box.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', String(open));
+    const c = box.querySelector(':scope > .spoil-c'), s = b.querySelector('.spoil-s');
+    if (c) c.setAttribute('aria-hidden', String(!open));
+    if (s) s.textContent = open ? T().spoil.hide : T().spoil.show;
+  });
 
   /* ---------- yönlendirme ---------- */
   function route() {

@@ -39,8 +39,11 @@
   function fold(s) {
     return String(s).toLowerCase().normalize('NFD').replace(MARKS, '').replace(/ı/g, 'i');
   }
-  /* biçim işaretlerini atar: **kalın**, [[tuş]], [bağlantı](#/a/kimlik) */
-  function plain(s) { return String(s).replace(/\[([^\]]+)\]\(#\/a\/[\w-]+\)/g, '$1').replace(/\*\*|\[\[|\]\]/g, ''); }
+  /* biçim işaretlerini atar: **kalın**, [[tuş]], [bağlantı](#/a/kimlik), ||spoiler|| */
+  function plain(s) { return String(s).replace(/\[([^\]]+)\]\(#\/a\/[\w-]+\)/g, '$1').replace(/\*\*|\[\[|\]\]|\|\|/g, ''); }
+  /* spoiler: ||…|| içindeki metin oyunun sürprizini açar; sonuç özetlerinde gösterilmez */
+  const SPOIL = /\|\|(.+?)\|\|/g;
+  const unspoil = (s) => String(s).replace(SPOIL, '▒▒▒');
   function tokenize(s) {
     return fold(plain(s)).replace(/['’`´‘][a-z]*/g, ' ').split(/[^a-z0-9]+/).filter(Boolean);
   }
@@ -510,9 +513,22 @@
       for (const [st, d] of cands(L, t)) if (stems.has(st) && okPair(st, 0, d)) return true;
       return false;
     }
-    /* metni HTML'e çevirir: **kalın**, [[tuş]], [bağlantı](#/a/kimlik) ve sorgu sözcüklerinin vurgusu.
-       link(ad, dil, metin) verilirse kalın yazılan bir ad veri sayfasına bağlanır (kimliği döndürür) */
+    /* metni HTML'e çevirir: **kalın**, [[tuş]], [bağlantı](#/a/kimlik), ||spoiler|| ve sorgu sözcüklerinin vurgusu.
+       link(ad, dil, metin) verilirse kalın yazılan bir ad veri sayfasına bağlanır (kimliği döndürür).
+       Spoiler kapalı gelir: SPOILER düğmesi ve bulanık metin (açma: assets/js/app.js) */
     function render(text, q, L, link) {
+      const t = String(text);
+      if (t.indexOf('||') < 0) return renderPart(t, q, L, link, t);
+      let out = '', last = 0, m;
+      SPOIL.lastIndex = 0;
+      while ((m = SPOIL.exec(t))) {
+        out += renderPart(t.slice(last, m.index), q, L, link, t);
+        out += `<span class="spoil"><button type="button" class="spoil-b" aria-expanded="false">SPOILER</button><span class="spoil-c" aria-hidden="true">${renderPart(m[1], q, L, link, t)}</span></span>`;
+        last = SPOIL.lastIndex;
+      }
+      return out + renderPart(t.slice(last), q, L, link, t);
+    }
+    function renderPart(text, q, L, link, whole) {
       const stems = q ? queryStems(q, L) : null;
       const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const hl = (s) => {
@@ -525,7 +541,7 @@
       while ((m = re.exec(text))) {
         out += hl(text.slice(last, m.index));
         if (m[1] != null) {
-          const id = link && link(m[1], L, text);
+          const id = link && link(m[1], L, whole);
           out += id ? `<a class="ent" href="#/a/${id}"><b>${hl(m[1])}</b></a>` : `<b>${hl(m[1])}</b>`;
         } else if (m[2] != null) out += `<kbd>${esc(m[2])}</kbd>`;
         else out += `<a class="ent" href="#/a/${m[4]}">${hl(m[3])}</a>`;
@@ -536,7 +552,9 @@
     /* makalenin sorguya en çok uyan cümlesi (sonuç listesinde gösterilir) */
     function snippet(A, q, L) {
       const stems = queryStems(q, L);
-      const pool = [A.a[L], ...((A.ftext && A.ftext[L]) || []), ...(A.steps[L] || []), ...((A.tips && A.tips[L]) || [])];
+      // spoiler bölümleri ve ||…|| parçaları özetlerde görünmez
+      const sp = (k) => Array.isArray(A.spoil) && A.spoil.includes(k);
+      const pool = [sp('lead') ? '' : A.a[L], ...(sp('facts') ? [] : (A.ftext && A.ftext[L]) || []), ...(sp('steps') ? [] : A.steps[L] || []), ...(sp('tips') ? [] : (A.tips && A.tips[L]) || [])].map(unspoil);
       let best = pool[0], bestN = -1;
       pool.forEach((s, i) => {
         // ondalık noktası (2.8, $4.25) cümleyi bölmez
