@@ -19,13 +19,13 @@
           'Biri el sallayınca **Selamla** ile karşılık ver; karşılık vermezsen bozulabilir.',
           'Laf atıldıktan hemen sonra **Karşılık Ver** seçeneği çıkar.',
           'Seni seven dükkân sahibi %10’a kadar indirim yapar; nefret eden zam yapar.',
-          'At üstündeyken [[E]]’yi basılı tutunca yanındakilerle selamlaşma seçenekleri açılır.',
+          'At ya da araba üstündeyken [[X]] → **Selamla: ad** ile yanındakine selam verirsin.',
         ],
         en: [
           'When someone waves, reply with **Greet**; ignore them and they may take offense.',
           'Right after someone taunts you, a **Talk Back** option appears.',
           'A shopkeeper who likes you gives up to 10% off; one who hates you charges more.',
-          'On horseback, hold [[E]] to open greeting options for people nearby.',
+          'On horseback or a wagon, greet someone nearby with [[X]] → **Greet: name**.',
         ],
       },
       tips: {
@@ -367,21 +367,25 @@
         en: ['the game is lagging', 'low fps', 'the game runs slow', 'graphics settings', 'choose the graphics card', 'hybrid vs classic'],
       },
       a: {
-        tr: '**Ayarlar → Görüntü → Grafik**: **Melez** (varsayılan, ışık ve gölgeli) ya da **Klasik** (daha hafif). Oyun akıcı değilse Klasik’e geç, **Görsel Efektler**’i Sade yap ve **Ekran Kartı**’nda güçlü kartı seç.',
-        en: '**Settings → Display → Graphics**: **Hybrid** (default, with lighting and shadows) or **Classic** (lighter). If the game is not smooth, switch to Classic, set **Visual Effects** to Minimal and pick your strong GPU under **Graphics Card**.',
+        tr: '**Ayarlar → Grafik → Çizim Yöntemi**: **3B** (varsayılan, gerçek 3B dünya), **Melez** (ışık ve gölgeli 2D) ya da **Klasik** (en hafif). Üstteki hazır seviyelerden (Düşük, Orta, Yüksek, Ultra) birini seçebilir ya da ayarları tek tek değiştirebilirsin. Oyun akıcı değilse seviyeyi düşür, Melez’e ya da Klasik’e geç ve **Ekran Kartı**’nda güçlü kartı seç.',
+        en: '**Settings → Graphics → Renderer**: **3D** (default, a true 3D world), **Hybrid** (2D with lighting and shadows) or **Classic** (lightest). Pick one of the presets at the top (Low, Medium, High, Ultra) or change settings one by one. If the game is not smooth, lower the preset, switch to Hybrid or Classic and pick your strong GPU under **Graphics Card**.',
       },
       steps: {
         tr: [
           '**FPS Göster** (Ayarlar → Genel) kare sayısını ve kare süresini yazar; FPS düşük ama süre kısaysa yük ekran kartındadır.',
           'Dizüstünde Windows’ta Ayarlar → Sistem → Ekran → Grafik’ten oyuna güçlü kartı seçtir.',
           'Linux’ta Steam başlatma seçeneği: prime-run %command%.',
-          'Ekran kartı WebGL’i desteklemiyorsa oyun kendiliğinden Klasik’e döner.',
+          '3B’de **Yumuşatma** (Kapalı, Hafif, Güçlü) kenarları ve gölgeleri yumuşatır; **Çözünürlük**’ü Yarım yapmak ekran kartının işini dörtte bire indirir.',
+          '**Kare Hızı Sınırı** (Sınırsız, 144, 120, 60, 30): 60’ı tutturamayan bilgisayarda 30, dalgalanan kare hızından daha akıcı görünür.',
+          'Ekran kartı 3B’yi desteklemiyorsa oyun kendiliğinden Melez’e (o da olmazsa Klasik’e) döner.',
         ],
         en: [
           '**Show FPS** (Settings → General) displays the frame rate and frame time; low FPS with a short frame time means the GPU is the bottleneck.',
           'On a Windows laptop, assign the strong GPU via Settings → System → Display → Graphics.',
           'On Linux use the Steam launch option prime-run %command%.',
-          'If your GPU lacks WebGL support, the game falls back to Classic automatically.',
+          'In 3D, **Smoothing** (Off, Light, Strong) softens edges and shadows; setting **Resolution** to Half cuts the GPU’s work to a quarter.',
+          '**Frame Rate Limit** (Unlimited, 144, 120, 60, 30): on a PC that cannot hold 60, a steady 30 looks smoother than a fluctuating frame rate.',
+          'If your GPU cannot run 3D, the game falls back to Hybrid (or Classic) automatically.',
         ],
       },
       tips: {
@@ -421,6 +425,73 @@
         en: ['Cutscenes have English voice acting and subtitles.'],
       },
       rel: ['graphics', 'keybinds', 'hud'],
+    },
+
+    {
+      id: 'memorials', cat: 'town', tags: ['grave', 'death', 'town'],
+      title: { tr: 'Mezarlıklar, defin defteri ve anma', en: 'Cemeteries, the burial register and remembrance' },
+      chip: { tr: 'Mezarlıklar', en: 'Cemeteries' },
+      q: {
+        tr: ['mezarlık nerede', 'ölen kasabalı nereye gömülür', 'defin defteri nedir', 'mezara çiçek bırakmak', 'başsağlığı dilemek', 'son vefatlar nerede yazar'],
+        en: ['where is the cemetery', 'where are dead townsfolk buried', 'what is the burial register', 'leave flowers on a grave', 'offer condolences', 'where can I see recent deaths'],
+      },
+      a: {
+        tr: 'Kasabaların paylaştığı **dört ortak mezarlık** vardır. Ölen kasabalılar ve yolcular öldükleri yere en yakın mezarlığa gömülür; adları bir **mezar taşına** ve girişteki **defin defterine** yazılır. Yakınları mezarı her bir iki yılda bir ziyaret eder.',
+        en: 'There are **four cemeteries** shared by the towns. Townsfolk and travelers who die are buried in the cemetery nearest to where they died; their names go on a **headstone** and in the **burial register** at the gate. Their relatives visit the grave every year or two.',
+      },
+      steps: {
+        tr: [
+          'Girişteki taşta [[E]] → **Defin Defterini Oku**: kim, ne zaman, nereden gömüldü; yakınının adı ve sıradaki ziyaret günü.',
+          'Bir mezar taşında [[E]] → **Mezar Taşını Oku**.',
+          'Mezarın başında [[Q]]’yu basılı tutarak **Çiçek Bırak**: kır çiçekleri birkaç gün mezarda durur.',
+          'Ziyaret günü yakını 09.00 ile 17.00 arasında gelip mezarın başında dua eder; ona [[X]] → **Başsağlığı Dile**.',
+          'Ölümüne sen sebep olduysan defterde yazar.',
+        ],
+        en: [
+          'At the stone by the gate press [[E]] → **Read the Burial Register**: who was buried, when and from where, plus the relative’s name and next visiting day.',
+          'At a headstone press [[E]] → **Read the Headstone**.',
+          'Hold [[Q]] at a grave to **Leave Flowers**: the wildflowers stay on the grave for a few days.',
+          'On visiting day the relative arrives between 9:00 and 17:00 and prays at the grave; you can [[X]] → **Offer Condolences**.',
+          'If you caused the death, the register says so.',
+        ],
+      },
+      tips: {
+        tr: ['**Günlük → Kasabalar** son vefatları ve kasaba haberlerini gösterir.', 'Mezarlıkların adları: Çamlık, Gün Doğusu, Akşam Tepesi ve İki Selvi.'],
+        en: ['**Journal → Towns** lists recent deaths and town news.', 'The cemeteries are Pinewood, Sunrise, Evening Hill and Twin Cypress.'],
+      },
+      rel: ['townlife', 'death', 'honor'],
+    },
+    {
+      id: 'townlife', cat: 'town', tags: ['schedule', 'shop', 'town', 'news'],
+      title: { tr: 'Kasabalıların günü: dükkân saatleri, planlar ve göç', en: 'A townsperson’s day: shop hours, plans and moving' },
+      chip: { tr: 'Dükkân saatleri', en: 'Shop hours' },
+      q: {
+        tr: ['dükkan ne zaman açılır', 'dükkan neden kapalı', 'dükkan sahibi gelmedi', 'kasabalı bugün ne yapacak', 'kasabalılar başka kasabaya taşınır mı', 'şerif emekli olur mu'],
+        en: ['when does the shop open', 'why is the shop closed', 'the shopkeeper has not arrived', 'what is this townsperson doing today', 'do townsfolk move to other towns', 'does the sheriff retire'],
+      },
+      a: {
+        tr: 'Her kasabalının kendine göre bir günü vardır. Dükkân sahibi sabah işe kendi saatinde gelir, akşam kendi saatinde kapatır; bazen geç kalır ya da erken kapatır. Sakinler zamanla başka kasabalara taşınabilir, yıllarca görev yapan şerif emekli olabilir.',
+        en: 'Every townsperson has a day of their own. A shopkeeper comes to work at their own hour in the morning and closes at their own hour in the evening; sometimes they are late or close early. Over time residents may move to other towns, and a long-serving sheriff may retire.',
+      },
+      steps: {
+        tr: [
+          'Kapalı dükkânın kapısında [[E]] → **Kapalı · Saatlere Bak**: sahibi henüz gelmediyse ne zaman geleceğini, erken kapattıysa yarın uğramanı söyler.',
+          'Bir kasabalıya [[X]] → **Bugünkü Planını Sor**: eve mi, kiliseye mi, saloona mı gittiğini, işte mi olduğunu söyler.',
+          'Otel, saloon ve istasyon gibi yerler her saat açıktır; gece tezgâhta görevli durur.',
+          'Taşınanlar, yerleşenler ve emekli olan şerifler **Günlük → Kasabalar**’daki kasaba haberlerinde yazar.',
+        ],
+        en: [
+          'At a closed shop’s door press [[E]] → **Closed · Check the Hours**: it tells you when the owner should arrive, or to come back tomorrow if they closed early.',
+          'Ask a townsperson [[X]] → **Ask About Their Day**: they tell you whether they are heading home, to church or to the saloon, or are at work.',
+          'Places like the hotel, saloon and station are open around the clock, with a clerk at the counter at night.',
+          'People who move away, newcomers and retiring sheriffs appear in the town news under **Journal → Towns**.',
+        ],
+      },
+      tips: {
+        tr: ['Kasabalı senden hoşlanmıyorsa ya da maskeliysen planını anlatmaz.'],
+        en: ['A townsperson who dislikes you, or sees you masked, will not tell you their plans.'],
+      },
+      rel: ['social', 'towns', 'memorials'],
     },
   ];
   if (typeof module === 'object' && module.exports) module.exports = A;

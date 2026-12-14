@@ -286,7 +286,7 @@ a.ent:hover { color: var(--accent); text-decoration-color: var(--accent); }
   top: 13px; display: none; padding: 1px 6px; border-radius: 3px; background: rgba(236, 224, 196, .9);
   font: italic 12.5px/1.25 Georgia, 'Times New Roman', serif; box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
 }
-.wm[data-lv="2"] .wm-k-landmark .wm-lb, .wm[data-lv="3"] .wm-poi .wm-lb, .wm-m:hover .wm-lb, .wm-m:focus-visible .wm-lb, .wm-m.wm-on .wm-lb { display: block; }
+.wm[data-lv="2"] .wm-k-landmark .wm-lb, .wm[data-lv="2"] .wm-k-cemetery .wm-lb, .wm[data-lv="3"] .wm-poi .wm-lb, .wm-m:hover .wm-lb, .wm-m:focus-visible .wm-lb, .wm-m.wm-on .wm-lb { display: block; }
 .wm-m:hover, .wm-m:focus-visible, .wm-m.wm-on { z-index: 3; }
 .wm[data-lv="0"] .wm-k-farm, .wm[data-lv="0"] .wm-k-property, .wm[data-lv="0"] .wm-k-camp, .wm[data-lv="xs"] .wm-poi { display: none; }
 .wm[data-lv="xs"] .wm-town .wm-lb { font-size: 10.5px; padding: 1px 5px 2px; bottom: 7px; }
@@ -295,6 +295,22 @@ a.ent:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .wm-m:hover .wm-ic, .wm-m:focus-visible .wm-ic { box-shadow: 0 0 0 2px #e6c47a, 0 1px 3px 1px rgba(0, 0, 0, .35); }
 .wm-on .wm-ic, .wm-on .wm-dot { animation: wmPulse 1.6s ease-in-out infinite; }
 @keyframes wmPulse { 0%, 100% { box-shadow: 0 0 0 2px #e6c47a, 0 0 0 5px rgba(230, 196, 122, .35); } 50% { box-shadow: 0 0 0 2px #e6c47a, 0 0 0 11px rgba(230, 196, 122, 0); } }
+.wm-k-trail .wm-ic { background: rgba(28, 74, 84, .92); }
+.wm-k-cemetery .wm-ic { background: rgba(64, 62, 70, .92); }
+/* spoiler: kapalıyken yalnız kasabalar (ve "Haritada göster" ile vurgulanan işaret) */
+.wm.wm-nospoil .wm-m.wm-sp:not(.wm-on) { display: none; }
+.wm-spoil {
+  position: absolute; left: 10px; top: 10px; z-index: 3; display: flex; align-items: center; gap: 7px; padding: 6px 11px 6px 8px;
+  border: 1px solid rgba(42, 26, 14, .35); border-radius: 999px; background: rgba(250, 243, 226, .94); color: #2a1a0e; cursor: pointer;
+  font-family: inherit; font-size: 12px; line-height: 1.1; box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+.wm-spoil svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wm-spoil-t { letter-spacing: .12em; font-weight: 800; }
+.wm-spoil-s { font-weight: 500; opacity: .75; }
+.wm-spoil:hover { background: #fffaf0; }
+.wm-spoil.on { background: #8c2f1e; border-color: #5e1d11; color: #fbecd2; }
+.wm-spoil:focus-visible { outline: 2px solid #e6c47a; outline-offset: 2px; }
+@media (max-width: 560px) { .wm-spoil-s { display: none; } }
 .wm-ctl { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
 .wm-ctl button {
   width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border-radius: 10px; cursor: pointer;

@@ -30,9 +30,13 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
 - Açık ve koyu tema (sistem ayarını izler), telefon genişliğinde de düzgün.
 - **Dünya haritası** (`#/map`, üst çubukta “Harita”): bütün dünya, oyunun kendi harita çiziminde; en yakın
   görünümde 12.288 × 12.288 piksel. Sürükleyerek, tekerlekle, iki parmakla, düğmelerle ya da klavyeyle (+ − 0, ok
-  tuşları) gezilir, tam ekran açılır. Kasabalar, önemli yerler, çiftlikler, haydut kampları ve satılık mülkler
-  iki dilde, tıklanabilir işaretlerdir; kasaba ve yer sayfalarında **Haritada göster** düğmesi o noktaya götürür
-  (`#/map/town-harlow`).
+  tuşları) gezilir, tam ekran açılır. Kasabalar, önemli yerler, yol hikâyelerinin keşif noktaları, mezarlıklar,
+  çiftlikler, haydut kampları ve satılık mülkler iki dilde, tıklanabilir işaretlerdir; kasaba ve yer sayfalarında
+  **Haritada göster** düğmesi o noktaya götürür (`#/map/town-harlow`).
+- **Spoiler düğmesi**: haritada önce yalnız kasabaların adları görünür. Sol üstteki **SPOILER** düğmesi (ya da
+  harita odaklıyken S tuşu) bütün keşif noktalarını açar; seçim tarayıcıda hatırlanır. "Haritada göster" ile
+  gelinen yer spoiler kapalıyken de görünür; birden çok noktaya bağlı sayfalarda (yol hikâyeleri, mezarlıklar)
+  hepsi vurgulanır.
 - Hikâye bölümleri yoktur; metinler oyunun kurallarına dayanır ama oyundan birebir alınmamış, sadeleştirilmiştir.
 
 ## Dünya haritası nasıl üretilir?
@@ -44,7 +48,8 @@ binalar, yollar, patikalar, demiryolları, mil ızgarası, bölge adları) döş
 
 - `assets/map/<düzey>/<x>-<y>.webp`: 512 piksellik döşemeler, 6 düzey (384 pikselden 12.288 piksele; yaklaşık 23 MB).
   Her düzey kendi ölçeğinde çizilir, çizgiler uzaktan da okunur kalır.
-- `assets/data/map.js`: döşeme bilgisi, bölge adları ve işaretler (iki dilde ad, konum, bağlantı, oyunun simgesi).
+- `assets/data/map.js`: döşeme bilgisi, bölge adları ve işaretler (iki dilde ad, konum, bağlantı, oyunun simgesi;
+  kasaba dışındaki işaretlerde `spoiler`, yol hikâyesi duraklarında öykünün adı ve sayfa sırası).
 - `assets/js/map.js`: görüntüleyici. Ekranda kalan döşemeleri yükler, en küçük düzey hep altta durur; en
   ayrıntılı düzeyden de yakına gidilince pikseller keskin büyür.
 

@@ -11,8 +11,8 @@
         en: ['how do I hunt', 'where are the animals', 'where to find deer', 'animals keep running away', 'how to skin an animal', 'how to sneak up on game'],
       },
       a: {
-        tr: 'Vahşi hayvanlar kasabaların dışında yaşar. [[C]] ile **çömelirsen** seni yarı uzaklıktan fark ederler; sessiz bir **yayla** ya da güçlü bir tüfekle vur, sonra leşin yanında [[E]]’yi basılı tutup **Derisini Yüz**.',
-        en: 'Wild animals live outside towns. **Crouch** with [[C]] and they notice you at half the distance; shoot with a quiet **bow** or a strong rifle, then hold [[E]] by the carcass and choose **Skin**.',
+        tr: 'Vahşi hayvanlar kasabaların dışında yaşar. [[C]] ile **çömelirsen** seni yarı uzaklıktan fark ederler; sessiz bir **yayla** ya da güçlü bir tüfekle vur, sonra leşin yanında [[Q]]’yu basılı tutup **Derisini Yüz**.',
+        en: 'Wild animals live outside towns. **Crouch** with [[C]] and they notice you at half the distance; shoot with a quiet **bow** or a strong rifle, then hold [[Q]] by the carcass to **Skin** it.',
       },
       steps: {
         tr: [
@@ -149,14 +149,14 @@
       steps: {
         tr: [
           '**Söylenti**: barmen ve münzevi arada bir efsane anlatır, gazetenin av köşesinde de çıkabilir. Tuzakçı kulübesinde **Av Efsanelerini Sor**, liman deposunda **Balıkçı Efsanelerini Dinle** ({{$:svc.tales}}) bir efsaneyi kesin anlatır. Haritanda bir arama çemberi açılır.',
-          '**İzler**: inin çevresinde üç iz var (tüy tutamı, pençe izi, yarım leş, sürünme izi). Yanında [[E]] basılı tutup **İzi İncele**: her iz çemberi daraltır, üçüncüsünde in haritaya işlenir.',
+          '**İzler**: inin çevresinde üç iz var (tüy tutamı, pençe izi, yarım leş, sürünme izi). Yanında [[Q]] basılı tutup **İzi İncele**: her iz çemberi daraltır, üçüncüsünde in haritaya işlenir.',
           '**Vakit**: efsane yalnızca vakti gelince ininin yakınında belirir. Vakti değilken ine varırsan ne zaman geldiği söylenir.',
           '**Av**: derisini yüz. Eşsiz post (büyükleri omza alınır, yere bıraksan da kaybolmaz), iki kat et ve dördünden ganimet verir. Kemente dayanmaz.',
           '**Efsanevi balık**: kendi suyunda ve vaktinde olta vurursa çoğu zaman odur. Çok sert çeker; **Kaçmaya çalışıyor!** yazınca makarayı bırak. Hep sararsan misina kopar ve o gün bir daha vurmaz.',
         ],
         en: [
           '**Rumors**: the bartender and the hermit now and then tell of a legend, and one may turn up in the newspaper’s hunting column. At a trapper’s cabin **Ask About Hunting Legends**, at the dock warehouse **Hear the Anglers’ Legends** ({{$:svc.tales}}) for a sure tale. A search circle opens on your map.',
-          '**Signs**: three signs lie around each lair (a tuft of fur, claw marks, a half-eaten carcass, a drag mark). Hold [[E]] beside one to **Examine the Sign**: each narrows the circle and the third marks the lair on your map.',
+          '**Signs**: three signs lie around each lair (a tuft of fur, claw marks, a half-eaten carcass, a drag mark). Hold [[Q]] beside one to **Examine the Sign**: each narrows the circle and the third marks the lair on your map.',
           '**Hour**: a legend appears near its lair only when its hour comes. Reach the lair at the wrong time and you learn when it comes.',
           '**The hunt**: skin it. You get a one-of-a-kind pelt (large ones go on your shoulder and never vanish, even set down), double meat and, from four of them, a trophy. No lasso holds it.',
           '**Legendary catch**: a bite in its own waters at its hour is usually the legend. It pulls very hard; when **It’s making a run!** appears, let the reel go. Keep reeling and the line snaps, and it won’t bite again that day.',
@@ -195,8 +195,8 @@
         en: ['how do I find gold', 'where to buy a gold pan', 'where do I sell gold', 'gold in the river'],
       },
       a: {
-        tr: 'Bir **Altın Eleği** al ({{$:items.gold_pan.p}}; genel mağaza, demirci, maden deposu ya da altın arayıcıları). Nehir kenarında [[E]]’yi basılı tutup **Altın Ele**. Şansın yaver giderse tanesi {{$:items.gold_nugget.p}} eden **altın parçası** bulursun.',
-        en: 'Buy a **Gold Pan** ({{$:items.gold_pan.p}}; general stores, blacksmiths, mine supply or prospectors). At a river, hold [[E]] and choose **Pan for Gold**. With luck you find **gold nuggets** worth {{$:items.gold_nugget.p}} each.',
+        tr: 'Bir **Altın Eleği** al ({{$:items.gold_pan.p}}; genel mağaza, demirci, maden deposu ya da altın arayıcıları). Nehir kenarında [[Q]]’yu basılı tutup **Altın Ele**. Şansın yaver giderse tanesi {{$:items.gold_nugget.p}} eden **altın parçası** bulursun.',
+        en: 'Buy a **Gold Pan** ({{$:items.gold_pan.p}}; general stores, blacksmiths, mine supply or prospectors). At a river, hold [[Q]] to **Pan for Gold**. With luck you find **gold nuggets** worth {{$:items.gold_nugget.p}} each.',
       },
       steps: {
         tr: [
@@ -223,8 +223,8 @@
         en: ['how do I mine ore', 'where to buy a pickaxe', 'where to find silver', 'how to work in the mine', 'abandoned mine'],
       },
       a: {
-        tr: 'Bir **kazma** al ({{$:items.pickaxe.p}}) ve kayalık yerlerdeki **cevher kayalarının** yanında [[E]] ile kaz. Demir ve gümüş cevheri çıkar; gümüş daha değerlidir.',
-        en: 'Buy a **pickaxe** ({{$:items.pickaxe.p}}) and dig at **ore rocks** on rocky ground with [[E]]. You get iron and silver ore; silver is worth more.',
+        tr: 'Bir **kazma** al ({{$:items.pickaxe.p}}) ve kayalık yerlerdeki **cevher kayalarının** yanında [[Q]]’yu basılı tutarak kaz. Demir ve gümüş cevheri çıkar; gümüş daha değerlidir.',
+        en: 'Buy a **pickaxe** ({{$:items.pickaxe.p}}) and hold [[Q]] at **ore rocks** on rocky ground to dig. You get iron and silver ore; silver is worth more.',
       },
       steps: {
         tr: [
@@ -324,19 +324,21 @@
           'Deniz fenerine tırmanınca kıyı haritası açılır.',
           'Harabeleri arayabilir, terk edilmiş madene fenerle girebilirsin.',
           'Saloonda söylenti dinlemek ({{$:svc.rumor}}) bilinmeyen bir yeri haritada işaretler.',
+          'Kırlarda ayrıca altı **yol hikâyesinin** 24 keşif noktası ve dört ortak **mezarlık** vardır.',
         ],
         en: [
           'Resting at the **Hot Springs** restores health, cleans you and warms you up.',
           'Climbing the lighthouse reveals the coastline on your map.',
           'You can search ruins and enter the abandoned mine with a lantern.',
           'Listening for rumors at a saloon ({{$:svc.rumor}}) marks an unknown place on your map.',
+          'The wilderness also holds the 24 points of interest of six **trail stories** and four shared **cemeteries**.',
         ],
       },
       tips: {
         tr: ['**{{n:achievements.explore5}}** başarımı: {{n:achievements.explore5.perk}}. **{{n:achievements.explore20}}** başarımı: {{n:achievements.explore20.perk}}.'],
         en: ['**{{n:achievements.explore5}}** achievement: {{n:achievements.explore5.perk}}. **{{n:achievements.explore20}}** achievement: {{n:achievements.explore20.perk}}.'],
       },
-      rel: ['map', 'binoculars', 'treasure'],
+      rel: ['map', 'trails', 'binoculars', 'treasure'],
     },
     {
       id: 'binoculars', cat: 'nature', tags: ['binoculars', 'explore', 'hunt'],
@@ -367,6 +369,41 @@
         en: ['You cannot use binoculars on horseback.'],
       },
       rel: ['explore', 'hunting', 'bounty'],
+    },
+
+    {
+      id: 'trails', cat: 'nature', tags: ['trail', 'explore', 'map'],
+      title: { tr: 'Yol hikâyeleri ve keşif noktaları', en: 'Trail stories and points of interest' },
+      chip: { tr: 'Yol hikâyeleri', en: 'Trail stories' },
+      q: {
+        tr: ['yol hikâyeleri nedir', 'tabeladaki not', 'keşif noktaları nerede', 'yol notlarını nerede okurum', 'keşif ödülü nasıl alınır', 'yöreyi sor ne işe yarar'],
+        en: ['what are trail stories', 'note on the signpost', 'where are the points of interest', 'where can I reread trail notes', 'how do I get the discovery reward', 'what does ask about the area do'],
+      },
+      a: {
+        tr: 'Kırlarda **24 keşif noktası** vardır: altı **yol hikâyesinin** dörder durağı. Her durakta, ortadaki tabelaya iliştirilmiş bir not bulunur. Notu okuyunca öykünün sıradaki durağı haritana işlenir. Dört sayfayı da toplayınca küçük bir ödül alırsın ve çevrenin haritası açılır.',
+        en: 'The wilderness holds **24 points of interest**: four stops for each of six **trail stories**. At each stop a note is pinned to the signpost in the middle. Reading it marks the story’s next stop on your map. Collect all four pages for a small reward and a revealed map of the surroundings.',
+      },
+      steps: {
+        tr: [
+          'Durağa varınca tabelanın yanında [[E]] → **Notu Oku**.',
+          'Not, sıradaki durağın yönünü ve kaç mil uzakta olduğunu söyler; durak haritana işlenir.',
+          'Okuduğun notları **Günlük → Görevler** altındaki **Yol notları** bölümünde yeniden okursun.',
+          'Bir öykünün dört sayfasını da toplayınca **keşif ödülü** olarak para ve hayatta kalma deneyimi alırsın; yakın çevrenin haritası açılır.',
+          'Kasabalılara [[X]] → **Yöreyi Sor**: kasabaya en yakın, henüz duymadığın öykünün ilk durağını haritanda gösterirler.',
+        ],
+        en: [
+          'At a stop, stand by the signpost and press [[E]] → **Read the Note**.',
+          'The note tells you which way the next stop lies and how many miles away it is; the stop is marked on your map.',
+          'Reread the notes you have found under **Journal → Quests**, in the **Trail notes** section.',
+          'Collect all four pages of a story for a **discovery reward** of money and survival experience; the surrounding area is revealed on your map.',
+          'Ask townsfolk with [[X]] → **Ask About the Area**: they mark the first stop of the nearest story you have not heard of yet.',
+        ],
+      },
+      tips: {
+        tr: ['Maskeliysen ya da kasabalı senden hoşlanmıyorsa yöreyi anlatmaz.', 'Rehberin **Dünya haritası** sayfasında SPOILER düğmesi bütün durakları gösterir.'],
+        en: ['Townsfolk will not tell you about the area while you wear a mask or if they dislike you.', 'On this guide’s **World map** page, the SPOILER button shows every stop.'],
+      },
+      rel: ['explore', 'worldmap', 'journal'],
     },
   ];
   if (typeof module === 'object' && module.exports) module.exports = A;

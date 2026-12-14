@@ -3,7 +3,10 @@
    Döşeme piramidi (assets/map/<düzey>/<x>-<y>.webp; oyundan üretilir: dustbound, node tools/wiki-map.js) ve üstünde
    iki dilli, tıklanabilir işaretler (assets/data/map.js). En küçük düzey (tek döşeme) her zaman altta durur; görünen
    düzeyin döşemeleri yalnızca ekranda kalan kısım için yüklenir. Konumlar dünya karosu cinsindendir (0..world).
-   Gezinme: sürükle, tekerlek, iki parmak, çift tık, düğmeler; odaklıyken + − 0 ve ok tuşları. */
+   Gezinme: sürükle, tekerlek, iki parmak, çift tık, düğmeler; odaklıyken + − 0 ve ok tuşları.
+   Spoiler: varsayılan olarak yalnız kasabalar görünür. Sol üstteki SPOILER düğmesi (ya da S tuşu) önemli yerleri,
+   yol hikâyesi duraklarını, mezarlıkları, çiftlikleri, kampları ve mülkleri açar; tercih tarayıcıda hatırlanır.
+   "Haritada göster" ile gelinen işaret spoiler kapalıyken de görünür. */
 (function (root) {
   'use strict';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -13,10 +16,14 @@
     minus: '<path d="M5 12h14"/>',
     fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     full: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
+    eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.2 3.9M6.6 7.1C3.8 8.9 2 12 2 12s3.6 6.5 10 6.5a9.6 9.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   };
+  const KEY = 'fe-wiki-map-spoiler';
+  const store = { get() { try { return localStorage.getItem(KEY) === '1'; } catch (x) { return false; } }, set(v) { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (x) { /* yok */ } } };
   const btn = (k, label) => `<button type="button" data-z="${k}" aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true">${SVG[k]}</svg></button>`;
 
-  /* el: kapsayıcı; D: WIKI_MAP; o: { lang, ui: { label, zoomIn, zoomOut, fit, full }, focus, base } */
+  /* el: kapsayıcı; D: WIKI_MAP; o: { lang, ui: { label, zoomIn, zoomOut, fit, full, spoiler, spoilerOn, spoilerOff }, focus, base } */
   function mount(el, D, o) {
     const lang = o.lang, T = D.tiles, WN = D.world, Z = T.levels - 1, base = (o.base || '') + T.path;
     const P = (z) => T.sizes[z] / WN;                       // düzeyde karo başına piksel
@@ -25,22 +32,43 @@
       <img class="wm-base" alt="" draggable="false" src="${src(0, 0, 0)}" width="${T.sizes[0]}" height="${T.sizes[0]}">
       <div class="wm-tiles"></div><div class="wm-marks"></div>
       <div class="wm-ctl">${btn('plus', o.ui.zoomIn)}${btn('minus', o.ui.zoomOut)}${btn('fit', o.ui.fit)}${document.fullscreenEnabled ? btn('full', o.ui.full) : ''}</div>
+      <button type="button" class="wm-spoil" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span class="wm-spoil-t">${esc(o.ui.spoiler || 'SPOILER')}</span><span class="wm-spoil-s"></span></button>
     </div>`;
     const box = el.querySelector('.wm'), baseImg = box.querySelector('.wm-base'), layer = box.querySelector('.wm-tiles'), marksEl = box.querySelector('.wm-marks');
+    const spoilBtn = box.querySelector('.wm-spoil');
 
     /* işaretler */
     const icon = (k) => D.icons[k] ? `<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(D.icons[k])}">` : '';
     const marks = D.marks.map(m => {
       const a = document.createElement('a');
-      a.className = `wm-m wm-${m.kind === 'town' ? 'town' : 'poi'} wm-k-${m.kind}${m.sz ? ' wm-sz-' + m.sz : ''}`;
+      const sp = m.spoiler !== undefined ? !!m.spoiler : m.kind !== 'town';
+      a.className = `wm-m wm-${m.kind === 'town' ? 'town' : 'poi'} wm-k-${m.kind}${m.sz ? ' wm-sz-' + m.sz : ''}${sp ? ' wm-sp' : ''}`;
       a.href = '#/a/' + m.link;
       a.dataset.link = m.link;
       const name = m.n[lang] || m.n.tr;
-      a.setAttribute('aria-label', name);
+      // yol hikâyesi durağı: öykünün adı ve kaçıncı sayfa olduğu ipucunda
+      const sub = m.story ? `${m.story[lang] || m.story.tr} · ${m.step}/4` : '';
+      a.setAttribute('aria-label', sub ? `${name} (${sub})` : name);
+      if (sub) a.title = sub;
       a.innerHTML = m.kind === 'town' ? `<span class="wm-dot"></span><span class="wm-lb">${esc(name)}</span>` : `<span class="wm-ic">${icon(m.icon)}</span><span class="wm-lb">${esc(name)}</span>`;
       marksEl.appendChild(a);
       return { m, el: a };
     });
+
+    /* spoiler: kasaba dışındaki işaretler düğmeyle açılır */
+    let spoil = false;
+    function setSpoil(v, save) {
+      spoil = !!v;
+      box.classList.toggle('wm-nospoil', !spoil);
+      spoilBtn.setAttribute('aria-pressed', spoil ? 'true' : 'false');
+      spoilBtn.classList.toggle('on', spoil);
+      spoilBtn.querySelector('svg').innerHTML = spoil ? SVG.eye : SVG.eyeOff;
+      spoilBtn.querySelector('.wm-spoil-s').textContent = spoil ? (o.ui.spoilerOn || '') : (o.ui.spoilerOff || '');
+      spoilBtn.title = spoil ? (o.ui.spoilerOn || '') : (o.ui.spoilerOff || '');
+      if (save) store.set(spoil);
+    }
+    setSpoil(o.spoiler !== undefined ? o.spoiler : store.get(), false);
+    spoilBtn.addEventListener('click', () => setSpoil(!spoil, true));
 
     /* görünüm: k ekran pikseli / dünya karosu, (cx, cy) ekranın ortasındaki dünya noktası */
     let W = 1, H = 1, k = 0.2, cx = WN / 2, cy = WN / 2, kFit = 0.2, raf = 0;
@@ -106,7 +134,7 @@
     let pan = null, pinch = null, dragged = false;
     box.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (e.target.closest('.wm-ctl')) return;
+      if (e.target.closest('.wm-ctl, .wm-spoil')) return;
       ptrs.set(e.pointerId, local(e));
       dragged = false;
       if (ptrs.size === 1) pan = { p: local(e), cx, cy, id: e.pointerId };
@@ -163,6 +191,7 @@
       else if (e.key === 'ArrowRight') { cx += step / k; draw(); }
       else if (e.key === 'ArrowUp') { cy -= step / k; draw(); }
       else if (e.key === 'ArrowDown') { cy += step / k; draw(); }
+      else if (e.key === 's' || e.key === 'S') setSpoil(!spoil, true);
       else return;
       e.preventDefault();
     });
@@ -187,16 +216,26 @@
     });
     ro.observe(box);
 
-    /* bir işareti ortala ve vurgula (kasaba ve yer sayfalarındaki "Haritada göster") */
+    /* bir işareti ortala ve vurgula (kasaba ve yer sayfalarındaki "Haritada göster"). Aynı sayfaya bağlı birden çok
+       işaret varsa (yol hikâyesi durakları, mezarlıklar) hepsi vurgulanır ve hepsini içine alan görünüme geçilir.
+       Vurgulanan işaret spoiler kapalıyken de görünür. */
     function focus(id) {
-      const M = marks.find(x => x.m.link === id);
-      if (!M) { draw(); return false; }
-      for (const x of marks) x.el.classList.toggle('wm-on', x === M);
-      cx = M.m.x; cy = M.m.y; k = Math.max(k, Math.min(kMax, M.m.kind === 'town' ? 1.4 : 1.1));
+      const Ms = marks.filter(x => x.m.link === id);
+      if (!Ms.length) { draw(); return false; }
+      for (const x of marks) x.el.classList.toggle('wm-on', Ms.includes(x));
+      if (Ms.length === 1) {
+        const M = Ms[0];
+        cx = M.m.x; cy = M.m.y; k = Math.max(k, Math.min(kMax, M.m.kind === 'town' ? 1.4 : 1.1));
+      } else {
+        let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+        for (const x of Ms) { a = Math.min(a, x.m.x); b = Math.min(b, x.m.y); c = Math.max(c, x.m.x); d = Math.max(d, x.m.y); }
+        cx = (a + c) / 2; cy = (b + d) / 2;
+        k = clamp(Math.min(W / Math.max(40, c - a + 160), H / Math.max(40, d - b + 160)), kFit, kMax);
+      }
       draw();
       return true;
     }
-    return { focus, view: () => ({ k, cx, cy, kFit }), el: box };
+    return { focus, spoiler: (v) => (v === undefined ? spoil : setSpoil(v, false)), view: () => ({ k, cx, cy, kFit }), el: box };
   }
 
   root.WikiMap = { mount };
