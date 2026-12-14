@@ -43,8 +43,8 @@
         en: ['how do I surrender', 'what happens in jail', 'truce at the sheriff office', 'a lawman is pointing a gun at me', 'I got arrested'],
       },
       a: {
-        tr: 'Düşük aranmada (1–2 yıldız) kanun adamları önce silah doğrultup teslim olmanı ister. [[E]]’yi **basılı tutarak** teslim olursun; uzaktan ve at üstünden de olur. Sonra ya ödülü ceza olarak ödersin ya da 1–7 gün hapis yatarsın.',
-        en: 'At low wanted levels (1–2 stars) lawmen first point their guns and order you to surrender. **Hold** [[E]] to give up; it works from a distance and on horseback too. Then you either pay the bounty as a fine or spend 1–7 days in jail.',
+        tr: 'Düşük aranmada (1–2 yıldız) kanun adamları önce silah doğrultup teslim olmanı ister. [[Q]]’yu **basılı tutarak** ya da [[X]] → **Teslim Ol** ile teslim olursun; uzaktan ve at üstünden de olur. Sonra ya ödülü ceza olarak ödersin ya da 1–7 gün hapis yatarsın.',
+        en: 'At low wanted levels (1–2 stars) lawmen first point their guns and order you to surrender. **Hold** [[Q]] or use [[X]] → **Surrender** to give up; it works from a distance and on horseback too. Then you either pay the bounty as a fine or spend 1–7 days in jail.',
       },
       steps: {
         tr: [
@@ -80,14 +80,14 @@
       },
       steps: {
         tr: [
-          '[[E]] **basılı**: teslim olursun (tutuklanma menüsü açılır).',
-          '[[E]] **kısa**: seçeneklerden ödülün yaklaşık %60’ını verip kurtulursun (ödül başında kalır).',
+          '[[Q]] **basılı**: teslim olursun (tutuklanma menüsü açılır).',
+          '[[X]] seçeneklerinden ödülün yaklaşık %60’ını verip kurtulursun (ödül başında kalır).',
           'Kaçarsan, onlara nişan alırsan ya da süre dolarsa ateş açarlar.',
           'Onları vurmak suç değildir.',
         ],
         en: [
-          'Hold [[E]] to surrender (the arrest menu opens).',
-          'Tap [[E]] for options and pay about 60% of the bounty to send them away (the bounty stays on you).',
+          'Hold [[Q]] to surrender (the arrest menu opens).',
+          'Use the [[X]] options to pay about 60% of the bounty and send them away (the bounty stays on you).',
           'Run, aim at them or let the time run out and they open fire.',
           'Shooting them is not a crime.',
         ],
@@ -259,8 +259,8 @@
         en: ['how do I use the lasso', 'how to hogtie someone', 'pull a rider off a horse', 'how to tie up an animal', 'where to buy a lasso'],
       },
       a: {
-        tr: '**Kementi** ({{$:weapons.lasso.p}}, silahçı) çarktan seç ve hedefe at. Yakaladığın kişiye yaklaşıp [[E]]’yi **basılı tutarak** bağlarsın. Uzaklaşırsan (at sırtında da) peşinden sürüklenir; ateş tuşu ipi bırakır.',
-        en: 'Pick the **lasso** ({{$:weapons.lasso.p}}, gunsmith) from the wheel and throw it at a target. Walk up to someone you caught and **hold** [[E]] to hogtie them. Move away (even on horseback) and they get dragged; the fire button lets go.',
+        tr: '**Kementi** ({{$:weapons.lasso.p}}, silahçı) çarktan seç ve hedefe at. Yakaladığın kişiye yaklaşıp [[Q]]’yu **basılı tutarak** bağlarsın. Uzaklaşırsan (at sırtında da) peşinden sürüklenir; ateş tuşu ipi bırakır.',
+        en: 'Pick the **lasso** ({{$:weapons.lasso.p}}, gunsmith) from the wheel and throw it at a target. Walk up to someone you caught and **hold** [[Q]] to hogtie them. Move away (even on horseback) and they get dragged; the fire button lets go.',
       },
       steps: {
         tr: [
@@ -343,6 +343,107 @@
         en: ['**{{n:achievements.saint}}** achievement: {{n:achievements.saint.perk}}. **{{n:achievements.samaritan}}** achievement: {{n:achievements.samaritan.perk}}.', 'Owning a bank needs honor {{#:c.BANK.honor}} or more.'],
       },
       rel: ['influence', 'services', 'achievements'],
+    },
+
+    {
+      id: 'roadevents', cat: 'law', tags: ['roadevent', 'honor', 'travel'],
+      title: { tr: 'Yol olayları', en: 'Roadside events' },
+      chip: { tr: 'Yol olayları', en: 'Road events' },
+      q: {
+        tr: ['yolda kaçırılan yolcu', 'kamp ateşindeki yabancı', 'devrilmiş yük arabası', 'yolda ne olaylar çıkar', 'yolcuyu nasıl kurtarırım'],
+        en: ['kidnapped passenger on the road', 'stranger at the campfire', 'overturned freight wagon', 'what happens on the road', 'how do I rescue a passenger'],
+      },
+      a: {
+        tr: 'Kasabaların dışında bir iki dakikada bir yolda bir olay çıkar: yaralı yolcu, soygun, pusu, kırık araba, seyyar satıcı, düello, av ya da kovalamaca. Bunlara üç canlı sahne de eklenir: **kaçırılan yolcu**, **kamp ateşindeki yabancı** ve **devrilmiş yük arabası**.',
+        en: 'Outside towns something happens on the road every minute or two: a wounded traveler, a robbery, an ambush, a broken wagon, a peddler, a duel, a hunt or a chase. Three living scenes join them: a **kidnapped passenger**, a **stranger at the campfire** and an **overturned freight wagon**.',
+      },
+      steps: {
+        tr: [
+          '**Kaçırılan yolcu:** haydutların sürdüğü arabanın kasasında elleri bağlı biri vardır. Sürücüyü durdur, kasanın yanında [[Q]] basılı tutup **İplerini Çöz**. Yolcu teşekkür eder, para verir ve şerefin artar; araba sana kalır.',
+          '**Kamp ateşindeki yabancı (gece):** **Ateşin Başına Otur** ve sohbeti dinle. Sonunda bir söylenti, bir takas ya da kahve ve hikâye çıkar; bazen de bir tuzak.',
+          '**Devrilmiş yük arabası:** önce **Sürücüye Yardım Et**, sonra [[Q]] basılı **Arabayı Doğrult**. Dağılan sandıkları omzuna alıp kasaya koy; sürücü sandık başına öder.',
+          'Sandıkları açıp yağmalayabilirsin; sürücü görürse suçtur ve şerefin düşer.',
+        ],
+        en: [
+          '**Kidnapped passenger:** someone with bound hands rides in the bed of a wagon driven by bandits. Stop the driver, then hold [[Q]] beside the bed to **Untie the Ropes**. The passenger thanks you, pays you and your honor rises; the wagon is yours.',
+          '**Stranger at the campfire (night):** choose **Sit by the Fire** and listen. It ends with a rumor, a trade, or coffee and a story; sometimes it is a trap.',
+          '**Overturned freight wagon:** first **Help the Driver**, then hold [[Q]] to **Right the Wagon**. Shoulder the scattered crates and load them into the bed; the driver pays per crate.',
+          'You can break the crates open and loot them; if the driver sees, it is a crime and costs you honor.',
+        ],
+      },
+      tips: {
+        tr: ['Karışmazsan kaçıranların arabası yolcuyla birlikte gözden kaybolur.', 'Olaylar sen uzaklaşınca toplanır ve kaydedilmez.'],
+        en: ['If you do not step in, the kidnappers’ wagon disappears with the passenger.', 'Events are cleared once you ride away and are not saved.'],
+      },
+      rel: ['honor', 'carry', 'wanted'],
+    },
+    {
+      id: 'stealth', cat: 'law', tags: ['stealth', 'witness', 'body'],
+      title: { tr: 'Gizlenme, fark edilme ve haydut kampları', en: 'Stealth, being spotted and bandit camps' },
+      chip: { tr: 'Gizlenme', en: 'Stealth' },
+      q: {
+        tr: ['fark edilmeden nasıl yaklaşırım', 'soru işareti ne demek', 'haydut kampına gizlice girmek', 'haydudu sessizce bayıltmak', 'haydutlar teslim olur mu', 'gece kampa baskın'],
+        en: ['how do I sneak up without being seen', 'what does the question mark mean', 'sneak into a bandit camp', 'knock out a bandit silently', 'do bandits surrender', 'raid a bandit camp after dark'],
+      },
+      a: {
+        tr: 'Haydutlar, ödül hedefleri ve aranırken kanun adamları seni ancak **görür ya da duyarsa** fark eder. Önleri iyi görür, yanları zayıf, arkaları kördür. Gece fenersiz, çömelerek ve yavaş gidersen çok daha geç fark ederler. Başlarının üstündeki sarı **?** şüphelendiklerini, kırmızı **!** seni fark ettiklerini gösterir.',
+        en: 'Bandits, bounty targets and, while you are wanted, lawmen only notice you if they **see or hear** you. They see well ahead of them, poorly to the sides and not at all behind. At night, without a lantern, crouched and moving slowly, you are spotted much later. A yellow **?** over their heads means they are suspicious; a red **!** means they have spotted you.',
+      },
+      steps: {
+        tr: [
+          '[[C]] ile çömel; durmak da görünürlüğünü azaltır, koşmak ve at sırtı artırır. Duvar, kaya ve ağaç görüşü keser.',
+          'Fenerin yanıyorsa ya da bir ateşin, lambanın ışığındaysan görünürsün.',
+          'Haydutlar akşam ateşin başına oturur, gece yarısından şafağa uyur; bir nöbetçi kampın çevresini dolaşır.',
+          'Uyuyan ya da sırtı dönük bir haydudun yanına çömelerek sokul ve [[Q]]’yu basılı tutarak **Bayılt**; uyuyanı **Sessizce Bağla**.',
+          'Kamp arkadaşının cesedini gören alarma geçer ve çevreyi arar.',
+          'Morali kırılan haydut silahını atıp teslim olabilir ya da kaçar.',
+        ],
+        en: [
+          'Crouch with [[C]]; standing still also makes you harder to see, while running or riding makes it easier. Walls, rocks and trees block sight.',
+          'A lit lantern, or standing in the light of a fire or lamp, gives you away.',
+          'Bandits sit around the fire in the evening and sleep from midnight to dawn; one guard patrols the camp’s edge.',
+          'Creep up crouched on a sleeping bandit or one whose back is turned and hold [[Q]] to **Knock Out**; tie a sleeper with **Tie Up Quietly**.',
+          'Anyone who finds a campmate’s body raises the alarm and searches the area.',
+          'A bandit whose morale breaks may throw down their gun and surrender, or run.',
+        ],
+      },
+      tips: {
+        tr: ['Gözden kaybolursan seni son gördükleri yerde ararlar, bir süre sonra vazgeçerler.', '**Fark edilme göstergesi** Ayarlar → Görüntü’den kapatılabilir.'],
+        en: ['Once you break line of sight they search where they last saw you and give up after a while.', 'The **detection indicator** can be turned off in Settings → Display.'],
+      },
+      rel: ['highground', 'bounty', 'lasso'],
+    },
+    {
+      id: 'highground', cat: 'law', tags: ['highground', 'shoot', 'binoculars'],
+      title: { tr: 'Yüksek zemin, gözcülük ve NPC çatışmaları', en: 'High ground, scouting and NPC fights' },
+      chip: { tr: 'Yüksek zemin', en: 'High ground' },
+      q: {
+        tr: ['yüksek zeminin avantajı', 'tepeden ateş etmek', 'nişangahtaki ok ne demek', 'dürbünle tepeden bakmak', 'haydutlar yolcuları soyar mı', 'kurtlar başkalarına saldırır mı'],
+        en: ['advantage of high ground', 'shooting from a hill', 'what does the arrow by the crosshair mean', 'binoculars from a hilltop', 'do bandits rob travelers', 'do wolves attack other people'],
+      },
+      a: {
+        tr: 'Hedefinden yüksekteysen isabetin ve menzilin artar; aşağıdan yukarı ateş edenin azalır. Nişan alırken nişangâhın yanında altın **▲** yukarıda, kırmızı **▼** aşağıda olduğunu gösterir. Haydutlar da bunu bilir: pusu için ve siper ararken yüksek yerleri seçer.',
+        en: 'When you are higher than your target, your accuracy and range improve; shooting uphill makes them worse. While aiming, a gold **▲** next to the crosshair means you are above and a red **▼** means you are below. Bandits know this too: they pick high spots for ambushes and when looking for cover.',
+      },
+      steps: {
+        tr: [
+          '**Gözcülük:** tepede **dürbün** çok daha uzağa bakar ve haritanın geniş bir kısmını açar.',
+          'Dürbünle gördüğün hayvanlar, haydutlar, kanun adamları ve yolcular 3 dakika radarda ve haritada işaretli kalır.',
+          'Vahşi batı yalnız sana karşı işlemez: haydutlar yolcuları soyar, kurtlar ve pumalar avlanır, kanun adamları araya girer.',
+          'Soyguncuyu ya da yolcuya saldıran yırtıcıyı vurursan kurtarılan yolcu teşekkür eder, para verir ve şerefin artar.',
+        ],
+        en: [
+          '**Scouting:** from a hilltop the **binoculars** see much farther and reveal a wide part of the map.',
+          'Animals, bandits, lawmen and travelers you spot through the binoculars stay marked on the radar and map for 3 minutes.',
+          'The frontier does not only revolve around you: bandits rob travelers, wolves and cougars hunt, and lawmen step in.',
+          'Shoot a robber, or a predator attacking a traveler, and the rescued traveler thanks you, pays you and your honor rises.',
+        ],
+      },
+      tips: {
+        tr: ['Gözetleme tepelerinde dürbün her zaman en uzağa bakar.'],
+        en: ['On lookout hills the binoculars always reach their full range.'],
+      },
+      rel: ['binoculars', 'aim', 'stealth'],
     },
   ];
   if (typeof module === 'object' && module.exports) module.exports = A;

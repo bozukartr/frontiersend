@@ -45,8 +45,8 @@
         en: ['how do I tame a wild horse', 'where are wild horses', 'how to catch a horse', 'I cannot tame the horse', 'free horse'],
       },
       a: {
-        tr: 'Yabani atlara **yaya ve çömelerek** yaklaş; böylece seni çok yakına gelene dek fark etmezler. Yanına varınca [[E]]’yi basılı tut ve **Sakinleştir ve Evcilleştir**’i seç.',
-        en: 'Approach wild horses **on foot and crouched**; that way they do not notice you until you are very close. Next to one, hold [[E]] and choose **Calm and Tame**.',
+        tr: 'Yabani atlara **yaya ve çömelerek** yaklaş; böylece seni çok yakına gelene dek fark etmezler. Yanına varınca [[Q]]’yu basılı tutarak **Sakinleştir ve Evcilleştir**.',
+        en: 'Approach wild horses **on foot and crouched**; that way they do not notice you until you are very close. Next to one, hold [[Q]] to **Calm and Tame** it.',
       },
       steps: {
         tr: [
@@ -149,13 +149,13 @@
           'Dururken [[A]] / [[D]] atı yerinde döndürür; dörtnalda daha geniş döner.',
           'Kolda sol analog atı gösterdiği yöne çevirir.',
           'Eyere {{#:c.HORSE_CAP}} birim yük alınır (kişi ve iri leş 2, post ve küçük leş 1).',
-          'Atlıyken [[E]]’yi basılı tutarak yanındakilere selam verebilirsin.',
+          'Atlıyken yanındakilere [[X]] → **Selamla** ile selam verirsin; [[E]] seni attan indirir.',
         ],
         en: [
           'When standing still, [[A]] / [[D]] turn the horse in place; at a gallop it turns wider.',
           'On a controller the left stick steers the horse where you point.',
           'The saddle carries {{#:c.HORSE_CAP}} units (a person or big carcass is 2, a pelt or small carcass 1).',
-          'While mounted, hold [[E]] to greet people around you.',
+          'While mounted, greet people nearby with [[X]] → **Greet**; [[E]] gets you off the horse.',
         ],
       },
       tips: {
@@ -235,16 +235,20 @@
         en: ['is there fast travel', 'where to buy a train ticket', 'how do I get to another town', 'what is the stagecoach', 'how to reach a town without a train'],
       },
       a: {
-        tr: 'İstasyondaki gişede **Tren Bileti Al**: bilet uzaklığa göre en az {{$:svc.trainMin}}’dir ve yol süresi ekran kararırken geçer. Tren geçmeyen kasabalara ahır ya da postaneden **posta arabası** bileti alırsın.',
-        en: 'At a station’s ticket office choose **Buy a Train Ticket**: fares start at {{$:svc.trainMin}} and grow with distance, and the trip passes while the screen fades. For towns without a railroad, buy a **stagecoach** ticket at a stable or post office.',
+        tr: 'İstasyondaki gişede **Tren Bileti Al**: bilet uzaklığa göre en az {{$:svc.trainMin}}’dir ve yanında yolculuğun süresi yazar. Yolcu vagonuna binersin; tren rayda gerçekten yol alır, sen de pencereden kırları seyredersin. Tren geçmeyen kasabalara ahır ya da postaneden **posta arabası** bileti alırsın.',
+        en: 'At a station’s ticket office choose **Buy a Train Ticket**: fares start at {{$:svc.trainMin}} and grow with distance, and the ticket shows how long the trip takes. You board the passenger car and the train really travels along the tracks while you watch the countryside go by. For towns without a railroad, buy a **stagecoach** ticket at a stable or post office.',
       },
       steps: {
         tr: [
+          'Yolculukta [[E]]’yi basılı tutarsan kısa bir tren sinematiği oynar ve kalan yolun süresi kadar zaman geçip varırsın.',
+          'Tren durunca perona inersin; atın yanındadır.',
           'Posta arabası gittiğin kasabalara ve yakın komşularına sefer yapar.',
           'Posta arabası trenden yavaş ve pahalıdır; bazen tekerlek kırılır, geç varırsın.',
           'Yolculukta zaman geçer: açlık, susuzluk ve uyku da azalır.',
         ],
         en: [
+          'Hold [[E]] during the ride to play a short train cutscene and arrive, with the remaining travel time passing.',
+          'When the train stops you step onto the platform; your horse is right there.',
           'Stagecoaches run to towns you have visited and their nearby neighbors.',
           'It is slower and pricier than the train; sometimes a wheel breaks and you arrive late.',
           'Time passes during a trip, so hunger, thirst and sleep go down too.',

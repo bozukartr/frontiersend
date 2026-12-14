@@ -558,6 +558,39 @@
       },
       rel: ['time', 'newgame', 'achievements'],
     },
+
+    {
+      id: 'swimming', cat: 'survival', tags: ['swim', 'horse', 'wagon'],
+      title: { tr: 'Su derinliği, sığ geçit ve yüzme', en: 'Water depth, fords and swimming' },
+      chip: { tr: 'Yüzme', en: 'Swimming' },
+      q: {
+        tr: ['nasıl yüzülür', 'nehirden nasıl geçilir', 'sığ geçit nerede', 'araba suya girer mi', 'atla nehirden geçmek', 'suda neden yavaşlıyorum'],
+        en: ['how do I swim', 'how to cross a river', 'where is a ford', 'can a wagon go into water', 'cross a river on horseback', 'why am I slow in water'],
+      },
+      a: {
+        tr: 'Su kıyıdan içeri doğru yavaş yavaş derinleşir. Kıyının yaklaşık iki karosu **sığdır**: orada yürüyerek geçersin. Daha derinde karakterin yavaş yavaş batar ve **yüzmeye** başlar. Derinleştikçe yavaşlarsın. Atlar ve hayvanlar da yüzer, ama **arabalar ve otomobiller derin suya girmez**.',
+        en: 'Water gets deeper gradually as you move away from the shore. About two tiles of shoreline are **shallow**, so you can wade across. Further out your character sinks lower and starts to **swim**. The deeper the water, the slower you go. Horses and animals swim too, but **wagons and automobiles cannot enter deep water**.',
+      },
+      steps: {
+        tr: [
+          'Su derinleştikçe hızın düşer; en derinde yaklaşık üçte birine iner.',
+          'Arabayla nehir geçmek için sığ bir geçit ya da köprü bul; derin suyun kenarında araba durur.',
+          'Atınla derin sudan yüzerek geçebilirsin; yüzerken de inip binebilirsin.',
+          'Su adım izlerini ve su tonunu derinliğe göre değiştirir: koyu su derindir.',
+        ],
+        en: [
+          'Your speed drops as the water deepens, down to about a third at the deepest.',
+          'To take a wagon across a river, find a shallow ford or a bridge; a wagon stops at the edge of deep water.',
+          'You can swim your horse across deep water and even mount or dismount while swimming.',
+          'The water’s color and your wake change with depth: darker water is deeper.',
+        ],
+      },
+      tips: {
+        tr: ['Bağlı ya da baygın biri suda birkaç saniyede boğulur.', 'Timsahlar suda yavaşlamaz.'],
+        en: ['A hogtied or unconscious person drowns within seconds in water.', 'Alligators do not slow down in water.'],
+      },
+      rel: ['wagon', 'horse-ride', 'predators'],
+    },
   ];
   if (typeof module === 'object' && module.exports) module.exports = A;
   else (root.WIKI_ARTICLES = root.WIKI_ARTICLES || []).push(...A);

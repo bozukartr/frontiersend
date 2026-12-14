@@ -12,26 +12,28 @@
         en: ['what are the controls', 'which key does what', 'how to play', 'keyboard controls', 'run key'],
       },
       a: {
-        tr: 'Klavyede **W A S D** ile yürür, **Shift** ile koşar, **E** ile etkileşirsin. Sağ tık nişan alır, sol tık ateş eder. Bütün tuşları **Ayarlar → Kontroller → Tuş Atamaları**ndan değiştirebilirsin.',
-        en: 'On the keyboard you move with **W A S D**, run with **Shift** and interact with **E**. Right-click aims and left-click fires. Every key can be changed in **Settings → Controls → Key Bindings**.',
+        tr: 'Klavyede **W A S D** ile yürür, **Shift** ile koşar, **E** ile etkileşirsin; basılı tutulan işler (deri yüzme, bağlama, arama…) **Q**’dadır. Sağ tık nişan alır, sol tık ateş eder. Bütün tuşları **Ayarlar → Kontroller → Tuş Atamaları**ndan değiştirebilirsin.',
+        en: 'On the keyboard you move with **W A S D**, run with **Shift** and interact with **E**; jobs you hold down (skinning, hogtying, searching…) are on **Q**. Right-click aims and left-click fires. Every key can be changed in **Settings → Controls → Key Bindings**.',
       },
       steps: {
         tr: [
-          '[[E]] etkileşim, ata bin ve in. Basılı tutarsan seçenekler açılır.',
-          '[[R]] şarjör değiştirir, [[F]] yakın dövüş, [[C]] çömelip gizlenir.',
-          '[[Q]] nişan alırken Odak; nişan almıyorken önündeki kişiyi kışkırtır.',
-          '[[Tab]] basılı: silah ve eşya çarkı. [[T]] hızlıca iyileşir ya da yer.',
+          '[[E]] etkileşim: konuş, ata bin ve in, yerden al, yükü omzuna al (ot ve mantar toplarken basılı tut).',
+          '[[X]] diğer seçenekleri tek basışta açar (Sohbet Et, Bugünkü Planını Sor, Yöreyi Sor, Teslim Ol…).',
+          '[[Q]] basılı: iş (deri yüz, ara, bağla, göm, kapıyı kır, yıkan, evcilleştir…); kısa bas: önündekini kışkırt.',
+          '[[R]] şarjör değiştirir, [[F]] yakın dövüş, [[C]] çömelip gizlenir, [[Alt]] nişan alırken Odak.',
+          '[[Tab]] kısa bas: yumruk ile son silah arasında geç; basılı tut: silah ve eşya çarkı. [[T]] hızlıca iyileşir ya da yer.',
           '[[H]] atı ıslıkla çağırır, [[L]] fener, [[I]] çanta, [[V]] maske.',
-          '[[B]] basılı: kamp kur; kısa bas: büyük radar. [[M]] harita, [[J]] günlük, [[Esc]] duraklat.',
+          '[[B]] kamp kur, [[N]] geniş radar, [[M]] harita, [[J]] günlük, [[Esc]] ya da [[P]] duraklat.',
           '[[+]] ve [[−]] görüntüyü yakınlaştırır ya da uzaklaştırır.',
         ],
         en: [
-          '[[E]] interacts, mounts and dismounts. Hold it to open more options.',
-          '[[R]] reloads, [[F]] is melee, [[C]] crouches to sneak.',
-          '[[Q]] is Focus while aiming; when not aiming it antagonizes the person in front of you.',
-          'Hold [[Tab]] for the weapon and item wheel. [[T]] quickly heals or eats.',
+          '[[E]] interacts: talk, mount and dismount, pick things up, shoulder a load (hold it to gather herbs and mushrooms).',
+          '[[X]] opens the other options in one press (Chat, Ask About Their Day, Ask About the Area, Surrender…).',
+          'Hold [[Q]] for jobs (skin, search, hogtie, bury, break a door, wash, tame…); tap it to antagonize whoever is in front of you.',
+          '[[R]] reloads, [[F]] is melee, [[C]] crouches to sneak, [[Alt]] is Focus while aiming.',
+          'Tap [[Tab]] to switch between fists and your last weapon; hold it for the weapon and item wheel. [[T]] quickly heals or eats.',
           '[[H]] whistles for your horse, [[L]] lantern, [[I]] satchel, [[V]] mask.',
-          'Hold [[B]] to make camp; tap it for the big radar. [[M]] map, [[J]] journal, [[Esc]] pause.',
+          '[[B]] makes camp, [[N]] opens the wide radar, [[M]] map, [[J]] journal, [[Esc]] or [[P]] pause.',
           '[[+]] and [[−]] zoom the view in and out.',
         ],
       },
@@ -91,14 +93,14 @@
           'Sağ tık basılı: nişan al. Kolda L2 hedefe kilitlenir.',
           'Sol tık ateş eder; nişansız ateş etmek isabetsizdir.',
           '[[R]] ile şarjör değiştir. Mermiyi silahçıdan alırsın.',
-          'Zor anlarda nişan alırken [[Q]]: Odak zamanı yavaşlatır.',
+          'Zor anlarda nişan alırken [[Alt]]: Odak zamanı yavaşlatır.',
         ],
         en: [
           'Hold [[Tab]] and choose a weapon with the mouse.',
           'Hold right-click to aim. On a controller, L2 locks onto a target.',
           'Left-click fires; shooting without aiming is inaccurate.',
           'Reload with [[R]]. Buy ammo at a gunsmith.',
-          'In a tight spot press [[Q]] while aiming: Focus slows time down.',
+          'In a tight spot press [[Alt]] while aiming: Focus slows time down.',
         ],
       },
       tips: {
@@ -150,8 +152,8 @@
         en: ['how do I switch weapons', 'how to equip a gun', 'how to use an item', 'how to open the wheel'],
       },
       a: {
-        tr: '[[Tab]]’ı basılı tut: çark açılır. Fareyi istediğin yuvaya götürüp bırakınca o silah ele alınır. Çarkın ikinci sayfası **Eşyalar**dır; yiyecek ve ilaçları buradan kullanırsın.',
-        en: 'Hold [[Tab]] to open the wheel. Move the mouse to a slot and let go to equip that weapon. The second page is **Items**, where you use food and medicine.',
+        tr: '[[Tab]]’ı basılı tut: çark açılır. Fareyi istediğin yuvaya götürüp bırakınca o silah ele alınır. [[Tab]]’a kısa basmak yumrukla son silahın arasında geçer. Çarkın ikinci sayfası **Eşyalar**dır; yiyecek ve ilaçları buradan kullanırsın.',
+        en: 'Hold [[Tab]] to open the wheel. Move the mouse to a slot and let go to equip that weapon. A quick tap of [[Tab]] swaps between your fists and your last weapon. The second page is **Items**, where you use food and medicine.',
       },
       steps: {
         tr: [
@@ -182,18 +184,18 @@
         en: ['how do I use focus', 'how to slow down time', 'how to refill focus', 'dead eye'],
       },
       a: {
-        tr: 'Silahla nişan alırken [[Q]]’ya bas: zaman %35 hızına iner ve hedefleri rahatça vurursun. Açmak için Odak çubuğunun 12’nin üstünde olması gerekir.',
-        en: 'While aiming a gun press [[Q]]: time drops to 35% speed so you can pick your targets. The Focus bar must be above 12 to start it.',
+        tr: 'Silahla nişan alırken [[Alt]]’a bas: zaman %35 hızına iner ve hedefleri rahatça vurursun. Açmak için Odak çubuğunun 12’nin üstünde olması gerekir.',
+        en: 'While aiming a gun press [[Alt]]: time drops to 35% speed so you can pick your targets. The Focus bar must be above 12 to start it.',
       },
       steps: {
         tr: [
-          'Sağ tıkla nişan al, [[Q]]’ya bas.',
+          'Sağ tıkla nişan al, [[Alt]]’a bas (kolda R3).',
           'Odak açıkken çubuk hızla biter; nişanı bırakınca ya da çubuk bitince kapanır.',
           'Kapalıyken çubuk yavaş yavaş dolar.',
           'Çubuğun içindeki çekirdek zamanla azalır; kahve, tütün, sigara, puro, yılan yağı ve adaçayı onu doldurur.',
         ],
         en: [
-          'Aim with right-click and press [[Q]].',
+          'Aim with right-click and press [[Alt]] (R3 on a controller).',
           'The bar drains fast while Focus is on; it ends when you stop aiming or the bar runs out.',
           'When off, the bar refills slowly.',
           'The core inside the bar slowly shrinks over time; coffee, tobacco, cigarettes, cigars, snake oil and sage top it up.',
@@ -411,21 +413,23 @@
         en: ['world map', 'full map', 'whole map', 'big map', 'map image', 'where are the towns', 'where are the landmarks'],
       },
       a: {
-        tr: 'Bütün dünya, oyunun kendi harita çiziminde. Sürükleyerek gez, tekerlekle ya da iki parmakla yakınlaştır; bir kasabaya ya da yere tıklayınca sayfası açılır.',
-        en: 'The whole world, drawn in the game’s own map style. Drag to move around, zoom with the wheel or two fingers; click a town or place to open its page.',
+        tr: 'Bütün dünya, oyunun kendi harita çiziminde. Sürükleyerek gez, tekerlekle ya da iki parmakla yakınlaştır; bir kasabaya ya da yere tıklayınca sayfası açılır. Haritada önce yalnız **kasabaların adları** görünür; keşfetmenin tadı kaçmasın diye öbür yerler **SPOILER** düğmesinin arkasındadır.',
+        en: 'The whole world, drawn in the game’s own map style. Drag to move around, zoom with the wheel or two fingers; click a town or place to open its page. At first only **town names** are shown; to keep exploring fun, everything else sits behind the **SPOILER** button.',
       },
       stepsTitle: { tr: 'Haritayı okumak', en: 'Reading the map' },
       steps: {
         tr: [
+          'Sol üstteki **SPOILER** düğmesi (ya da [[S]]) önemli yerleri, yol hikâyelerinin keşif noktalarını, mezarlıkları, çiftlikleri, haydut kamplarını ve satılık mülkleri açar; seçimin hatırlanır.',
           'Çift çizgi ana yol, kesikli çizgi patika, traversli siyah çizgi demiryoludur. Izgaranın her karesi iki mildir (uzaktan bakınca dört).',
           'Kasabaların ve satılık mülklerin yeri her hayatta neredeyse aynıdır.',
-          'Önemli yerler, haydut kampları (kırmızı) ve çiftlikler hep aynı bölgededir ama yeni bir hayatta birkaç mil kayabilir.',
+          'Önemli yerler, keşif noktaları, haydut kampları (kırmızı) ve çiftlikler hep aynı bölgededir ama yeni bir hayatta birkaç mil kayabilir.',
           'Kıyının, göllerin, nehir kıvrımlarının ve yolların ayrıntısı her dünyada biraz farklıdır: bu harita örnek bir dünyadır.',
         ],
         en: [
+          'The **SPOILER** button in the top-left (or [[S]]) reveals landmarks, the trail stories’ points of interest, cemeteries, farms, bandit camps and properties for sale; your choice is remembered.',
           'A double line is a main road, a dashed line is a trail and a black line with ties is the railroad. Each grid square is two miles (four when zoomed out).',
           'Towns and properties for sale are almost always in the same place in every life.',
-          'Landmarks, bandit camps (red) and farms are always in the same area, but in a new life they can shift by a few miles.',
+          'Landmarks, points of interest, bandit camps (red) and farms are always in the same area, but in a new life they can shift by a few miles.',
           'The details of the coast, lakes, river bends and roads differ a little in every world: this map shows an example world.',
         ],
       },
@@ -433,7 +437,7 @@
         tr: ['Oyunda haritayı [[M]] ile açarsın; orada yalnızca gezdiğin yerler görünür.'],
         en: ['In the game, [[M]] opens the map; it only shows the places you have explored.'],
       },
-      rel: ['map', 'explore', 'towns'],
+      rel: ['map', 'explore', 'trails', 'towns'],
     },
     {
       id: 'newgame', cat: 'basics', tags: ['newgame', 'difficulty', 'aging'],
@@ -538,6 +542,43 @@
         en: ['**{{n:achievements.gold}}**: {{n:achievements.gold.perk}}. **{{n:achievements.fisher}}**: {{n:achievements.fisher.perk}}.'],
       },
       rel: ['skills', 'money', 'honor'],
+    },
+
+    {
+      id: 'touch', cat: 'basics', tags: ['device', 'controls'],
+      title: { tr: 'Telefon, tablet ve tarayıcıda oynamak', en: 'Playing on phones, tablets and in the browser' },
+      chip: { tr: 'Telefon ve tablet', en: 'Phone and tablet' },
+      q: {
+        tr: ['telefonda oynanır mı', 'tablette nasıl oynanır', 'dokunmatik kontroller', 'tarayıcıda oynamak', 'web sürümü var mı', 'telefonda oyun kasıyor'],
+        en: ['can I play on my phone', 'how to play on a tablet', 'touch controls', 'play in the browser', 'is there a web version', 'the game lags on my phone'],
+      },
+      a: {
+        tr: 'Oyun tarayıcıda da açılır ve telefonla tablette **dokunmatik kontrollerle** oynanır. Ekrana ilk dokunuşta düğmeler belirir. Sol yarıda sürükleyerek yürürsün, sağ yarıda sürükleyerek kamerayı döndürürsün.',
+        en: 'The game also runs in the browser and can be played on phones and tablets with **touch controls**. The buttons appear the first time you touch the screen. Drag on the left half to walk and on the right half to turn the camera.',
+      },
+      steps: {
+        tr: [
+          'Telefonu **yatay** tut; dik tutunca oyun çevirmeni ister. İlk dokunuşta tam ekrana geçer.',
+          'Sol çubuğu halkanın dışına itersen koşarsın (atta dörtnala).',
+          'Ateş, Nişan, Etkileşim ve İş düğmeleri sağdadır. İş düğmesinde o an yapılacak işin adı yazar: kısa dokun ya da basılı tut.',
+          'Silah çarkında dilime dokunarak seçersin; haritada sürükler, iki parmakla yakınlaştırırsın.',
+          'Kontrollerin tam listesi: **Kontroller → Dokunmatik** sekmesi.',
+          'Telefonda oyun ilk açılışta Orta grafikle ve 60 karede başlar; kare hızı uzun süre düşük kalırsa grafik seviyesi kendiliğinden iner.',
+        ],
+        en: [
+          'Hold the phone in **landscape**; in portrait the game asks you to rotate it. The first touch switches to full screen.',
+          'Push the left stick past the ring to run (gallop on a horse).',
+          'Fire, Aim, Interact and Work are on the right. The Work button shows what it will do right now: tap it or hold it.',
+          'Tap a slice of the weapon wheel to pick it; on the map, drag to pan and pinch to zoom.',
+          'For the full list see **Controls → Touch**.',
+          'On a phone the game starts with Medium graphics at 60 frames per second; if it stays sluggish for a while, the graphics level lowers itself.',
+        ],
+      },
+      tips: {
+        tr: ['Klavye, fare ya da oyun kolu kullanmaya başlayınca dokunmatik düğmeler gizlenir.', 'Tarayıcıda ana ekrana ekleyince oyun tam ekran açılır.'],
+        en: ['The touch buttons hide as soon as you use a keyboard, mouse or controller.', 'Add the game to your home screen from the browser to open it in full screen.'],
+      },
+      rel: ['controls', 'graphics', 'settings'],
     },
   ];
   if (typeof module === 'object' && module.exports) module.exports = A;

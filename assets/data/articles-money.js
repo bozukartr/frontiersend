@@ -206,13 +206,13 @@
       },
       steps: {
         tr: [
-          'Ağır yaralanan hedef çoğunlukla yere yığılır; yanına gidip [[E]]’yi basılı tutarak bağla.',
+          'Ağır yaralanan hedef çoğunlukla yere yığılır; yanına gidip [[Q]]’yu basılı tutarak bağla.',
           'Kementle yakalamak da işe yarar.',
           'Omzundakini ofisin içinde, eyerdekini ofis kapısında ya da şerifin masasında teslim et.',
           'Haydutları da teslim edebilirsin: canlı $5, ceset $2.',
         ],
         en: [
-          'A badly wounded target usually collapses; walk up and hold [[E]] to hogtie them.',
+          'A badly wounded target usually collapses; walk up and hold [[Q]] to hogtie them.',
           'Catching them with a lasso works too.',
           'Deliver someone on your shoulder inside the office, or on your saddle at the office door or the sheriff’s desk.',
           'You can turn in bandits too: $5 alive, $2 dead.',
