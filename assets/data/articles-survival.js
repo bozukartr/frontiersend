@@ -79,8 +79,8 @@
         en: ['how do I stop being thirsty', 'how to refill the canteen', 'where can I drink water', 'drinking from a river', 'dying of thirst'],
       },
       a: {
-        tr: 'Susuzluk oyun saatinde 4 azalır ve sıfırda saatte {{#:c.SURV.THIRST_HP}} can götürür; açlıktan daha tehlikelidir. Bir **matara** al (genel mağaza, {{$:items.canteen.p}}): 5 yudum alır, her yudum susuzluğu 32 doldurur. Kuyu, çeşme ve nehir başında dolar.',
-        en: 'Thirst drops 4 per game hour and costs {{#:c.SURV.THIRST_HP}} health an hour at zero, so it is more dangerous than hunger. Get a **canteen** (general store, {{$:items.canteen.p}}): it holds 5 sips, each restoring 32 thirst. Refill it at wells, fountains and rivers.',
+        tr: 'Susuzluk oyun saatinde 4 azalır ve sıfırda saatte {{#:c.SURV.THIRST_HP}} can götürür; açlıktan daha tehlikelidir. Bir **matara** al (genel mağaza, {{$:items.canteen.p}}): {{#:c.CANTEEN_MAX}} yudum alır, her yudum susuzluğu 32 doldurur. Kuyu, çeşme ve nehir başında dolar.',
+        en: 'Thirst drops 4 per game hour and costs {{#:c.SURV.THIRST_HP}} health an hour at zero, so it is more dangerous than hunger. Get a **canteen** (general store, {{$:items.canteen.p}}): it holds {{#:c.CANTEEN_MAX}} sips, each restoring 32 thirst. Refill it at wells, fountains and rivers.',
       },
       steps: {
         tr: [
@@ -505,18 +505,20 @@
         en: ['how do I wash', 'where can I take a bath', 'I am dirty', 'how to raise cleanliness', 'how to get a haircut', 'how to change my beard'],
       },
       a: {
-        tr: 'Otelde ya da çamaşırhanede **Sıcak Banyo** ({{$:svc.bath}}) seni tertemiz yapar ve ısıtır. Binalardaki lavaboda el yüz yıkamak temizliği biraz artırır. Saç ve sakal için **berbere** git ({{$:svc.barber}}).',
-        en: 'A **Hot Bath** ({{$:svc.bath}}) at a hotel or laundry gets you spotless and warm. Washing up at a basin indoors helps a little. For hair and beard, visit the **barber** ({{$:svc.barber}}).',
+        tr: 'Çamaşırhanede **Sıcak Banyo**, otelde resepsiyondan **Banyo Tut** ({{$:svc.bath}}) seni tertemiz yapar ve ısıtır; otelin banyoları **bodrumdadır**. Binalardaki lavaboda el yüz yıkamak temizliği biraz artırır. Saç ve sakal için **berbere** git ({{$:svc.barber}}).',
+        en: 'A **Hot Bath** at a laundry, or **Rent a Bath** at a hotel’s reception ({{$:svc.bath}}), gets you spotless and warm; hotel baths are in the **basement**. Washing up at a basin indoors helps a little. For hair and beard, visit the **barber** ({{$:svc.barber}}).',
       },
       steps: {
         tr: [
-          'Çiftlik evi ve malikanede kendi küvetin olur.',
-          'Sıcak kaynaklar da seni temizler.',
+          'Otelde sağdaki merdivenden bodruma in; yalnızca tuttuğun banyonun kapısı açılır, küvete girince birkaç saniyede temizlenirsin.',
+          '[{{n:items.soap_bar}}](#/a/item-soap_bar) ({{$:items.soap_bar.p}}, genel mağaza ya da eczane) ile olduğun yerde yıkanırsın.',
+          'Çiftlik evi ve malikanede kendi küvetin olur; sıcak kaynaklar da seni temizler.',
           'Berberde saç stilini, sakal ve bıyığını değiştirirsin.',
         ],
         en: [
-          'Farmhouses and the mansion have their own tub.',
-          'Hot springs get you clean too.',
+          'At a hotel, take the right-hand stairs down to the basement; only the bath you rented opens, and the tub gets you clean in seconds.',
+          '[{{n:items.soap_bar}}](#/a/item-soap_bar) ({{$:items.soap_bar.p}}, general store or pharmacy) lets you wash wherever you are.',
+          'Farmhouses and the mansion have their own tub; hot springs get you clean too.',
           'At the barber you can change your hairstyle, beard and mustache.',
         ],
       },

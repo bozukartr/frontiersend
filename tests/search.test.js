@@ -86,7 +86,9 @@ for (const A of all) {
   ok(fact('weapon-shotgun', 'tr', 'Hasar') === `${GAME.weapons.shotgun.dmg} × ${GAME.weapons.shotgun.pellets}`, 'saçmalı silahın hasarı');
   ok(/Mantar|Kinin/.test(fact('place-hermit', 'tr', 'Satılanlar')), 'yerdeki dükkânın malları');
   ok(fact('ach-towns', 'en', 'Perk') === GAME.achievements.find(a => a.id === 'towns').perk.en, 'başarım kazanımı');
-  ok(!entities.some(A => A.entity === 'ach' && /^story/.test(A.key)), 'hikâye başarımları yok');
+  ok(!entities.some(A => A.entity === 'ach' && /^(story|tale)/.test(A.key)), 'hikâye başarımları yok');
+  ok(!GAME.items.tale_horse, 'hikâye eşyası yok');
+  ok(/item-axe/.test(fact('item-firewood', 'tr', 'Nasıl bulunur')) && /explore/.test(fact('item-fe_opal', 'en', 'How to get it')), 'odunun ve keşif eşyasının kaynağı');
 }
 /* biçimler ve yer tutucu sözdizimi */
 ok(WD.money(0.5, 'tr') === '50¢' && WD.money(4.25, 'tr') === '$4,25' && WD.money(4.25, 'en') === '$4.25' && WD.money(30, 'en') === '$30', 'para biçimi');
@@ -258,6 +260,15 @@ const CASES = [
   ['işletmemin stoğu bitti', 'tr', 'supply', 1],
   ['nakliyeci nasıl tutulur', 'tr', 'supply', 1],
   ['arsaya ne kurulur', 'tr', 'build', 1],
+  ['arsaya ev kurabilir miyim', 'tr', ['build', 'homestead'], 2],
+  ['işletme defteri', 'tr', 'business', 1],
+  ['tezgaha nasıl geçilir', 'tr', 'business', 1],
+  ['work the counter', 'en', 'business', 1],
+  ['otelde banyo nerede', 'tr', ['hotel', 'clean'], 2],
+  ['ağaç kesmek', 'tr', ['item-axe', 'item-firewood'], 2],
+  ['balta', 'tr', 'item-axe', 1],
+  ['nal', 'tr', 'item-horseshoe', 1],
+  ['evimi nasıl döşerim', 'tr', 'homestead', 1],
   ['tekel nasıl olunur', 'tr', 'monopoly', 1],
   ['banka nasıl kurulur', 'tr', 'ownbank', 1],
   ['petrol nasıl bulunur', 'tr', 'oil', 1],

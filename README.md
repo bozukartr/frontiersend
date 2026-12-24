@@ -21,7 +21,7 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
 - **İki dil**: Türkçe ve İngilizce. Arayüz dili tarayıcıdan, `?lang=` parametresinden ya da sağ üstteki
   düğmeden seçilir ve hatırlanır. Arama her iki dilde de çalışır: Türkçe arayüzde İngilizce soru da bulunur.
 - **Tüm konular**: kategorilere göre bütün başlıklar (`#/topics`); altında “Oyun verisi” bölümü.
-- **Veri sayfaları**: 155 eşya, 9 silah, 7 at cinsi, 17 hayvan, 13 kasaba, 25 önemli yer ve 44 başarım için
+- **Veri sayfaları**: 219 eşya, 9 silah, 7 at cinsi, 17 hayvan, 13 kasaba, 25 önemli yer ve 50 başarım için
   kısa bir giriş cümlesi ve bir bilgi tablosu: fiyatı, satıldığı yerler, nasıl bulunduğu (av, balık, toplama,
   tarif, iş, sandık), satınca kabaca ne getirdiği ve en iyi alıcıları, etkisi, hangi tariflerde kullanıldığı,
   hayvanın canı ve yaşadığı yerler, atın hızı ve dayanıklılığı, kasabanın binaları… “kinin nerede satılır”,
@@ -51,10 +51,10 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
 
 ## Dünya haritası nasıl üretilir?
 
-Oyun deposunda `node tools/wiki-map.js` (wiki deposu oyunun yanında klonlu olmalı; `--root <klasör>`, `--seed`,
-`--scale`, `--quality`). Araç oyunu başsız tarayıcıda açar, dünyayı sabit bir tohumla (1890) oyunun kendi
-üreticisiyle kurar ve haritayı oyunun harita çizimiyle (kâğıt dokusu, kıyı mürekkebi, eş yükselti çizgileri,
-binalar, yollar, patikalar, demiryolları, mil ızgarası, bölge adları) döşemeler hâlinde çizer:
+Oyun deposunda `node tools/wiki-map.js` (wiki deposu oyunun yanında klonlu olmalı; `--root <klasör>`, `--scale`,
+`--quality`). Araç oyunu başsız tarayıcıda açar, oyunun tek haritasını (`js/world.json`) yükler ve oyunun harita
+çizimiyle (kâğıt dokusu, kıyı mürekkebi, eş yükselti çizgileri, binalar, yollar, patikalar, demiryolları, mil
+ızgarası, bölge adları) döşemeler hâlinde çizer:
 
 - `assets/map/<düzey>/<x>-<y>.webp`: 512 piksellik döşemeler, 6 düzey (384 pikselden 12.288 piksele; yaklaşık 23 MB).
   Her düzey kendi ölçeğinde çizilir, çizgiler uzaktan da okunur kalır.
@@ -63,9 +63,7 @@ binalar, yollar, patikalar, demiryolları, mil ızgarası, bölge adları) döş
 - `assets/js/map.js`: görüntüleyici. Ekranda kalan döşemeleri yükler, en küçük düzey hep altta durur; en
   ayrıntılı düzeyden de yakına gidilince pikseller keskin büyür.
 
-Dünya her yeni hayatta farklı üretilir. Kasabaların ve satılık mülklerin yeri hemen hemen aynıdır; önemli yerler,
-kamplar ve çiftlikler aynı bölgede kalır ama birkaç mil kayabilir; kıyının, göllerin, nehir kıvrımlarının ve
-yolların ayrıntısı değişir. Sayfa bunu söyler. Harita yalnız dünya üretimi ya da harita çizimi değişince
+Dünya her hayatta aynıdır; sayfa bunu söyler. Harita yalnız `js/world.json` ya da oyunun harita çizimi değişince
 yeniden üretilmelidir (her üretim depoya yeni döşemeler ekler).
 
 ## Oyun verisi: tek kaynak
