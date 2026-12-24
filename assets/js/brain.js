@@ -434,6 +434,9 @@
     const tn = (id, L) => G.towns.find(t => t.id === id).n[L];
     const route = (a, b) => { const r = RL.find(x => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return r || null; };
     const TOT = (w) => (w.dmg || 0) * (w.pellets || 1);
+    /* bir canı kaç isabet bitirir (oyunda js/entities.js shoot, melee): kurşun nişancılıkla (%3), bıçak güçle (%5) artar;
+       yetenekler 1. seviyede başlar. Ok ve dinamit yetenekten etkilenmez */
+    const HITS = (hp, w, lvl = 1) => Math.ceil(hp / (TOT(w) * (w.melee ? 1.05 : w.kind === 'bow' || w.item ? 1 : 1 + lvl * 0.03)) - 1e-9);
     /* saniyedeki hasar: şarjörü boşaltıp yeniden doldurmak dâhil */
     const DPS = (w) => (w.clip && w.rate ? TOT(w) * w.clip / ((w.clip - 1) * w.rate + (w.reload || w.rate)) : 0);
     const peltP = (a) => (a.pelt && items[a.pelt[0]] ? items[a.pelt[0]].p * a.pelt[1] : 0);
@@ -601,6 +604,14 @@
       const price = goal ? (goal.e.ent.kind === 'building' ? bz(goal.e.ent).p : goal.e.ent.obj.p) : usd;
       if (!price) return null;
       const Y = sellable.e.ent, best = sellTo(Y.key), T = (tr, en) => tt(L, tr, en);
+      if (goal && goal.e.ent.kind === 'item') {   // "bandaj için kaç civanperçemi": tarifte geçiyorsa malzeme sayısıdır, satış hesabı değil
+        const r = G.recipes.find(x => x.out && x.out[goal.e.ent.key] && x.need[Y.key]);
+        if (r) {
+          const o = r.out[goal.e.ent.key], oth = Object.keys(r.need).filter(k => k !== Y.key);
+          return ans('recipe', T(`${b(r.need[Y.key] + ' ' + Y.n.tr)}`, `${b(r.need[Y.key] + ' × ' + Y.n.en)}`) + (oth.length ? T(', ayrıca ', ', plus ') + list(oth.map(k => `${r.need[k]} ${G.items[k].n[L]}`), L) : '') + (o > 1 ? T(`; ${o} tane çıkar`, `; makes ${o}`) : '') + '.', goal.e.ent.page,
+            { type: 'recipe', out: goal.e.ent.page, n: o, need: Object.entries(r.need).map(([k, v]) => ({ page: 'item-' + k, id: 'item:' + k, n: G.items[k].n[L], v })), fee: 0 });
+        }
+      }
       const opts = [best.find(x => x.towns.length), best[0]].filter((x, i, a) => x && a.indexOf(x) === i);
       const rows = opts.map(x => ({ k: x.places[0] ? x.places[0].n[L] : shops[x.s].n[L], v: Math.ceil(price / x.v - 1e-9), t: `${money(x.v, L)} × ${Math.ceil(price / x.v - 1e-9)}` }));
       const text = T(`${b(rows[0].v + ' ' + Y.n.tr)}: ${rows[0].k} tanesine ${money(opts[0].v, L)} verir${goal ? ', ' + goal.e.ent.n.tr + ' ' + money(price, L) : ''}.`, `${b(rows[0].v + ' × ' + Y.n.en)}: the ${rows[0].k} pays ${money(opts[0].v, L)} each${goal ? ' and the ' + goal.e.ent.n.en + ' costs ' + money(price, L) : ''}.`)
@@ -617,6 +628,7 @@
       if (cs.includes('pistol') || cs.includes('long')) cs = cs.filter(c => c !== 'weapon');
       const one = cs[0] || null;
       if (!one && !(q.tag('buy') || q.tag('which') || q.tag('what') || q.tag('afford') || q.tag('advice'))) return null;
+      if (one && q.adj && q.adj.key === 'price') return null;   // "en ucuzu": sıralama kuralı verir
       const pick = (c) => {
         const C = CLS[c], all = C.list().filter(e => (c === 'biz' ? bz(e).p : e.obj.p) > 0);
         const price = (e) => (c === 'biz' ? bz(e).p : e.obj.p);
@@ -628,8 +640,14 @@
         const R = pick(one), C = CLS[one];
         const card = { type: 'budget', cls: one, budget: $, rows: C.list().filter(e => R.price(e) > 0).sort((a, z) => R.price(a) - R.price(z)).map(e => ({ page: e.page, id: e.id, n: e.n[L], v: R.price(e), t: money(R.price(e), L), ok: R.price(e) <= $ })), best: R.ok[0] && R.ok[0].page };
         if (!R.ok.length) return ans('budget', T(`${money($, L)} yetmiyor. En ucuzu ${nm(R.next, L)}: ${money(R.price(R.next), L)}.`, `${money($, L)} is not enough. The cheapest is the ${nm(R.next, L)} at ${money(R.price(R.next), L)}.`), C.page, card);
-        const best = R.ok[0], rest = R.ok.slice(1, 4);
-        const text = T(`${nm(best, L)} (${money(R.price(best), L)}) bu parayla alabileceğinin en iyisi.`, `The ${nm(best, L)} (${money(R.price(best), L)}) is the best you can afford.`)
+        // "300 dolara en hızlı at": sorulan özelliğe göre sıralanır, genel iyiliğe göre değil
+        const m = q.adj && q.adj.key !== 'price' && C.m[q.adj.key];
+        if (m) R.ok.sort((a, z) => q.adj.dir * (m.get(z) - m.get(a)) || R.price(a) - R.price(z));
+        card.best = R.ok[0].page;
+        const best = R.ok[0], rest = R.ok.slice(1, 4), lab = m && low(m.n[L === 'tr' ? 0 : 1], L);
+        const text = m ? T(`${nm(best, L)} (${money(R.price(best), L)}): ${lab} ${m.fmt(m.get(best), L, best)}, bu paraya en iyisi.`, `The ${nm(best, L)} (${money(R.price(best), L)}): ${lab} ${m.fmt(m.get(best), L, best)}, the best for that money.`)
+          + (rest.length ? ' ' + T('Diğerleri: ', 'Others: ') + rest.slice(0, 2).map(e => `${e.n[L]} ${m.fmt(m.get(e), L, e)}`).join(', ') + '.' : '')
+          : T(`${nm(best, L)} (${money(R.price(best), L)}) bu parayla alabileceğinin en iyisi.`, `The ${nm(best, L)} (${money(R.price(best), L)}) is the best you can afford.`)
           + (rest.length ? ' ' + T('Diğerleri: ', 'Others: ') + rest.map(e => `${e.n[L]} ${money(R.price(e), L)}`).join(', ') + '.' : '')
           + (R.next ? ' ' + T(`${R.next.n[L]} için ${money(R.price(R.next) - $, L)} daha gerekir.`, `The ${R.next.n[L]} needs ${money(R.price(R.next) - $, L)} more.`) : '');
         return ans('budget', text, best.page, card, { cls: one });
@@ -680,10 +698,10 @@
       if (!shot || (!an && !wp.length)) return null;
       const T = (tr, en) => tt(L, tr, en);
       const guns = CLS.weapon.list().filter(e => wo(e).clip || e.weapon);
-      const calc = (a, w) => Math.ceil(a.obj.hp / TOT(wo(w)));
+      const calc = (a, w) => HITS(a.obj.hp, wo(w));
       if (an) {
         const rows = guns.map(g => ({ page: g.page, id: g.id, n: g.n[L], v: calc(an, g), t: num(calc(an, g), L) })).sort((a, z) => a.v - z.v);
-        const g = wp.length ? rows.find(r => r.id === wp[0].id) || { n: wp[0].n[L], v: Math.ceil(an.obj.hp / TOT(wo(wp[0]))) } : null;
+        const g = wp.length ? rows.find(r => r.id === wp[0].id) || { n: wp[0].n[L], v: HITS(an.obj.hp, wo(wp[0])) } : null;
         const card = { type: 'shots', animal: an.page, hp: an.obj.hp, rows, hl: g && g.id };
         const one = rows.filter(r => r.v === 1).map(r => r.n);
         const text = g ? T(`${b(g.n)} ile ${low(an.n.tr, L)} ${g.v === 1 ? '**tek atışta** devrilir' : `${b(g.v + ' isabette')} devrilir`} (canı ${an.obj.hp}).`, `The ${b(g.n)} takes ${g.v === 1 ? '**one shot**' : b(g.v + ' hits')} to bring down the ${low(an.n.en, L)} (${an.obj.hp} health).`)
@@ -1078,7 +1096,7 @@
       toks.forEach((t, i) => {
         if (t.num == null) return;
         const nx = toks[i + 1], pv = toks[i - 1];
-        const isUsd = (pv && pv.dollar) || (nx && (nx.dollar || /^(dolar|dollar)/.test(nx.f))) || (tags.has('afford') && !(nx && Object.keys(NUMW).length && s.A.some(h => h.i === i + 1 && h.e.type === 'ent')));
+        const isUsd = (pv && (pv.dollar || (/^(dolar|dollar)/.test(pv.f) && !(toks[i - 2] && toks[i - 2].num != null)))) || (nx && (nx.dollar || /^(dolar|dollar)/.test(nx.f))) || (tags.has('afford') && !(nx && Object.keys(NUMW).length && s.A.some(h => h.i === i + 1 && h.e.type === 'ent')));
         if (isUsd) q.dollars = q.dollars || t.num; else if (q.count == null) { q.count = t.num; q.countAt = i; }
       });
       // sayı + ad çiftleri: "10 ayı 5 kurt postu"
@@ -1136,7 +1154,8 @@
       if (S1 && !STRONG.has(by) && t0 && t0.sem > 0.86 && !(byId.get(t0.id) || {}).entity && by !== 'fact') conf = Math.min(conf, by === 'entity' ? 0.45 : 0.55);
       // doğrudan yanıt: soru, yanıt bankasındaki bir cümleyle neredeyse aynıysa
       const D_ = T_.say, top = t0 ? t0.sem : 0;
-      const say = D_ && D_.s > 0.7 && D_.s >= top - (D_.u.id === (t0 && t0.id) ? 0.15 : 0.07) && !(q.tag('which') && !/hangi|kaç |which|what/i.test(D_.u.text)) && unk < 0.5 && !(S1 && STRONG.has(by) && conf > 0.9 && D_.s < 0.95) ? D_.u : null;
+      const say = D_ && D_.s > 0.7 && D_.s >= top - (D_.u.id === (t0 && t0.id) ? 0.15 : 0.07) && !(q.tag('which') && !/hangi|kaç |which|what/i.test(D_.u.text)) && unk < 0.5 && !(S1 && STRONG.has(by) && conf > 0.9 && D_.s < 0.95)
+        && !(q.tag('how') && /^(Evet|Yes)\b/.test(D_.u.say) && !/nasıl|how/i.test(D_.u.text)) ? D_.u : null;   // "nasıl" sorusuna "evet" denmez: konunun adımları gelir
       const res = { L, q, by, S1, conf, T: T_, t0, unk, say };
       return res;
     }
@@ -1220,7 +1239,7 @@
       return f;
     }
 
-    return { ask, understand, recall, ents: ENT, classes: CLS, sellTo, whereSold, route, inTown, fact, dps: (id) => DPS(G.weapons[id]), total: (id) => TOT(G.weapons[id]), money, num, stats: () => ({ entities: ENT.size, phrases: { tr: SEM.tr.U.length, en: SEM.en.U.length }, vocab: { tr: surface.tr.size, en: surface.en.size } }) };
+    return { ask, understand, recall, ents: ENT, classes: CLS, sellTo, whereSold, route, inTown, fact, dps: (id) => DPS(G.weapons[id]), hits: (hp, id, lvl) => HITS(hp, G.weapons[id], lvl), total: (id) => TOT(G.weapons[id]), money, num, stats: () => ({ entities: ENT.size, phrases: { tr: SEM.tr.U.length, en: SEM.en.U.length }, vocab: { tr: surface.tr.size, en: surface.en.size } }) };
   }
   return { create };
 });

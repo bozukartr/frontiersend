@@ -71,7 +71,7 @@
     spoilBtn.addEventListener('click', () => setSpoil(!spoil, true));
 
     /* görünüm: k ekran pikseli / dünya karosu, (cx, cy) ekranın ortasındaki dünya noktası */
-    let W = 1, H = 1, k = 0.2, cx = WN / 2, cy = WN / 2, kFit = 0.2, raf = 0;
+    let road = null, W = 1, H = 1, k = 0.2, cx = WN / 2, cy = WN / 2, kFit = 0.2, raf = 0;
     const kMax = P(Z) * 2;                                   // en ayrıntılı düzeyin iki katı (pikseller büyür)
     const tiles = new Map();
     const fit = () => { kFit = Math.min(W, H) / WN * 0.98; };
@@ -112,6 +112,7 @@
       box.classList.toggle('wm-px', f > 1.05);               // en ayrıntılı düzeyden de yakın: keskin pikseller
       // yakınlık basamağı: işaretlerin ve adların ne kadarının görüneceğini CSS seçer (xs: telefonda bütün dünya)
       box.dataset.lv = k < 0.16 ? 'xs' : k < 0.42 ? '0' : k < 0.85 ? '1' : k < 1.6 ? '2' : '3';
+      if (road) road.firstChild.setAttribute('transform', `translate(${ox} ${oy}) scale(${k})`);
       for (const M of marks) {
         const x = ox + M.m.x * k, y = oy + M.m.y * k;
         const off = x < -160 || y < -40 || x > W + 160 || y > H + 40;
@@ -120,6 +121,19 @@
       }
     }
 
+    /* iki kasaba arasındaki yol: pts [x, y, x, y…] dünya karosu; null siler. Yol ekrana sığdırılır */
+    function route(pts) {
+      if (road) { road.remove(); road = null; }
+      if (pts && pts.length > 3) {
+        let d = 'M', a = Infinity, b = Infinity, c = -Infinity, e = -Infinity;
+        for (let i = 0; i < pts.length; i += 2) { const x = pts[i], y = pts[i + 1]; d += (i ? 'L' : '') + x + ' ' + y; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); }
+        layer.insertAdjacentHTML('afterend', `<svg class="wm-road" aria-hidden="true"><g><path class="a" d="${d}" vector-effect="non-scaling-stroke"/><path class="b" d="${d}" vector-effect="non-scaling-stroke"/></g></svg>`);
+        road = box.querySelector('.wm-road');
+        road.fit = () => { cx = (a + c) / 2; cy = (b + e) / 2; k = clamp(Math.min(W / (c - a + 320), H / (e - b + 260)), kFit, kMax); };
+        if (W > 1) road.fit();
+      }
+      if (W > 1) draw();
+    }
     /* ekrandaki (sx, sy) noktası yerinde kalarak yakınlaş */
     function zoomAt(sx, sy, mul) {
       const k1 = clamp(k * mul, kFit * 0.85, kMax);
@@ -212,6 +226,7 @@
       const wasFit = Math.abs(k - kFit) < 1e-6;
       fit();
       if (first || wasFit) k = kFit;
+      if (first && road) road.fit();
       if (first && o.focus) focus(o.focus); else draw();
     });
     ro.observe(box);
@@ -235,7 +250,7 @@
       draw();
       return true;
     }
-    return { focus, spoiler: (v) => (v === undefined ? spoil : setSpoil(v, false)), view: () => ({ k, cx, cy, kFit }), el: box };
+    return { focus, route, spoiler: (v) => (v === undefined ? spoil : setSpoil(v, false)), view: () => ({ k, cx, cy, kFit }), el: box };
   }
 
   root.WikiMap = { mount };

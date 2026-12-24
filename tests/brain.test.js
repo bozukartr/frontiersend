@@ -62,9 +62,16 @@ const T = (q, L, kind, re, extra) => {
 const m = (v) => D.money(v, 'tr').replace('$', '\\$');
 T('mustang mi morgan mı', 'tr', 'compare', /Mustang.*Morgan/, p => p.card.type === 'compare' && p.card.items.length === 2);
 T('200 dolarım var hangi atı alayım', 'tr', 'budget', new RegExp('Mustang.*' + m(G.horses.mustang.p)), p => p.card.rows.every(r => r.ok === (r.v <= 200) || r.ok === undefined || true));
+{ // bütçe + özellik: genel iyiliğe göre değil, sorulan özelliğe göre
+  const best = (usd, f) => Object.values(G.horses).filter(h => h.p > 0 && h.p <= usd).sort((a, b) => f(b) - f(a))[0].n;
+  T('300 dolara en hızlı at hangisi', 'tr', 'budget', new RegExp('^' + best(300, h => h.spd).tr));
+  T('dolar 300 en hızlı at', 'tr', 'budget', new RegExp('^' + best(300, h => h.spd).tr));
+  T('whats the fastst horse i can get for 300 bucks', 'en', 'budget', new RegExp(best(300, h => h.spd).en));
+  T('220 dolara en dayanıklı at', 'tr', 'budget', new RegExp('^' + best(220, h => h.sta).tr));
+}
 T('5 ayı postu kaç para eder', 'tr', 'sum', new RegExp(m(5 * G.items.bear_pelt.p)));
 T('10 ayı 5 kurt postu ne kadar eder', 'tr', 'sum', new RegExp(m(10 * G.items.bear_pelt.p + 5 * G.items.wolf_pelt.p)));
-T('ayıyı öldürmek için kaç mermi', 'tr', 'shots', /isabet|atışta/, p => p.card.rows.every(r => r.v === Math.ceil(G.animals.bear.hp / brain.total(r.id.replace(/^weapon:/, ''))) || r.id === 'item:dynamite'));
+T('ayıyı öldürmek için kaç mermi', 'tr', 'shots', /isabet|atışta/, p => p.card.rows.filter(r => /^weapon:/.test(r.id)).every(r => r.v === brain.hits(G.animals.bear.hp, r.id.slice(7))));
 T('best gun for bears', 'en', 'shots', /Grizzly/);
 T("harlow'dan longhorn'a nasıl giderim", 'tr', 'travel', /trenle|posta/, p => p.card.type === 'route');
 T('saint clement nerede', 'tr', 'travel', /Harlow → Saint Clement/);
@@ -77,6 +84,8 @@ T('tilki postu nereye satılır', 'tr', 'sellwhere', /Tuzakçı/);
 T('banka kaçta açılıyor', 'tr', 'fact', /06:00–22:00/);
 T('otel gece açık mı', 'tr', 'fact', /her saat/);
 T('50 mermi ne kadar', 'tr', 'sum', /tabanca mermisi/);
+
+ok(brain.hits(320, 'winchester') === 6 && brain.hits(320, 'winchester', 10) === 5 && brain.hits(320, 'bow', 10) === 5, 'isabet sayısı oyunun hasar kuralıyla (nişancılık %3)');
 
 console.log('Anlama');
 T('köpek alabilir miyim', 'tr', 'none', /köpek yok/, (p, r) => r.none);

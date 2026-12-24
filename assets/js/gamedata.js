@@ -500,5 +500,5 @@
     return idx;
   }
 
-  return { fill, fillText, get, FMT, entities, nameIndex, money, moneyRange, num, pct, ICAT, LANGS };
+  return { fill, fillText, get, FMT, entities, nameIndex, money, moneyRange, num, pct, ICAT, LBL, LANGS };
 });

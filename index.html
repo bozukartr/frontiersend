@@ -6,50 +6,48 @@
   <title>Frontier’s End Wiki</title>
   <meta name="description" content="Frontier’s End oyun rehberi: takıldığın şeyi sor, cevabını bul. Game guide for Frontier’s End: ask and find the answer.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e9dfc8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17120d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/rye-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/old-standard-tt-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/wiki.css">
 </head>
 <body data-mode="home">
   <header class="bar">
-    <a class="all-link" href="#/map" data-t="mapLink">Harita</a>
-    <a class="all-link" href="#/topics" data-t="allTopics">Tüm konular</a>
+    <a class="brand" href="#/" aria-label="Frontier’s End Wiki">
+      <img class="emblem" src="assets/img/logo.svg" alt="" width="76" height="76">
+      <span class="word">Frontier’s End</span>
+      <span class="badge" lang="en">Wiki</span>
+    </a>
     <div class="lang" role="group" aria-label="Dil / Language">
       <button type="button" data-lang="tr">TR</button>
       <button type="button" data-lang="en">EN</button>
     </div>
+    <nav class="nav" aria-label="Bölümler / Sections"></nav>
   </header>
 
   <main class="stage">
-    <div class="brand-block">
-      <a class="brand" href="#/" aria-label="Frontier’s End Wiki">
-        <img class="emblem" src="assets/img/logo.svg" alt="" width="76" height="76">
-        <span class="word">Frontier’s End</span>
-        <span class="badge" lang="en">Wiki</span>
-      </a>
-      <p class="tagline" data-t="tagline">Oyunda takıldığın her şeyi sor.</p>
-    </div>
-
     <form class="search" role="search" autocomplete="off">
       <svg class="ico s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" name="q" spellcheck="false" enterkeyhint="search"
              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
       <button class="clear" type="button" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <button class="go" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+      <button class="go" type="submit"></button>
       <ul id="suggest" class="suggest" role="listbox" hidden></ul>
     </form>
 
-    <div class="faq" aria-label="Sık sorulanlar"></div>
+    <div class="faq"></div>
+    <div class="depts"></div>
 
     <div id="view" aria-live="polite"></div>
   </main>
 
   <footer class="foot">
     <span data-t="footer">Frontier’s End oyun rehberi</span>
-    <span class="dot">·</span>
     <a href="#/topics" class="foot-topics"></a>
+    <span class="foot-v"></span>
   </footer>
 
   <div class="toast" role="status" hidden></div>
@@ -66,10 +64,17 @@
   <script src="assets/data/articles-law.js"></script>
   <script src="assets/data/articles-life.js"></script>
   <script src="assets/data/game.js"></script>
-  <script src="assets/js/gamedata.js"></script>
+  <script src="assets/data/routes.js"></script>
   <script src="assets/data/map.js"></script>
+  <script src="assets/data/words.js"></script>
+  <script src="assets/data/phrases.js"></script>
+  <script src="assets/data/facts.js"></script>
+  <script src="assets/js/gamedata.js"></script>
   <script src="assets/js/map.js"></script>
   <script src="assets/js/search.js"></script>
+  <script src="assets/js/brain.js"></script>
+  <script src="assets/js/cards.js"></script>
+  <script src="assets/js/pages.js"></script>
   <script src="assets/js/app-data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
