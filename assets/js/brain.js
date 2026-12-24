@@ -380,6 +380,7 @@
     const known = (L, f) => {
       if (surface[L].has(f)) return true;
       if (L === 'tr' && /^.{2,}[ae]bil(ir|iyor|di|mek|ecek|se)/.test(f)) return true;   // uçabilir, koyabilir: gerçek sözcük
+      if (L === 'tr' && /^.{2,}[ae]ca(k|g)/.test(f)) return true;                            // olacak, yapacağım
       for (const [s, d] of stems(L, f)) if (d && s.length >= 3 && d <= 4 && rootSet[L].has(s) && (s.length >= 4 || f.length - s.length >= 3)) return true;
       for (const [s, d] of stems(L, f)) if (d && surface[L].has(s) && (s.length >= 4 ? d <= 4 : s.length === 3 ? d <= 2 && f.length - s.length <= 5 : s.length === 2 && NOUN.test(f.slice(2)))) return true;
       return false;
@@ -605,8 +606,13 @@
 
     /* "X için kaç Y satmam lazım" */
     rule('needcount', (q, L) => {
-      if (!q.tag('howmany') || !(q.tag('need') || q.tag('sell') || q.tag('buy'))) return null;
-      const s = q.Eh.filter(h => h.e.ent.kind === 'item' && sellTo(h.e.ent.key).length);
+      if (!q.tag('howmany') || !(q.tag('need') || q.tag('sell') || q.tag('buy') || (q.dollars && q.C.some(c => c.cls === 'fish' || c.cls === 'pelt')))) return null;
+      let s = q.Eh.filter(h => h.e.ent.kind === 'item' && sellTo(h.e.ent.key).length);
+      if (!s.length && q.dollars) {   // tür adıyla: o türün en çok para eden, satılabilen üyesi
+        const c = q.C.find(x => x.cls === 'fish' || x.cls === 'pelt');
+        const e = c && CLS[c.cls].list().filter(e => sellTo(e.key).length && !legendary.has(e.key)).sort((a, z) => sellTo(z.key)[0].v - sellTo(a.key)[0].v)[0];
+        if (e) s = [{ i: c.i, len: c.len, depth: 0, e: { ent: e } }];
+      }
       if (!s.length) return null;
       const kac = q.toks.findIndex(t => t.f === 'kac' || t.f === 'many');
       const sellable = s.find(h => h.i > kac) || s[s.length - 1];
@@ -705,7 +711,7 @@
     /* kaç mermide ölür */
     rule('shots', (q, L) => {
       const an = q.E.find(e => e.kind === 'animal'), wp = q.E.filter(e => e.kind === 'weapon' || e.weapon);
-      const shot = q.tag('shots') || (an && q.C.some(c => /^(weapon|pistol|long)$/.test(c.cls)) && (q.sup || q.adj || q.tag('which') || q.tag('kill') || q.tag('need'))) || (an && q.tag('kill') && q.attrs.includes('clip')) || (q.tag('kill') && (q.tag('howmany') || wp.length));
+      const shot = q.tag('shots') || (an && q.C.some(c => /^(weapon|pistol|long)$/.test(c.cls)) && (q.sup || q.adj || q.tag('which') || q.tag('kill') || q.tag('need'))) || (an && !wp.length && (q.attrs.includes('clip') || (q.tag('kill') && (q.tag('with') || q.tag('use'))) || (q.tag('howmany') && q.C.some(c => c.cls === 'ammo')))) || (q.tag('kill') && (q.tag('howmany') || wp.length));
       if (!shot || (!an && !wp.length)) return null;
       const T = (tr, en) => tt(L, tr, en);
       const guns = CLS.weapon.list().filter(e => wo(e).clip || e.weapon);
@@ -854,6 +860,11 @@
 
     /* sıralama: en …, "hızlı at", "hangi at daha hızlı" */
     rule('rank', (q, L) => {
+      // "silah menzili", "hangi silah kaç mermi alıyor": sıfat yok ama tür ve ölçülebilir bir özellik var
+      if (!q.adj && q.C.length && !q.E.length && !q.resid.length && !q.dollars && !q.tag('how') && !q.tag('why')) {
+        const c = q.C.find(x => CLS[x.cls] && !x.mine), k = c && q.attrs.find(a => a !== 'price' && a !== 'value' && CLS[c.cls].m[a]);
+        if (k) { q.adj = { key: k, dir: 1, i: c.i + c.len, len: 0 }; q.sup = true; }
+      }
       if (!q.adj || (!q.C.length && !/^(value|health)$/.test(q.adj.key)) || q.E.some(e => e.kind !== 'town' && e.kind !== 'service')) return null;
       const c0 = q.C.filter(c => CLS[c.cls]);
       if (!c0.length && q.sup && q.adj.key === 'value' && !q.E.length && q.resid.length < 2) c0.push({ cls: 'loot', i: q.adj.i + q.adj.len, len: 0 });
@@ -951,7 +962,7 @@
       const T = (tr, en) => tt(L, tr, en);
       const E = q.E[0];
       if (!E) {
-        const c = q.C.find(x => /^(weapon|pistol|long|ammo|horse|med|food|coat|hat|house)$/.test(x.cls) && !x.mine);
+        const c = q.C.find(x => /^(weapon|pistol|long|ammo|horse|med|food|coat|hat|house)$/.test(x.cls) && (!x.mine || q.tag('not')));   // "tabancam yok, nereden bulurum"
         if (!c || q.resid.length || !(q.tag('where') || q.tag('sold'))) return null;
         const bs = { weapon: ['gunsmith'], pistol: ['gunsmith'], long: ['gunsmith'], ammo: ['gunsmith', 'general'], horse: ['stable'], med: ['doctor', 'pharmacy'], food: ['general', 'bakery', 'saloon'], coat: ['tailor'], hat: ['tailor'], house: ['land'] }[c.cls];
         const C = CLS[c.cls], ids = [...new Set(bs.flatMap(inTown))], l = C.list().filter(e => e.obj.p > 0).sort((a, z) => a.obj.p - z.obj.p);
@@ -1042,6 +1053,7 @@
     rule('entity', (q, L) => {
       const es = uniqE(q.E.filter(e => byId.has(e.page) && byId.get(e.page).entity));
       const E = es[0];
+      if (E && E.kind === 'ach' && !/ba[sş]ar[iı]m|achievement|trophy|kupa/i.test(q.toks.map(t => t.raw).join(' ')) && (q.tags.size || q.toks.length > lex(E.n[L]).length)) return null;   // "kamp ateşinde ne pişer" başarım sorusu değil
       if (!E || q.resid.length > 0 || (E.kind === 'animal' && q.tag('howq') && q.tag('kill'))) return null;
       if (q.E.some(e => e !== E && e.kind !== E.kind)) return null;
       const A = byId.get(E.page);
@@ -1166,7 +1178,7 @@
       // doğrudan yanıt: soru, yanıt bankasındaki bir cümleyle neredeyse aynıysa
       const D_ = T_.say, top = t0 ? t0.sem : 0;
       const say = D_ && D_.s > 0.7 && D_.s >= top - (D_.u.id === (t0 && t0.id) ? 0.15 : 0.07) && !(q.tag('which') && !/hangi|kaç |which|what/i.test(D_.u.text)) && unk < 0.5 && !(S1 && STRONG.has(by) && conf > 0.9 && D_.s < 0.95)
-        && !(q.tag('how') && /^(Evet|Yes)\b/.test(D_.u.say) && !/nasıl|how/i.test(D_.u.text)) ? D_.u : null;   // "nasıl" sorusuna "evet" denmez: konunun adımları gelir
+        && !(q.tag('how') && /^(Evet|Yes|Hayır|No)\b/.test(D_.u.say) && !/nasıl|how/i.test(D_.u.text)) ? D_.u : null;   // "nasıl" sorusuna "evet" denmez: konunun adımları gelir
       const res = { L, q, by, S1, conf, T: T_, t0, unk, say };
       return res;
     }

@@ -83,7 +83,7 @@
       en: 'play on mobile|is it on ios|android version|how do I shoot on a phone|move the touch buttons|buttons are too small|install as an app|add to home screen|left handed touch layout|mobile controls',
     },
     hunger: {
-      tr: 'acıktım|karnım aç|açlıktan ölüyorum|ne yiyebilirim|yemeği nereden bulurum|aç kalınca ne olur|açlık çubuğu bitti|nasıl yemek yerim|karnımı nasıl doyururum|yiyecek nereden alınır|açlıktan canım gidiyor|erzak lazım|kilo alıyor muyum',
+      tr: 'acıktım|karnım acıktı|çok acıktım|açım|karnım aç|açlıktan ölüyorum|ne yiyebilirim|yemeği nereden bulurum|aç kalınca ne olur|açlık çubuğu bitti|nasıl yemek yerim|karnımı nasıl doyururum|yiyecek nereden alınır|açlıktan canım gidiyor|erzak lazım|kilo alıyor muyum',
       en: 'I am hungry|I am starving|what can I eat|where do I find food|what happens if I do not eat|how do I eat|my hunger is empty|losing health from hunger',
     },
     consumables: {
@@ -103,7 +103,7 @@
       en: 'how do I set up camp|light a fire|can I build a tent|why can I not camp here|pack up my camp|chop down trees|gather firewood|sleep in the wild',
     },
     cooking: {
-      tr: 'eti nasıl pişiririm|yemek nasıl yapılır|çiğ et yenir mi|tarifler neler|nasıl ok yaparım|ilaç yapmak|bandaj yapmak|kahve yapmak|nerede yemek pişirilir|mutfak nerede|kendi ilacımı üretmek|üretim menüsü nerede|craft nasıl yapılır|balığı pişirmek',
+      tr: 'eti nasıl pişiririm|kamp ateşinde ne pişirilir|yemek nasıl yapılır|çiğ et yenir mi|tarifler neler|nasıl ok yaparım|ilaç yapmak|bandaj yapmak|kahve yapmak|nerede yemek pişirilir|mutfak nerede|kendi ilacımı üretmek|üretim menüsü nerede|craft nasıl yapılır|balığı pişirmek',
       en: 'how do I cook|can I eat raw meat|list of recipes|how do I craft|make my own medicine|craft arrows|where can I cook food|crafting menu|make coffee',
     },
     health: {

@@ -1,7 +1,7 @@
 'use strict';
 /* Frontier's End Wiki — soruyu anlayan arama motorunun testleri.  Çalıştırma: node tests/brain.test.js [göster]
    1) Soru kümeleri (tests/questions.js): DEV geliştirirken kullanılır ve eksiksiz geçmelidir; HELD ayarlamada hiç
-      bakılmayan sorulardır, motorun gerçek başarısını ölçer (taban altına düşmemeli).
+      bakılmayan sorulardır, motorun gerçek başarısını ölçer (taban altına düşmemeli); EK sonradan yazılan sorulardır.
    2) Hesaplanan cevaplar: karşılaştırma, bütçe, toplam, atış sayısı, yol, sıralama… oyunun verisiyle sınanır.
    3) Doğrudan yanıtlar, bağlam, yazım yanlışı, oyunda olmayan şeyler ve hız. */
 const path = require('path');
@@ -27,7 +27,7 @@ const judge = (r, [, , want, re]) => {
   return (!Array.isArray(want) || want.includes(p.page) || (p.pages || []).some(x => want.includes(x))) && (!re || re.test(S.plain(p.text)));
 };
 let worst = 0, total = 0, n = 0;
-for (const [set, min] of [['DEV', 1], ['HELD', 0.87]]) {
+for (const [set, min] of [['DEV', 1], ['HELD', 0.87], ['EK', 1]]) {
   let good = 0;
   for (const row of Q[set]) {
     const t = process.hrtime.bigint(), r = brain.ask(row[0], { lang: row[1] }), ms = Number(process.hrtime.bigint() - t) / 1e6;

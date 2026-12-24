@@ -1,7 +1,9 @@
 # Frontier's End Wiki
 
-**Frontier's End** oyununun arama tabanlı rehberi. Oyuncu takıldığı şeyi tek bir arama kutusuna yazar
-(“yabani at nasıl evcilleştirilir?”, “how do I lose the law?”), rehber doğrudan cevabı ve adımları gösterir.
+**Frontier's End** oyununun rehberi. Oyuncu takıldığı şeyi kendi cümlesiyle yazar (“200 dolarım var hangi atı
+alayım”, “karnım acıktı napıcam”, “how many shots to kill a bear”), rehber soruyu anlar ve cevabı oyunun
+verisinden hesaplayıp çizimiyle gösterir. Yapay zekâ servisi, sunucu ya da internet bağlantısı kullanılmaz; her şey
+tarayıcıda çalışır.
 
 Yayın adresi (GitHub Pages açıldıktan sonra): **https://bozukartr.github.io/frontiersend/**
 
@@ -10,16 +12,40 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
 
 ## Neler var?
 
-- **Tek arama kutusu**: ekranın ortasında, Google ya da sohbet kutusu gibi sade bir giriş alanı. Altında dört
-  hazır soru (para kazanma, yabani at, aranmaktan kurtulma, kamp).
-- **Yazarken öneriler**: iki harften sonra en uygun konular listelenir; ↑/↓ ile gezilir, Enter ile açılır.
-- **Cevap kartı**: en iyi sonucun kısa cevabı ve adımları hemen görünür; sorgudaki sözcükler vurgulanır.
-  Altında diğer sonuçlar, her biri sorguya en çok uyan cümlesiyle.
-- **Daraltma dalları**: “at” gibi geniş sorgularda yakın sonuçların kısa adları seçenek olarak sunulur
-  (Satın alma · Evcilleştirme · Islık · Bağ ve bakım…).
-- **Bunu mu demek istedin?**: yazım hatalı sözcükler sözlükteki en yakın sözcükle düzeltilir.
+- **Ana sayfa**: 1890'ların posta kataloğu gibi basılmış bir kapak; büyük arama kutusu, dört örnek soru
+  (**Başka sorular** ile değişir) ve sekiz bölüm: Silahlar, Atlar, Hayvanlar, Eşyalar, Kasabalar, Harita, Tuşlar,
+  Tüm konular.
+- **Soruyu anlayan arama**: soru yazılırken cevabı ve tamamlanmış sorular listede belirir. Cevap bir cümle ve bir
+  karttır:
+
+  | Soru | Kart |
+  | --- | --- |
+  | “mustang mi morgan mı” | iki atın yan yana karşılaştırması |
+  | “200 dolarım var hangi atı alayım” | kaydırıcıyla değişen bütçe listesi |
+  | “ayı kaç mermide ölür” | atış çizelgesi (her isabet bir kurşun deliği) |
+  | “harlowdan longhorna nasıl giderim” | haritada çizilen yol; tren, posta arabası ve kendi atın için bilet |
+  | “puma nerede yaşar” | yaşam alanı boyanmış harita |
+  | “bandaj nasıl yapılır” | malzemeleriyle tarif |
+  | “1000 dolar için kaç ayı postu satmam lazım” | hesap pusulası |
+  | “uçabilir miyim”, “longhornda banka var mı” | Evet / Hayır damgası |
+
+- **Devam soruları**: “ayı nerede yaşar” sorusundan sonra “peki kaç mermide ölür” yazmak yeter. Cevabın altında
+  sırada sorulabilecekler durur; önerilen her soru önce motora sorulur, cevabı olmayan önerilmez.
+- **Etkileşimli sayfalar**:
+  - `#/weapons`: iki silahı yan yana karşılaştırma; seçilen hayvanın hangi silahla kaç isabette devrildiği
+    (Nişancılık yeteneği kaydırıcısıyla, oyunun hasar kuralı);
+  - `#/horses`: yedi at cinsinin 5, 10 ve 40 millik yarışı (oyundaki dörtnal, tırıs ve dayanıklılık kuralları),
+    don renkleri ve özellikleri;
+  - `#/animals`: arazi seçilince haritada o arazi ve orada yaşayanlar;
+  - `#/items`: çizimli eşya kataloğu; türe göre süzme, ada göre bulma, fiyata ya da ada göre sıralama;
+  - `#/towns`: aranan yapılar seçilince hepsini barındıran kasabalar haritada;
+  - `#/keys`: klavye, fare ve oyun kolu çizimi; tuşa tıklayınca (ya da gerçek tuşa basınca) ne yaptığı yazar;
+  - `#/map/harlow..longhorn`: haritanın üstünde yol planlayıcı.
+- **Çizimler**: eşya ve silahlar oyunun kendi arayüz çizimleridir; hayvan ve at portreleri oyunun 3B
+  modellerinden aynı çizgiyle üretilir (oyun deposu: `node tools/wiki-art.js`).
 - **İki dil**: Türkçe ve İngilizce. Arayüz dili tarayıcıdan, `?lang=` parametresinden ya da sağ üstteki
-  düğmeden seçilir ve hatırlanır. Arama her iki dilde de çalışır: Türkçe arayüzde İngilizce soru da bulunur.
+  düğmeden seçilir ve hatırlanır. Soru hangi dildeyse cevap o dildedir; cevap açıkken dil düğmesine basılınca aynı
+  sorunun cevabı öteki dilde yazılır.
 - **Tüm konular**: kategorilere göre bütün başlıklar (`#/topics`); altında “Oyun verisi” bölümü.
 - **Veri sayfaları**: 219 eşya, 9 silah, 7 at cinsi, 17 hayvan, 13 kasaba, 25 önemli yer ve 50 başarım için
   kısa bir giriş cümlesi ve bir bilgi tablosu: fiyatı, satıldığı yerler, nasıl bulunduğu (av, balık, toplama,
@@ -92,9 +118,30 @@ Adresler: `#/` ana sayfa, `#/q/<soru>` arama, `#/a/<konu>` konu, `#/topics` tüm
 `#/a/item-quinine`, `#/a/weapon-rifle`, `#/a/horse-arabian`, `#/a/animal-bear`, `#/a/town-harlow`,
 `#/a/place-crater`, `#/a/ach-towns`.
 
-## Arama nasıl çalışır? (çok dallı anahtar kelime araması)
+## Soruyu anlama nasıl çalışır?
 
-Yapay zekâ kullanılmaz; her şey tarayıcıda, `assets/js/search.js` içinde çalışır. Sorgu birkaç daldan geçer,
+`assets/js/brain.js` sorunun ne istediğini çözer; arama motoru (`search.js`, sonraki bölüm) ona ikinci görüş verir.
+Ortalama bir soru birkaç milisaniyede cevaplanır.
+
+1. **Sözcükler**: konuşma dili düzelir (napıcam, nerde, varmı), sayılar okunur (beş yüz), dil sezilir. Bilinmeyen
+   sözcük yalnız bilinen bir sözcüğe çok yakınsa düzeltilir (tabnca → tabanca, ballik → balık).
+2. **Anlam**: atlar, silahlar, hayvanlar, eşyalar, kasabalar, binalar, özellikler, sıfatlar ve eylemler sözlükten
+   (`assets/data/words.js`) en uzun eşleşmeyle bulunur.
+3. **Niyet**: sıralama, karşılaştırma, bütçe (özelliğe göre: “300 dolara en hızlı at”), toplam, “kaç tane
+   satmalıyım”, kaç mermide, yol, var mı / yok mu, nerede satılır, nereye satılır, tarif, tuş, sayı, etki, bilgi.
+   Her biri `game.js` ve `routes.js` tablolarından hesaplanan bir cümle ve bir kart verir.
+4. **Konu**: hiçbiri değilse soru, ifade bankasındaki (`assets/data/phrases.js`) cümlelerle kök ve kavram düzeyinde
+   karşılaştırılır; en yakın cümlenin konusu cevaptır. Kısa ve kesin yanıtı olan sorular `assets/data/facts.js`
+   içindedir (“banka soyabilir miyim” → Evet…).
+5. **Dürüstlük**: oyunda karşılığı olmayan soruya cevap uydurulmaz (“Hayır, oyunda ejderha yok”, “bulamadım”).
+6. **Bağlam**: eksik sorular bir önceki sorunun konusuyla tamamlanır.
+
+Yanlış anlaşılan bir soru için çoğu zaman `phrases.js` içinde ilgili satıra bir cümle ya da `words.js` içine bir eş
+anlamlı eklemek yeter. Kart çizimleri `assets/js/cards.js`, etkileşimli sayfalar `assets/js/pages.js` içindedir.
+
+## Arama motoru (çok dallı anahtar kelime araması)
+
+`assets/js/search.js` soruyu anlamaya çalışmaz, sözcükleri bulur; yanıtın altındaki diğer sonuçlar buradan gelir. Sorgu birkaç daldan geçer,
 her makale bu dalların en iyisiyle puanlanır:
 
 1. **Normalleştirme**: Türkçe büyük/küçük harf (İ/ı) ve aksanlar katlanır (ş→s, ğ→g, ı→i…); kesme işaretinden
@@ -128,18 +175,26 @@ her makale bu dalların en iyisiyle puanlanır:
 ```
 index.html                 tek sayfa
 assets/css/wiki.css        görünüm
+assets/js/brain.js         soruyu anlayan ve cevabı hesaplayan motor (tarayıcıda ve Node'da çalışır)
 assets/js/search.js        arama motoru (tarayıcıda ve Node'da çalışır)
+assets/js/cards.js         cevap kartları: harita, bilet, karşılaştırma, atış çizelgesi, klavye…
+assets/js/pages.js         etkileşimli sayfalar: silahlar, atlar, hayvanlar, eşyalar, kasabalar, tuşlar
 assets/js/gamedata.js      oyun verisinden yer tutucular ve veri sayfaları (tarayıcıda ve Node'da çalışır)
 assets/js/map.js           dünya haritası görüntüleyici
 assets/js/app.js           arayüz: yönlendirme, öneriler, sonuç ve makale görünümü
 assets/js/app-data.js      kategoriler, hazır sorular, arayüz metinleri (TR/EN)
 assets/data/concepts.js    kavram sözlüğü (TR/EN eş anlamlılar)
+assets/data/words.js       motorun sözlüğü: adlar, özellikler, sıfatlar, eylemler, konuşma dili (TR/EN)
+assets/data/phrases.js     ifade bankası: aynı şeyi soran farklı cümleler
+assets/data/facts.js       kısa sorulara tek cümlelik doğrudan yanıtlar
 assets/data/articles-*.js  makaleler, kategori kategori
 assets/data/game.js        oyunun verisi (OTOMATİK ÜRETİLİR; dustbound: node tools/wiki-export.js)
+assets/data/routes.js      kasabalar arası yollar, süreler, ücretler ve arazi haritası (OTOMATİK ÜRETİLİR; dustbound: node tools/wiki-routes.js)
 assets/data/map.js         dünya haritasının işaretleri (OTOMATİK ÜRETİLİR; dustbound: node tools/wiki-map.js)
 assets/map/                dünya haritasının döşemeleri (OTOMATİK ÜRETİLİR)
-assets/img/                logo ve sekme simgesi
-assets/fonts/              Rye yazı tipi (SIL Open Font License, bkz. Rye-OFL.txt)
+assets/img/                logo, kâğıt dokusu; esya/ ve k/ eşya çizimleri, canli/ hayvan ve at portreleri (OTOMATİK
+                           ÜRETİLİR; dustbound: node tools/wiki-art.js)
+assets/fonts/              Rye (ad), Besley (başlık ve etiket), Old Standard TT (metin); hepsi SIL Open Font License
 tests/                     veri, arama kalitesi ve tarayıcı testleri
 ```
 
@@ -180,9 +235,11 @@ Her makale `assets/data/articles-*.js` dosyalarından birinde bir nesnedir:
 ## Testler
 
 ```
+node tests/brain.test.js      # soruyu anlama: 311 soru (TR/EN), hesaplanan cevaplar, bağlam, yazım hatası, hız
+                              # (göster: kaçan soruları da yazar)
 node tests/search.test.js     # veri denetimi (yer tutucular, veri sayfaları, bağlantılar) + 200'ü aşkın gerçek soru
                               # (TR/EN, ekli, yazım hatalı, eş anlamlı, fiyat ve satın alma soruları)
-node tests/ui.test.js         # tarayıcıda arayüz (Playwright gerekir)
+node tests/ui.test.js         # tarayıcıda arayüz (Playwright gerekir); node tests/ui.test.js harita telefon: yalnız o bölümler
 ```
 
 Yerelde açmak için depo klasöründe herhangi bir statik sunucu yeterlidir, ör. `python3 -m http.server`.
