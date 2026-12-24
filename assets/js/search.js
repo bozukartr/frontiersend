@@ -153,6 +153,7 @@
   const TAG_W = 3.5;
   /* veri sayfaları (eşya, hayvan…) aynı puanda nasıl yapılır makalelerinin biraz gerisinde kalır */
   const ENTITY_W = 0.85;
+  const STORY_W = 0.5;
   /* ...ama sorgu bir veri sayfasının adını ve yalnızca fiyat / satın alma / satma sorusunu içeriyorsa
      ("kinin nerede satılır", "arap atı kaç para", "bear pelt price") cevap o sayfanın bilgi tablosundadır */
   const DATA_Q = new Set(['price', 'buy', 'sell', 'shop']);
@@ -433,6 +434,8 @@
         const cov = matched / U;
         let s = sum * (0.3 + 0.7 * cov * cov);
         if (U >= 2 && strong === U) s *= 1.15;
+        // hikâye bölümleri uzundur, her sözcüğe değer: hikâyeden söz etmeyen sorguda geride kalırlar
+        if (A.story && !parsed.units.some(u => u.branches.some(b => b.k === 'c' && b.c === 'story'))) s *= STORY_W;
         if (A.entity) {
           s *= ENTITY_W;
           const nm = I.name, toks = parsed.toks;
@@ -580,5 +583,5 @@
     };
   }
 
-  return { create, fold, tokenize, plain, stemsTR, stemsEN, dl };
+  return { create, fold, tokenize, plain, unspoil, stemsTR, stemsEN, dl };
 });

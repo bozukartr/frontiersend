@@ -13,8 +13,8 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
 ## Neler var?
 
 - **Ana sayfa**: 1890'ların posta kataloğu gibi basılmış bir kapak; büyük arama kutusu, dört örnek soru
-  (**Başka sorular** ile değişir) ve sekiz bölüm: Silahlar, Atlar, Hayvanlar, Eşyalar, Kasabalar, Harita, Tuşlar,
-  Tüm konular.
+  (**Başka sorular** ile değişir) ve dokuz bölüm: Silahlar, Atlar, Hayvanlar, Eşyalar, Kasabalar, Harita, Tuşlar,
+  Tüm konular, Hikâye.
 - **Soruyu anlayan arama**: soru yazılırken cevabı ve tamamlanmış sorular listede belirir. Cevap bir cümle ve bir
   karttır:
 
@@ -73,7 +73,14 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
   - Efsaneler makalesinde her efsanenin adı, yöresi ve vakti; Hazine makalesinde koleksiyon eşyalarının yeri;
     Keşif makalesinde önemli yerlerin listesi; Kulüp makalesinde koleksiyoncu Cornelius Ashcombe;
   - Tüm konular sayfasında önemli yerlerin ve Ashcombe yadigârlarının listesi.
-- Hikâye bölümleri yoktur; metinler oyunun kurallarına dayanır ama oyundan birebir alınmamış, sadeleştirilmiştir.
+- **Hikâye** (`#/story`): “Geriye Kalan İsim”in tamamı, on bir bölümde: açılış filmi, 1876 yazı, kişiler, izler,
+  haritada olmayan kasaba, kanıtlar, beş imza, final, finalden sonra, Uzaktan Gelen Ses'in bütün cümleleri ve
+  hikâye başarımları. Bölümlerin hepsi kapalı gelir; her birinin kendi **SPOILER** düğmesi vardır, **Hepsini aç**
+  ile birlikte açılır. Kapalıyken sayfada hiçbir ad ya da ayrıntı görünmez, arama önerileri de ele vermez.
+  Konuşmalar, kâğıtlar, defter notları ve seçimlerin sonuçları oyundaki sözlerle yazılıdır; seçeneklere basınca
+  o seçimin cevabı ve sonucu görünür. **Erkek / Kadın** düğmesi sözleri karakterine göre değiştirir. Hikâye soruları
+  aramada da cevaplanır (“Silas kim”, “küçük mezar kimin”, “final nasıl açılır”), cevap SPOILER düğmesinin arkasında gelir.
+- Öteki makalelerin metinleri oyunun kurallarına dayanır ama oyundan birebir alınmamış, sadeleştirilmiştir.
 
 ## Dünya haritası nasıl üretilir?
 
@@ -116,7 +123,7 @@ sandıkları, başarımlar, işler, mülkler, hayatta kalma kuralları…) ve İ
 
 Adresler: `#/` ana sayfa, `#/q/<soru>` arama, `#/a/<konu>` konu, `#/topics` tüm konular. Veri sayfaları:
 `#/a/item-quinine`, `#/a/weapon-rifle`, `#/a/horse-arabian`, `#/a/animal-bear`, `#/a/town-harlow`,
-`#/a/place-crater`, `#/a/ach-towns`.
+`#/a/place-crater`, `#/a/ach-towns`. Hikâye: `#/story`, bir bölümü `#/story/people` ya da `#/a/story-people`.
 
 ## Soruyu anlama nasıl çalışır?
 
@@ -179,6 +186,7 @@ assets/js/brain.js         soruyu anlayan ve cevabı hesaplayan motor (tarayıc�
 assets/js/search.js        arama motoru (tarayıcıda ve Node'da çalışır)
 assets/js/cards.js         cevap kartları: harita, bilet, karşılaştırma, atış çizelgesi, klavye…
 assets/js/pages.js         etkileşimli sayfalar: silahlar, atlar, hayvanlar, eşyalar, kasabalar, tuşlar
+assets/js/story.js         Hikâye sayfası: bölümler, konuşmalar, kâğıtlar, seçimler
 assets/js/gamedata.js      oyun verisinden yer tutucular ve veri sayfaları (tarayıcıda ve Node'da çalışır)
 assets/js/map.js           dünya haritası görüntüleyici
 assets/js/app.js           arayüz: yönlendirme, öneriler, sonuç ve makale görünümü
@@ -188,12 +196,14 @@ assets/data/words.js       motorun sözlüğü: adlar, özellikler, sıfatlar, e
 assets/data/phrases.js     ifade bankası: aynı şeyi soran farklı cümleler
 assets/data/facts.js       kısa sorulara tek cümlelik doğrudan yanıtlar
 assets/data/articles-*.js  makaleler, kategori kategori
+assets/data/articles-story.js  hikâyenin bölümleri: anlatım, sıra ve seçimlerin sonuçları (TR/EN)
+assets/data/story.js       hikâyenin oyundaki sözleri (OTOMATİK ÜRETİLİR; dustbound: node tools/wiki-story.js)
 assets/data/game.js        oyunun verisi (OTOMATİK ÜRETİLİR; dustbound: node tools/wiki-export.js)
 assets/data/routes.js      kasabalar arası yollar, süreler, ücretler ve arazi haritası (OTOMATİK ÜRETİLİR; dustbound: node tools/wiki-routes.js)
 assets/data/map.js         dünya haritasının işaretleri (OTOMATİK ÜRETİLİR; dustbound: node tools/wiki-map.js)
 assets/map/                dünya haritasının döşemeleri (OTOMATİK ÜRETİLİR)
-assets/img/                logo, kâğıt dokusu; esya/ ve k/ eşya çizimleri, canli/ hayvan ve at portreleri (OTOMATİK
-                           ÜRETİLİR; dustbound: node tools/wiki-art.js)
+assets/img/                logo, kâğıt dokusu; esya/ ve k/ eşya çizimleri, canli/ hayvan, at ve kişi portreleri, (OTOMATİK ÜRETİLİR;
+                           dustbound: node tools/wiki-art.js); hikaye/ oyunun sinematiklerinden kareler
 assets/fonts/              Rye (ad), Besley (başlık ve etiket), Old Standard TT (metin); hepsi SIL Open Font License
 tests/                     veri, arama kalitesi ve tarayıcı testleri
 ```
@@ -239,6 +249,7 @@ node tests/brain.test.js      # soruyu anlama: 311 soru (TR/EN), hesaplanan ceva
                               # (göster: kaçan soruları da yazar)
 node tests/search.test.js     # veri denetimi (yer tutucular, veri sayfaları, bağlantılar) + 200'ü aşkın gerçek soru
                               # (TR/EN, ekli, yazım hatalı, eş anlamlı, fiyat ve satın alma soruları)
+node tests/story.test.js      # hikâye: iki dil tam mı, tırnak içindeki her söz oyundakiyle aynı mı, eksik parça ya da çizim var mı
 node tests/ui.test.js         # tarayıcıda arayüz (Playwright gerekir); node tests/ui.test.js harita telefon: yalnız o bölümler
 ```
 

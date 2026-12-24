@@ -47,6 +47,7 @@
     controls: { tr: ['kontrol', 'tuş', 'klavye', 'fare', 'kol', 'oyun kolu', 'gamepad', 'joystick', 'tuş atama', 'buton', 'kısayol'], en: ['controls', 'control', 'key', 'keys', 'keyboard', 'mouse', 'controller', 'gamepad', 'joystick', 'keybind', 'keybinding', 'bindings', 'button', 'rebind', 'shortcut'] },
     hud: { tr: ['gösterge', 'radar', 'halka', 'arayüz', 'hud', 'simge', 'tehlike kartı', 'çubuk'], en: ['hud', 'radar', 'ring', 'rings', 'interface', 'ui', 'meter', 'meters', 'gauge', 'indicator', 'icon', 'danger card', 'bar'] },
     map: { tr: ['harita', 'işaret', 'rota', 'gps', 'konum', 'yol tarifi', 'pusula', 'yön'], en: ['map', 'marker', 'waypoint', 'route', 'gps', 'location', 'directions', 'compass', 'pin'] },
+    story: { tr: ['hikaye', 'hikâye', 'öykü', 'senaryo', 'spoiler', 'final', 'silas'], en: ['story', 'plot', 'spoiler', 'spoilers', 'ending', 'silas'] },
     journal: { tr: ['günlük', 'rehber', 'el kitabı', 'görev', 'görevler', 'istatistik'], en: ['journal', 'guide', 'handbook', 'quest', 'quests', 'log', 'statistics', 'stats'] },
     skills: { tr: ['yetenek', 'beceri', 'seviye', 'gelişim', 'xp', 'tecrübe', 'deneyim'], en: ['skill', 'skills', 'level', 'level up', 'xp', 'experience', 'progression', 'ability'] },
     achievements: { tr: ['başarım', 'kazanım', 'perk', 'rozet'], en: ['achievement', 'achievements', 'perk', 'perks', 'trophy', 'trophies', 'unlock'] },

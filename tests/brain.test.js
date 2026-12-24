@@ -7,7 +7,7 @@
 const path = require('path');
 const root = path.join(__dirname, '..', 'assets');
 const load = (f) => require(path.join(root, f));
-const articles = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life'].flatMap(f => load(`data/articles-${f}.js`));
+const articles = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life', 'story'].flatMap(f => load(`data/articles-${f}.js`));
 const G = load('data/game.js'), D = load('js/gamedata.js'), S = load('js/search.js'), CON = load('data/concepts.js');
 const FACTS = load('data/facts.js'), PH = load('data/phrases.js');
 D.fill(articles, G);
@@ -102,6 +102,17 @@ ok(brain.ask('where is the bank', { lang: 'tr' }).lang === 'en', 'Türkçe aray�
   ok(/Işınlanma yok/.test(c.parts[0].text), 'bağlam yanlış taşındı: ' + c.parts[0].text.slice(0, 80));
 }
 ok(brain.ask('en hızlı at hangisi? kaç para?', { lang: 'tr' }).parts.length === 2, 'iki soru iki cevap');
+
+console.log('Hikâye');
+{ // her hikâye sorusu kendi bölümüne gider; cevabın sürprizi bozan kısmı kapalıdır
+  const FACTS = load('data/facts.js').filter(f => /^story-/.test(f[0])), miss = [];
+  for (const [id, tr, en, a, b] of FACTS) for (const [L, qs, x] of [['tr', tr, a], ['en', en, b]]) for (const q of qs.split('|')) { const p = brain.ask(q, { lang: L }).parts[0]; if (p.page !== id || (p.text && p.text !== x)) miss.push(`${q} → ${p.page}: ${p.text}`); }
+  for (const A of articles.filter(A => A.story)) for (const L of ['tr', 'en']) for (const q of A.q[L]) { const p = brain.ask(q, { lang: L }).parts[0]; if (!/^(story-|place-ghost)/.test(p.page || '')) miss.push(`${q} → ${p.page}`); else if (p.page === A.id && p.text && !/\|\|/.test(p.text)) miss.push(`${q}: açık cevap`); }
+  for (const f of FACTS) for (const x of [f[3], f[4]]) if (!/\|\|[^|]+\|\|/.test(x) && !/turn off the distant voice/.test(f[2])) miss.push('kapalı değil: ' + x);
+  // hikâye, oyunun kendi konularının önüne geçmez
+  for (const [q, id] of [['hollow rock nerede', 'place-ghost'], ['başarımlar', 'achievements'], ['mezar nerede', 'memorials'], ['hikaye zorunlu mu', 'newgame'], ['görev listesi nerede', 'journal'], ['kinin nereden alınır', 'item-quinine']]) { const p = brain.ask(q, { lang: 'tr' }).parts[0]; if (p.page !== id) miss.push(`${q} → ${p.page}`); }
+  ok(!miss.length, `hikâye soruları (${miss.length}):\n      ` + miss.join('\n      '));
+}
 
 console.log(`\n${pass} geçti, ${fail} kaldı`);
 process.exit(fail ? 1 : 0);

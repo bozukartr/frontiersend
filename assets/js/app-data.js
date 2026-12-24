@@ -14,6 +14,7 @@
       town: { tr: 'Kasaba Hayatı', en: 'Town Life', icon: 'town' },
       home: { tr: 'Mülk ve Ev', en: 'Property and Home', icon: 'house' },
       settings: { tr: 'Ayarlar', en: 'Settings', icon: 'gear' },
+      story: { tr: 'Hikâye', en: 'Story', icon: 'book' },
       /* veri sayfaları: oyunun verisinden üretilir (assets/js/gamedata.js) */
       'db-item': { tr: 'Eşyalar', en: 'Items', icon: 'bag', db: 1 },
       'db-weapon': { tr: 'Silahlar', en: 'Weapons', icon: 'gun', db: 1 },
@@ -47,6 +48,7 @@
       { k: 'towns', map: 'town-harlow', tr: 'Kasabalar', en: 'Towns' },
       { k: 'map', map: 'town-longhorn', w: 1500, tr: 'Harita', en: 'Map' },
       { k: 'keys', keys: ['KeyE', 'KeyQ', 'KeyW'], tr: 'Tuşlar', en: 'Controls' },
+      { k: 'story', img: 'gece', tr: 'Hikâye', en: 'Story' },
       { k: 'topics', art: 'item-journal', tr: 'Tüm konular', en: 'All topics' },
     ],    UI: {
       tr: {
