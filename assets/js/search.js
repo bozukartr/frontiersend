@@ -360,16 +360,18 @@
           if (!mine || !longer.some(r => [...syn[L].get(r)].some(c => mine.has(c)))) b.w *= 0.55;
         }
         let fixed = null;
-        // yazım hatası dalı
-        if (!branches.length && t.length >= 5 && !/^\d+$/.test(t)) {
-          const max = t.length >= 8 ? 2 : 1;
+        // yazım hatası dalı. Sözcük yalnız ekleri atılmış çok kısa bir köke tutunuyorsa (ballık → bal: "balta") bu bir
+        // rastlantı olabilir: bir harf uzağında bilinen bir kavram varsa (balık) o öne geçer
+        const weak = branches.length > 0 && branches.every(b => b.k === 't' && b.d > 0 && b.stem.length <= 3 && t.length - b.stem.length >= 3);
+        if ((!branches.length || weak) && t.length >= 5 && !/^\d+$/.test(t)) {
+          const max = t.length >= 8 && !weak ? 2 : 1;
           let hits = [];
           // önce sözcüğün kendisi, olmazsa tek ek ayıklanmış biçimi (kısa kökler yanıltır: bal → bas)
-          const tries = [...cs].filter(([st, d]) => d <= 1 && st.length >= 4).sort((a, b) => a[1] - b[1]);
+          const tries = [...cs].filter(([st, d]) => d <= (weak ? 0 : 1) && st.length >= 4).sort((a, b) => a[1] - b[1]);
           for (const [st] of tries) {
             let bestD = max + 1;
             for (const key of vocabKeys[L]) {
-              if (key.length < 4) continue;
+              if (key.length < 4 || (weak && !syn[L].has(key))) continue;
               const dist = dl(st, key, max);
               if (dist > max || dist > bestD) continue;
               if (dist < bestD) { bestD = dist; hits = []; }
@@ -378,6 +380,7 @@
             if (hits.length) break;
           }
           hits = [...new Set(hits)].sort((a, b) => (dfT[L].get(b) || 0) + (syn[L].has(b) ? 3 : 0) - (dfT[L].get(a) || 0) - (syn[L].has(a) ? 3 : 0)).slice(0, 3);
+          if (weak && hits.length) for (const b of branches) b.w *= 0.4;
           for (const key of hits) {
             const cs2 = syn[L].get(key);
             if (cs2) for (const c of cs2) branches.push({ k: 'c', c, w: 0.7, stem: key, fuzzy: 1 });

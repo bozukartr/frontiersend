@@ -421,16 +421,12 @@
         tr: [
           'Sol üstteki **SPOILER** düğmesi (ya da [[S]]) önemli yerleri, yol hikâyelerinin keşif noktalarını, mezarlıkları, çiftlikleri, haydut kamplarını ve satılık mülkleri açar; seçimin hatırlanır.',
           'Çift çizgi ana yol, kesikli çizgi patika, traversli siyah çizgi demiryoludur. Izgaranın her karesi iki mildir (uzaktan bakınca dört).',
-          'Kasabaların ve satılık mülklerin yeri her hayatta neredeyse aynıdır.',
-          'Önemli yerler, keşif noktaları, haydut kampları (kırmızı) ve çiftlikler hep aynı bölgededir ama yeni bir hayatta birkaç mil kayabilir.',
-          'Kıyının, göllerin, nehir kıvrımlarının ve yolların ayrıntısı her dünyada biraz farklıdır: bu harita örnek bir dünyadır.',
+          'Dünya **her hayatta aynıdır**: kasabalar, önemli yerler, haydut kampları (kırmızı), çiftlikler, yollar ve nehirler burada nerede görünüyorsa oyunda da oradadır.',
         ],
         en: [
           'The **SPOILER** button in the top-left (or [[S]]) reveals landmarks, the trail stories’ points of interest, cemeteries, farms, bandit camps and properties for sale; your choice is remembered.',
           'A double line is a main road, a dashed line is a trail and a black line with ties is the railroad. Each grid square is two miles (four when zoomed out).',
-          'Towns and properties for sale are almost always in the same place in every life.',
-          'Landmarks, points of interest, bandit camps (red) and farms are always in the same area, but in a new life they can shift by a few miles.',
-          'The details of the coast, lakes, river bends and roads differ a little in every world: this map shows an example world.',
+          'The world is **the same in every life**: towns, landmarks, bandit camps (red), farms, roads and rivers are in the game exactly where you see them here.',
         ],
       },
       tips: {

@@ -1,10 +1,10 @@
 /* OTOMATİK ÜRETİLDİ — elle düzenlemeyin.
-   Kaynak: Frontier's End (sürüm 0.9.0), bozukartr/dustbound: node tools/wiki-map.js (tohum 1890)
+   Kaynak: Frontier's End (sürüm 0.9.0), bozukartr/dustbound: node tools/wiki-map.js (js/world.json: world4-fypr3u-1vuk71y)
    Dünya haritasının döşeme bilgisi (assets/map/<düzey>/<x>-<y>.webp) ve üstündeki işaretler. */
 (function (root) {
   'use strict';
   const D = {
-    "meta": {"game":"Frontier's End","version":"0.9.0","seed":1890,"gen":2},
+    "meta": {"game":"Frontier's End","version":"0.9.0","map":"world4-fypr3u-1vuk71y","gen":3},
     "world": 3072,
     "tiles": {"size":512,"levels":6,"scale":4,"sizes":[384,768,1536,3072,6144,12288],"ext":"webp","path":"assets/map"},
     "icons": {
@@ -71,7 +71,7 @@
       {"id":"hotspring","kind":"landmark","n":{"tr":"Sıcak Kaynaklar","en":"Hot Springs"},"x":1229.5,"y":307.5,"link":"place-hotspring","icon":"spring","spoiler":1},
       {"id":"dino","kind":"landmark","n":{"tr":"Kemik Vadisi","en":"Valley of Bones"},"x":307.5,"y":2765.5,"link":"place-dino","icon":"bones","spoiler":1},
       {"id":"hanging","kind":"landmark","n":{"tr":"Darağacı Tepesi","en":"Gallows Hill"},"x":1352.5,"y":1014.5,"link":"place-hanging","icon":"gallows","spoiler":1},
-      {"id":"wreck","kind":"landmark","n":{"tr":"Devrilmiş Posta Arabası","en":"Overturned Stagecoach"},"x":1901.5,"y":1598.5,"link":"place-wreck","icon":"wheel","spoiler":1},
+      {"id":"wreck","kind":"landmark","n":{"tr":"Devrilmiş Posta Arabası","en":"Overturned Stagecoach"},"x":1898.5,"y":1600.5,"link":"place-wreck","icon":"wheel","spoiler":1},
       {"id":"lighthouse","kind":"landmark","n":{"tr":"Gull Point Feneri","en":"Gull Point Lighthouse"},"x":2800.5,"y":937.5,"link":"place-lighthouse","icon":"lighthouse","spoiler":1},
       {"id":"hermit","kind":"landmark","n":{"tr":"Münzevinin Kulübesi","en":"The Hermit's Hut"},"x":1536.5,"y":369.5,"link":"place-hermit","icon":"hut","spoiler":1},
       {"id":"trapper","kind":"landmark","n":{"tr":"Tuzakçı Kulübesi","en":"Trapper's Cabin"},"x":2458.5,"y":614.5,"link":"place-trapper","icon":"fox","spoiler":1},
@@ -88,8 +88,8 @@
       {"id":"graves","kind":"landmark","n":{"tr":"Unutulmuş Mezarlık","en":"Forgotten Cemetery"},"x":2150.5,"y":1229.5,"link":"place-graves","icon":"grave","spoiler":1},
       {"id":"ship","kind":"landmark","n":{"tr":"Karaya Oturmuş Gemi","en":"Beached Ship"},"x":2814.5,"y":2215.5,"link":"place-ship","icon":"anchor","spoiler":1},
       {"id":"totemrock","kind":"landmark","n":{"tr":"Kızıl Kemer","en":"Red Arch"},"x":922.5,"y":2150.5,"link":"place-totemrock","icon":"arch","spoiler":1},
-      {"id":"camp_25","kind":"camp","n":{"tr":"Kızıl Çakallar Kampı","en":"Red Coyotes Camp"},"x":922.5,"y":2089.5,"link":"bounty","icon":"tent","spoiler":1},
-      {"id":"camp_26","kind":"camp","n":{"tr":"O'Malley Çetesi","en":"O'Malley Gang"},"x":1849.5,"y":766.5,"link":"bounty","icon":"tent","spoiler":1},
+      {"id":"camp_25","kind":"camp","n":{"tr":"Kızıl Çakallar Kampı","en":"Red Coyotes Camp"},"x":928.5,"y":2087.5,"link":"bounty","icon":"tent","spoiler":1},
+      {"id":"camp_26","kind":"camp","n":{"tr":"O'Malley Çetesi","en":"O'Malley Gang"},"x":1850.5,"y":765.5,"link":"bounty","icon":"tent","spoiler":1},
       {"id":"camp_27","kind":"camp","n":{"tr":"Kaçakçı Sığınağı","en":"Smugglers' Hideout"},"x":2458.5,"y":2335.5,"link":"bounty","icon":"tent","spoiler":1},
       {"id":"camp_28","kind":"camp","n":{"tr":"Kanyon Haydutları","en":"Canyon Bandits"},"x":553.5,"y":2642.5,"link":"bounty","icon":"tent","spoiler":1},
       {"id":"camp_29","kind":"camp","n":{"tr":"Dağ Adamları","en":"Mountain Men"},"x":492.5,"y":1106.5,"link":"bounty","icon":"tent","spoiler":1},
@@ -104,7 +104,7 @@
       {"id":"farm_38","kind":"farm","n":{"tr":"Dawson Çiftliği","en":"Dawson Farm"},"x":1905.5,"y":1905.5,"link":"jobs","icon":"wheat","spoiler":1},
       {"id":"farm_39","kind":"farm","n":{"tr":"Ölü Adam Çiftliği","en":"Dead Man's Farm"},"x":1029.5,"y":1459.5,"link":"jobs","icon":"wheat","spoiler":1},
       {"id":"farm_40","kind":"farm","n":{"tr":"Whitaker Ranch","en":"Whitaker Ranch"},"x":2145.5,"y":858.5,"link":"jobs","icon":"wheat","spoiler":1},
-      {"id":"farm_41","kind":"farm","n":{"tr":"Longhorn Otlakları","en":"Longhorn Pastures"},"x":2010.5,"y":1680.5,"link":"jobs","icon":"wheat","spoiler":1},
+      {"id":"farm_41","kind":"farm","n":{"tr":"Longhorn Otlakları","en":"Longhorn Pastures"},"x":2027.5,"y":1665.5,"link":"jobs","icon":"wheat","spoiler":1},
       {"id":"farm_42","kind":"farm","n":{"tr":"Buğday Çiftliği","en":"Wheat Farm"},"x":1106.5,"y":737.5,"link":"jobs","icon":"wheat","spoiler":1},
       {"id":"farm_43","kind":"farm","n":{"tr":"Sınır Ranch'ı","en":"Border Ranch"},"x":492.5,"y":2458.5,"link":"jobs","icon":"wheat","spoiler":1},
       {"id":"farm_44","kind":"farm","n":{"tr":"Kıyı Çiftliği","en":"Coast Farm"},"x":2460.5,"y":813.5,"link":"jobs","icon":"wheat","spoiler":1},

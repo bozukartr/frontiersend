@@ -149,6 +149,10 @@
     coat_poncho: [T2('Yağmurda ıslanmanı da önler.', 'It also keeps you dry in the rain.'), 'temperature', 'add'],
     iron_ore: [T2('Cevher kayalarından kazılan bir maden.', 'An ore mined from ore rocks.'), 'ore'],
     silver_ore: [T2('Cevher kayalarından kazılan, demirden değerli bir maden.', 'An ore mined from ore rocks, worth more than iron.'), 'ore'],
+    axe: [T2('Kasaba dışındaki ağaçları kesmek için kullanılır; ağacın yanında **Ağacı Kes** tuşunu basılı tutarsın.', 'Used to fell trees outside towns; stand by a tree and hold **Fell Tree**.'), 'camp'],
+    firewood: [T2('Kestiğin ağaçtan toplanır. Kampta **Ateşe Odun At** dersen ateş üç saat daha geniş bir alanı aydınlatır; kereste fabrikasında satılır.', 'Gathered from trees you fell. Use **Stoke Campfire** at camp to light a wider area for three hours, or sell it at a lumber mill.'), 'camp'],
+    horseshoe: [T2('Dört nal ve çivileri; yeni nallanan at üç gün daha hızlı koşar.', 'Four shoes and nails; a freshly shod horse runs faster for three days.'), 'horse-ride'],
+    soap_bar: [T2('Otele gitmeden, olduğun yerde yıkanmanı sağlar.', 'Lets you wash wherever you are, without a trip to the hotel.'), 'clean', 'add'],
     gold_nugget: [T2('Değerli bir altın parçası; satıp para kazanırsın.', 'A valuable gold nugget you can sell.'), 'gold'],
   };
   /* giysinin oyundaki ek etkileri (js/legends.js coatFx): çarpanlar yüzdeye çevrilir */
@@ -165,6 +169,7 @@
   /* tablolarda olmayan elde etme yolları */
   const SRC = {
     gold_nugget: [T2('Altın eleyerek', 'Gold panning'), 'gold'],
+    firewood: [T2('Baltayla ağaç keserek', 'Felling trees with an axe'), 'item-axe'],
     gold_bar: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
     gold_ring: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
     necklace: [T2('Gömülü hazineden', 'Buried treasure'), 'treasure'],
@@ -182,6 +187,9 @@
     hl_brooch: [T2('Terk Edilmiş Maden’in galerileri (fenerle)', 'The tunnels of the Abandoned Mine (with a lantern)'), 'place-oldmine', 1],
     hl_cufflinks: [T2('Darağacı Tepesi’ndeki direğin dibi', 'The foot of the gallows post on Gallows Hill'), 'place-hanging', 1],
   };
+  /* haritanın keşif noktalarındaki eşyalar (oyunda js/data.js: fe_…): hiçbir dükkân satmaz, hangisinin nerede olduğu yazılmaz */
+  const FIND = [T2('Haritaya dağılmış keşif noktalarında', 'At discovery spots scattered across the map'), 'explore'];
+  const srcOf = (id) => SRC[id] || (/^fe_/.test(id) ? FIND : null);
   /* etkiler: cümle parçası, eksi değer için ayrı parça, tablo etiketi */
   const EFF = {
     hunger: { s: T2('açlığı giderir', 'eases hunger'), l: T2('Açlık', 'Hunger') },
@@ -190,6 +198,7 @@
     stamina: { s: T2('dayanıklılık verir', 'restores stamina'), neg: T2('dayanıklılığı biraz düşürür', 'lowers stamina a little'), l: T2('Dayanıklılık', 'Stamina') },
     energy: { s: T2('uykunu açar', 'keeps you awake'), neg: T2('uykunu getirir', 'makes you drowsy'), l: T2('Uyku', 'Sleep') },
     deadeye: { s: T2('Odak verir', 'restores Focus'), l: T2('Odak', 'Focus') },
+    clean: { s: T2('seni temizler', 'gets you clean'), l: T2('Temizlik', 'Cleanliness') },
     warmth: { s: T2('ısıtır', 'warms you'), l: T2('Sıcaklık', 'Warmth') },
     drunk: { s: T2('sarhoş eder', 'makes you drunk'), l: T2('Sarhoşluk', 'Drunkenness') },
     cure: { s: T2('hastalığı geçirir', 'cures sickness') },
@@ -229,7 +238,7 @@
     shipwreck: { d: T2('Kıyıya vurup karaya oturmuş eski bir gemi.', 'An old ship that ran aground on the shore.') },
     arch: { d: T2('Rüzgârın kızıl kayayı oyarak yaptığı dev bir kemer.', 'A giant arch carved out of red rock by the wind.') },
   };
-  const PLACE_NOTE = T2('Yeri her yeni hayatta değişir; bulduğunda haritanda görünür.', 'Its location changes with every new life; once you find it, it shows on your map.');
+  const PLACE_NOTE = T2('Yeri her hayatta aynıdır; bulduğunda haritanda görünür.', 'It is in the same place in every life; once you find it, it shows on your map.');
   /* başarım → konuyla ilgili makale */
   const ACH_REL = {
     hunt1: 'hunting', hunt25: 'pelts', hunt100: 'hunting', bear: 'predators', explore5: 'explore', explore20: 'explore', towns: 'train',
@@ -238,6 +247,7 @@
     married: 'romance', parent: 'romance', gambler: 'gambling', arm: 'gambling', desert: 'temperature', cold: 'temperature', gold: 'gold',
     collector: 'explore', tamer: 'horse-tame', camper: 'camp', treasure: 'treasure', train: 'train', deadeye: 'focus',
     age30: 'aging', age50: 'aging', age65: 'aging', age80: 'aging',
+    boss: 'business', counter: 'business', patron: 'business', supplier: 'supply', fivestar: 'business', magnate: 'business',
   };
   const SIZE = { s: T2('küçük', 'small'), m: T2('orta büyüklükte', 'medium-sized'), l: T2('büyük', 'large') };
 
@@ -338,7 +348,8 @@
         if (fished[id]) s.push(link(L === 'tr' ? 'Balık tutarak' : 'Fishing', 'fishing') + ' (' + fished[id].map(p => POOL[p] ? POOL[p][L] : p).join(', ') + ')');
         if (gather.has(id)) s.push(it.c === 'herb' ? link(L === 'tr' ? 'Doğada toplanır' : 'Gathered in the wild', 'herbs') : (L === 'tr' ? 'Doğada toplanır' : 'Gathered in the wild'));
         if (ore.has(id)) s.push(link(L === 'tr' ? 'Cevher kayası kazarak' : 'Mining ore rocks', 'ore'));
-        if (SRC[id]) s.push(sp(link(SRC[id][0][L], SRC[id][1]), SRC[id][2]));
+        const S = srcOf(id);
+        if (S) s.push(sp(link(S[0][L], S[1]), S[2]));
         if (legendSrc[id]) s.push(sp(link((L === 'tr' ? 'Efsane: ' : 'Legend: ') + legendSrc[id].n[L], 'legends'), 1));
         if (tailored[id]) s.push(link(L === 'tr' ? 'Terzi diker' : 'Sewn by a tailor', 'crafting') + ': ' + Object.entries(tailored[id].need).map(([x, n]) => (n > 1 ? n + ' ' : '') + iLink(x, L)).join(' + ') + ' + ' + money(tailored[id].fee, L));
         for (const r of crafted[id] || []) s.push((L === 'tr' ? 'Yapılır: ' : 'Crafted: ') + Object.entries(r.need).map(([x, n]) => (n > 1 ? n + ' ' : '') + iLink(x, L)).join(' + '));
