@@ -228,8 +228,9 @@
     if (input.value !== q) input.value = q;
     syncButtons();
     const t = T(), ctx = convo.q === q ? convo.inn : convo.out;
-    const res = BRAIN.ask(q, { lang, ctx });
-    convo = { q, inn: ctx, out: res.ctx };
+    const out = convo.q === q ? convo.force : undefined;   // sonuç açıkken dil düğmesine basıldı: cevap o dilde yazılır
+    const res = BRAIN.ask(q, { lang, ctx, out });
+    convo = { q, inn: ctx, out: res.ctx, force: out };
     const L = res.lang;
     document.title = `${q} · ${t.htmlTitle}`;
     const shown = new Set(res.parts.flatMap(p => [p.page, ...(p.pages || [])]));
@@ -515,6 +516,7 @@
     b.addEventListener('click', () => {
       if (b.dataset.lang === lang) return;
       lang = b.dataset.lang;
+      convo.force = lang;
       try { localStorage.setItem(LS, lang); } catch (e) { /* özel pencere */ }
       applyLang();
       route();

@@ -301,15 +301,15 @@
       const ids = [...new Set([...articles.filter(a => !a.entity).map(a => a.id), ...Object.keys(P)])].filter(id => byId.has(id));
       for (const id of ids) {
         const A = byId.get(id), ph = P[id] ? split(P[id][L]) : [];
-        const direct = FACTS.filter(r => r[0] === id).flatMap(r => split(r[L === 'tr' ? 1 : 2]).map(s => [s, 1.01, D.fillText(r[L === 'tr' ? 3 : 4], G, L, [])]));
+        const direct = FACTS.filter(r => r[0] === id).flatMap(r => split(r[L === 'tr' ? 1 : 2]).map(s => [s, 1.01, D.fillText(r[L === 'tr' ? 3 : 4], G, L, []), D.fillText(r[L === 'tr' ? 4 : 3], G, L === 'tr' ? 'en' : 'tr', [])]));
         const lines = [...direct, ...ph.map(s => [s, 1]), ...(A.entity ? [] : [...(A.q[L] || []).map(s => [s, 0.97]), [A.title[L], 0.95], [A.chip[L], 0.9]])];
         const roots = new Set();
-        for (const [s, k, say] of lines) {
+        for (const [s, k, say, alt] of lines) {
           let yn = 0, text = s;
           if (/^[+−-]/.test(s)) { yn = s[0] === '+' ? 1 : -1; text = s.slice(1); }
           const toks = lex(text);
           if (!toks.length) continue;
-          const u = { id, k, yn, text, say, t: [] };
+          const u = { id, k, yn, text, say, alt, t: [] };
           for (const t of toks) { const v = vocab(t.f); u.t.push(v); seeWord(L, t.f, 2); for (const [r, d] of V[v].st) if (r.length >= 3 && d <= 3) roots.add(r); }
           for (const [c] of conceptsOf(toks, L)) { u.t.push(vocab('§' + c)); roots.add('§' + c); }
           U.push(u);
@@ -385,7 +385,18 @@
       return false;
     };
     const fixCache = { tr: new Map(), en: new Map() };
+    /* "ballik", "kammp": iki kez basılmış harf. Sözcük olduğu gibi geçmiyor, tek harflisi geçiyorsa ve ikiz harf kökün içindeyse */
+    function twin(L, f) {
+      if (f.length < 5 || surface[L].has(f)) return null;
+      const m = /(.)\1/.exec(f);
+      if (!m || m.index > 3) return null;
+      const g = f.slice(0, m.index) + f.slice(m.index + 1);
+      for (const [s, d] of stems(L, g)) if (d <= 3 && s.length >= 4 && m.index < s.length - 1 && surface[L].has(s) && !(L === 'tr' && /^(att|ett|gitt|tutt|satt|batt|katt|yatt)/.test(f))) return g;
+      return null;
+    }
     function correct(L, t) {
+      const tw = t.num == null && !t.dollar && t.f && twin(L, t.f);
+      if (tw) return { raw: tw, f: tw, was: t.raw };
       if (t.num != null || t.dollar || t.f.length < 3 || known(L, t.f) || QW[L].has(t.f) || STOPW[L].has(t.f)) return null;
       if (fixCache[L].has(t.f)) return fixCache[L].get(t.f);
       let best = null;
@@ -1142,10 +1153,10 @@
 
     /* ================= 9. Soru → cevap ================= */
     const STRONG = new Set(['compare', 'needcount', 'budget', 'sum', 'shots', 'town', 'towns', 'recipe', 'count', 'rank', 'biome', 'key', 'sellwhere', 'travel']);
-    function answer(q0, L, ctx, p) {
+    function answer(q0, L, ctx, p, O) {   // O: cevabın yazılacağı dil
       const q = understand(q0, L, ctx);
       let S1 = null, by = null;
-      for (const [name, fn] of ORDER) { S1 = fn(q, L); if (S1) { by = name; break; } }
+      for (const [name, fn] of ORDER) { S1 = fn(q, O || L); if (S1) { by = name; break; } }
       const T_ = topics(q0, q, L, p);
       const t0 = T_.list[0];
       const unk = q.content.length ? q.unknown.length / q.content.length : 0;
@@ -1168,7 +1179,7 @@
       const qs = text.split(/[?!;\n]+/).map(s => s.trim()).filter(s => lex(s).length >= 2);
       if (qs.length > 1 && qs.length <= 3) {
         const rs = []; let c = ctx;
-        for (const s of qs) { const r = ask(s, { lang: opt.lang, ctx: c }); c = r.ctx || c; if (!r.none) rs.push(r); }
+        for (const s of qs) { const r = ask(s, { lang: opt.lang, out: opt.out, ctx: c }); c = r.ctx || c; if (!r.none) rs.push(r); }
         if (rs.length > 1) return { lang: rs[0].lang, q: text, fixed: null, parts: rs.flatMap(r => r.parts).slice(0, 4), results: rs.flatMap(r => r.results).filter((x, i, a) => a.findIndex(y => y.id === x.id) === i).slice(0, 10), none: false, ctx: c };
         if (rs.length === 1) return rs[0];
       }
@@ -1177,34 +1188,36 @@
       // dili sözlük de doğrular
       const kn = (l) => { const t = normalize(lex(text), l).filter(x => x.num == null && !x.dollar); return t.length ? t.filter(x => known(l, x.f) || STOPW[l].has(x.f) || QW[l].has(x.f)).length / t.length : 0; };
       if (Math.abs(det.tr - det.en) < 0.45) { const a = kn('tr') + (ui === 'tr' ? 0.05 : 0), z = kn('en') + (ui === 'en' ? 0.05 : 0); if (Math.abs(a - z) > 0.2) L = a > z ? 'tr' : 'en'; }
-      let R = answer(text, L, ctx, det);
+      let R = answer(text, L, ctx, det, opt.out);
       const weak = (r) => r.conf < 0.5 && !(r.t0 && r.t0.sem > 0.55);
-      if (weak(R)) { const O = answer(text, L === 'tr' ? 'en' : 'tr', ctx, det); if (!weak(O) && O.unk < 0.5) { R = O; L = O.L; } }
+      if (weak(R)) { const O = answer(text, L === 'tr' ? 'en' : 'tr', ctx, det, opt.out); if (!weak(O) && O.unk < 0.5) { R = O; L = O.L; } }
       const { q, t0, unk } = R;
       const fixed = q.fixes.length ? q.toks.map(t => (t.num != null ? t.raw : t.f && t.was ? nice(L, t.f) : t.raw)).join(' ') : null;
       const results = R.T.list.filter(x => x.s > Math.max(0.2, (t0 ? t0.s : 0) * 0.45)).slice(0, 8).map(x => ({ id: x.id, score: x.s, article: byId.get(x.id) }));
-      const done = (parts, none, x) => ({ lang: L, q: text, fixed, parts, results, none: !!none, ctx: Object.assign({ E: q.E.map(e => e.id), attrs: q.attrs.length ? q.attrs : null, cls: q.C[0] ? q.C[0].cls : null, adj: q.adj ? { key: q.adj.key, dir: q.adj.dir } : null, tags: [...q.tags].filter(k => ['where', 'sell', 'sold', 'find', 'need', 'howmuch'].includes(k)) }, x || {}), dbg: { by: R.by, conf: R.conf, sem: t0 && t0.sem, id: t0 && t0.id, unk, resid: q.resid.map(t => t.f) } });
+      const O = opt.out || L;   // cevabın dili: sorunun dili ya da dil düğmesiyle seçilen
+      const done = (parts, none, x) => ({ lang: O, q: text, fixed, parts, results, none: !!none, ctx: Object.assign({ E: q.E.map(e => e.id), attrs: q.attrs.length ? q.attrs : null, cls: q.C[0] ? q.C[0].cls : null, adj: q.adj ? { key: q.adj.key, dir: q.adj.dir } : null, tags: [...q.tags].filter(k => ['where', 'sell', 'sold', 'find', 'need', 'howmuch'].includes(k)) }, x || {}), dbg: { by: R.by, conf: R.conf, sem: t0 && t0.sem, id: t0 && t0.id, unk, resid: q.resid.map(t => t.f) } });
       if (R.say) {
-        const yn = /^(Evet|Yes)\b/.test(R.say.say) ? 1 : /^(Hayır|No)[,. ]/.test(R.say.say) ? -1 : 0;
-        return done([ans('article', R.say.say, R.say.id, null, { yes: yn ? yn > 0 : undefined, direct: true })]);
+        const say = O === L ? R.say.say : R.say.alt;
+        const yn = /^(Evet|Yes)\b/.test(say) ? 1 : /^(Hayır|No)[,. ]/.test(say) ? -1 : 0;
+        return done([ans('article', say, R.say.id, null, { yes: yn ? yn > 0 : undefined, direct: true })]);
       }
       // oyunda olmayan bir şey
       if (q.F.length && !(t0 && t0.sem > 0.9)) {
         const w = q.toks.slice(q.F[0].i, q.F[0].i + q.F[0].len).map(t => t.raw).join(' ');
         const base = q.F[0].e.text;
-        return done([ans('none', tt(L, `Hayır, oyunda ${b(base)} yok.`, `No, there is no ${b(base)} in the game.`), null, null, { word: w })], true);
+        return done([ans('none', tt(O, `Hayır, oyunda ${b(base)} yok.`, `No, there is no ${b(base)} in the game.`), null, null, { word: w })], true);
       }
-      if (unk >= 0.5 && (q.tag('there') || (L === 'tr' && q.toks.some(t => t.f === 'var'))) && q.unknown.length === 1) { const w = q.unknown[0].raw; return done([ans('none', tt(L, `Rehberde ${b(w)} geçmiyor; büyük olasılıkla oyunda yok.`, `The guide never mentions ${b(w)}, so it is most likely not in the game.`), null, null, { word: w })], true); }
-      if (unk >= 0.5 && !(t0 && t0.sem > 0.8)) return done([ans('none', tt(L, 'Bununla ilgili bir şey bulamadım.', 'I could not find anything about that.'), null, null)], true);
+      if (unk >= 0.5 && (q.tag('there') || (L === 'tr' && q.toks.some(t => t.f === 'var'))) && q.unknown.length === 1) { const w = q.unknown[0].raw; return done([ans('none', tt(O, `Rehberde ${b(w)} geçmiyor; büyük olasılıkla oyunda yok.`, `The guide never mentions ${b(w)}, so it is most likely not in the game.`), null, null, { word: w })], true); }
+      if (unk >= 0.5 && !(t0 && t0.sem > 0.8)) return done([ans('none', tt(O, 'Bununla ilgili bir şey bulamadım.', 'I could not find anything about that.'), null, null)], true);
       if (R.S1 && R.conf >= 0.5) return done([Object.assign(R.S1, { by: R.by })]);
       if (t0 && (t0.sem >= 0.42 + unk * 0.5 || (t0.sem >= 0.3 && t0.old > 0.6) || (t0.old >= 0.62 && unk < 0.34 && (t0.sem > 0.3 || (byId.get(t0.id) || {}).entity)))) {
         const A = byId.get(t0.id), yn = t0.u && t0.u.yn && q.tag('yes') && t0.sem > 0.7 ? t0.u.yn : 0;
-        const lead = Array.isArray(A.spoil) && A.spoil.includes('lead') ? '' : A.a[L];
-        const pre = yn > 0 ? tt(L, 'Evet. ', 'Yes. ') : yn < 0 ? tt(L, 'Hayır. ', 'No. ') : '';
-        return done([ans('article', pre + lead, t0.id, A.entity ? { type: 'entity', page: t0.id } : null, Object.assign({ yes: yn ? yn > 0 : undefined }, (f => (f ? (f.text ? { focus: f.text } : { hl: f.hl }) : {}))(focus(A, q, L))))]);
+        const lead = Array.isArray(A.spoil) && A.spoil.includes('lead') ? '' : A.a[O];
+        const pre = yn > 0 ? tt(O, 'Evet. ', 'Yes. ') : yn < 0 ? tt(O, 'Hayır. ', 'No. ') : '';
+        return done([ans('article', pre + lead, t0.id, A.entity ? { type: 'entity', page: t0.id } : null, Object.assign({ yes: yn ? yn > 0 : undefined }, (f => (f ? (f.text ? { focus: f.text } : { hl: f.hl }) : {}))(O === L ? focus(A, q, L) : null)))]);
       }
       if (R.S1) return done([Object.assign(R.S1, { by: R.by })]);
-      return done([ans('none', tt(L, 'Bununla ilgili bir şey bulamadım.', 'I could not find anything about that.'), null, null)], true);
+      return done([ans('none', tt(O, 'Bununla ilgili bir şey bulamadım.', 'I could not find anything about that.'), null, null)], true);
     }
     /* konunun soruya en çok uyan cümlesi: özetin içindeyse yeri işaretlenir (hl), adım ya da ipucuysa özetten önce yazılır (focus) */
     const sentences = (t) => String(t).split(/(?<=[.!?:](?:\*\*)?)\s+(?=[A-ZÇĞİÖŞÜ\[*“])/).filter(x => x.length > 12);

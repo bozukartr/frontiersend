@@ -37,8 +37,10 @@ for (const A of articles) {
   ok((text.match(/\*\*/g) || []).length % 2 === 0, `${A.id}: kapanmamış **`);
 }
 for (const A of articles) for (const r of A.rel || []) ok(ids.has(r), `${A.id}: ilgili makale yok: ${r}`);
-for (const f of APP.FAQ) ok(ids.has(f.id), `SSS makalesi yok: ${f.id}`);
-ok(APP.FAQ.length >= 3 && APP.FAQ.length <= 4, 'SSS 3-4 düğme');
+// hazır soruların cevap verdiği sayfa: makale ya da oyun verisinden üretilen sayfa (animal-bear, item-bandage…)
+const inGame = (id) => { const m = /^(item|weapon|horse|animal)-(.+)$/.exec(id); return !!m && !!GAME[{ item: 'items', weapon: 'weapons', horse: 'horses', animal: 'animals' }[m[1]]][m[2]]; };
+for (const f of APP.FAQ) { ok(ids.has(f.id) || inGame(f.id), `SSS sayfası yok: ${f.id}`); ok(f.tr && f.en, `SSS iki dilde: ${f.id}`); }
+ok(APP.FAQ.length >= 8 && new Set(APP.FAQ.map(f => f.id)).size === APP.FAQ.length, 'SSS: en az 8 ayrı soru');
 for (const [c, C] of Object.entries(concepts)) {
   ok(Array.isArray(C.tr) && C.tr.length && Array.isArray(C.en) && C.en.length, `kavram ${c}: iki dil`);
   for (const r of C.rel || []) ok(concepts[r], `kavram ${c}: yakın kavram yok: ${r}`);
