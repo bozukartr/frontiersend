@@ -50,7 +50,7 @@
     journal: { tr: ['günlük', 'rehber', 'el kitabı', 'görev', 'görevler', 'istatistik'], en: ['journal', 'guide', 'handbook', 'quest', 'quests', 'log', 'statistics', 'stats'] },
     skills: { tr: ['yetenek', 'beceri', 'seviye', 'gelişim', 'xp', 'tecrübe', 'deneyim'], en: ['skill', 'skills', 'level', 'level up', 'xp', 'experience', 'progression', 'ability'] },
     achievements: { tr: ['başarım', 'kazanım', 'perk', 'rozet'], en: ['achievement', 'achievements', 'perk', 'perks', 'trophy', 'trophies', 'unlock'] },
-    newgame: { tr: ['yeni oyun', 'yeni hayat', 'karakter', 'geçmiş', 'başlangıç', 'karakter oluştur', 'meslek seç'], en: ['new game', 'new life', 'character', 'background', 'start', 'beginning', 'character creation', 'origin'] },
+    newgame: { tr: ['yeni oyun', 'yeni hayat', 'karakter', 'geçmiş', 'başlangıç', 'karakter oluştur', 'zorluk seç'], en: ['new game', 'new life', 'character', 'background', 'start', 'beginning', 'character creation', 'origin'] },
     difficulty: { tr: ['zorluk', 'tek hayat', 'hikaye modu', 'kolay', 'zor', 'kalıcı ölüm'], en: ['difficulty', 'one life', 'permadeath', 'hardcore', 'story mode', 'easy', 'hard'] },
 
     /* ---- Silah ve dövüş ---- */

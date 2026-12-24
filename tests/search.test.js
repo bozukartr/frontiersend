@@ -247,7 +247,7 @@ const CASES = [
   ['mermi nereden alınır', 'tr', 'weapons', 1],
   ['zaman nasıl yavaşlatılır', 'tr', 'focus', 1],
   ['bir gün kaç dakika', 'tr', 'time', 1],
-  ['hangi geçmişi seçmeliyim', 'tr', 'newgame', 1],
+  ['karakterimi nasıl oluştururum', 'tr', 'newgame', 1],
   ['tek hayat nedir', 'tr', ['newgame', 'death', 'save'], 3],
   ['yetenekler nasıl gelişir', 'tr', 'skills', 1],
   ['başarımlar ne işe yarar', 'tr', 'achievements', 1],

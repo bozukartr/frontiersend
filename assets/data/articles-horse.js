@@ -149,13 +149,13 @@
           'Dururken [[A]] / [[D]] atı yerinde döndürür; dörtnalda daha geniş döner.',
           'Kolda sol analog atı gösterdiği yöne çevirir.',
           'Eyere {{#:c.HORSE_CAP}} birim yük alınır (kişi ve iri leş 2, post ve küçük leş 1).',
-          'Atlıyken yanındakilere [[X]] → **Selamla** ile selam verirsin; [[E]] seni attan indirir.',
+          'Atlıyken [[E]] seni attan indirir; yanında selam verilecek biri varsa kısa basış selamdır, inmek için basılı tut.',
         ],
         en: [
           'When standing still, [[A]] / [[D]] turn the horse in place; at a gallop it turns wider.',
           'On a controller the left stick steers the horse where you point.',
           'The saddle carries {{#:c.HORSE_CAP}} units (a person or big carcass is 2, a pelt or small carcass 1).',
-          'While mounted, greet people nearby with [[X]] → **Greet**; [[E]] gets you off the horse.',
+          'While mounted, [[E]] gets you off the horse; if there is someone to greet nearby, a tap greets them and holding it dismounts.',
         ],
       },
       tips: {

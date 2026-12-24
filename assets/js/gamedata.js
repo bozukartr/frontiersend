@@ -100,7 +100,7 @@
     dmg: T2('Hasar', 'Damage'), clip: T2('Şarjör', 'Magazine'), ammo: T2('Mermi', 'Ammo'), ammoAt: T2('Mermi satan', 'Ammo sold at'),
     speed: T2('Hız', 'Speed'), stamina: T2('Dayanıklılık', 'Stamina'), health: T2('Can', 'Health'), where: T2('Nereden alınır', 'Where to get it'),
     group: T2('Sürü', 'Group size'), habitat: T2('Yaşadığı yer', 'Habitat'), pelt: T2('Postu', 'Pelt'), meat: T2('Eti', 'Meat'), extra: T2('Ayrıca', 'Also'),
-    buildings: T2('Binalar', 'Buildings'), jobs: T2('İşler', 'Jobs'), start: T2('Burada başlayan', 'Starting here'),
+    buildings: T2('Binalar', 'Buildings'), jobs: T2('İşler', 'Jobs'), start: T2('Başlangıç', 'Starting point'), rate: T2('Atış hızı', 'Fire rate'), reload: T2('Şarjör değiştirme', 'Reload'), shots: T2('Tek atışta devirir', 'One-shot kills'),
     chest: T2('Sandıkta', 'In the chest'), shop: T2('Satılanlar', 'For sale'), goal: T2('Koşul', 'Goal'), perk: T2('Kazanım', 'Perk'),
   };
   const ICAT = {
@@ -406,7 +406,7 @@
     for (const [id, H] of Object.entries(G.horses)) {
       const spd = H.spd >= 1.2 ? T2('çok hızlı', 'very fast') : H.spd >= 1.05 ? T2('hızlı', 'fast') : H.spd >= 0.95 ? T2('orta hızda', 'medium-speed') : T2('yavaş', 'slow');
       const sta = H.sta >= 150 ? T2('çok dayanıklı', 'very high') : H.sta >= 120 ? T2('dayanıklı', 'high') : H.sta >= 100 ? T2('orta dayanıklılıkta', 'medium') : T2('çabuk yorulan', 'low');
-      const starts = Object.values(G.backgrounds || {}).filter(b => b.horse === id);
+      const first = G.start && G.start.horse === id;
       const lead = both(L => {
         const s = [L === 'tr' ? `${H.n.tr}, ${spd.tr} ve ${sta.tr} bir attır.` : `The ${H.n.en} is a ${spd.en} horse with ${sta.en} stamina.`];
         if (H.spd === top('spd')) s.push(L === 'tr' ? 'Oyundaki en hızlı at.' : 'The fastest horse in the game.');
@@ -421,7 +421,7 @@
         ['health', both(L => num(H.hp, L))],
         ['where', joined(L => [
           ...(H.p ? [link(G.buildings.stable ? G.buildings.stable.n[L] : (L === 'tr' ? 'Ahır' : 'Stable'), 'horse-buy')] : []),
-          ...starts.map(b => (L === 'tr' ? 'Başlangıç atı: ' : 'Starting horse: ') + link(b.n[L], 'newgame')),
+          ...(first ? [link(L === 'tr' ? 'Oyuna bununla başlarsın' : 'You start the game with it', 'start')] : []),
         ])],
       ], ['horse-buy', 'horse-bond', 'horse-ride']);
     }
@@ -466,7 +466,7 @@
       page('town', T.id, T.n, lead, [
         ['buildings', joined(L => bs.map(b => G.buildings[b].n[L]))],
         ['jobs', joined(L => [...new Set(bs.map(b => G.buildings[b].work).filter(j => j && G.jobs[j]))].map(j => link(G.jobs[j].n[L], 'jobs')))],
-        ['start', joined(L => Object.values(G.backgrounds || {}).filter(b => b.town === T.id).map(b => link(b.n[L], 'newgame')))],
+        ['start', G.start && G.start.town === T.id ? both(L => link(L === 'tr' ? 'Oyun bu kasabanın yakınında başlar' : 'The game begins near this town', 'start')) : null],
       ], ['towns', 'services']);
     }
 

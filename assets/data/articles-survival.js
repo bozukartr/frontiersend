@@ -118,13 +118,13 @@
         tr: [
           'Otel: resepsiyondan oda kirala ({{$:svc.room}}, bir gün geçerli), merdivenden üst kata çık, odandaki yatakta uyu.',
           'Ev: satın aldığın mülkün, kurduğun evin ya da malikanenin yatağı. Burada elle kayıt da alırsın.',
-          'Kamp: kasabadan uzakta [[B]]’yi basılı tut, kamp ateşinde **Uyu**’yu seç.',
+          'Kamp: kasabadan uzakta [[B]]’ye bas, kamp ateşinde **Uyu**’yu seç.',
           'Kahve ve koklatma tuzu uykuyu bir süre açar.',
         ],
         en: [
           'Hotel: rent a room at reception ({{$:svc.room}}, valid for a day), walk upstairs and sleep in your room’s bed.',
           'Home: the bed in a property you bought, a house you built, or the mansion. You can also save there.',
-          'Camp: away from town hold [[B]], then choose **Sleep** at the campfire.',
+          'Camp: away from town press [[B]], then choose **Sleep** at the campfire.',
           'Coffee and smelling salts keep you awake for a while.',
         ],
       },
@@ -143,8 +143,8 @@
         en: ['how do I make camp', 'I cannot set up camp', 'where to buy a bedroll', 'how to light a campfire'],
       },
       a: {
-        tr: 'Kamp için **Uyku Tulumu** gerekir (genel mağaza ya da kervan, {{$:items.bedroll.p}}). Kasabalardan uzakta [[B]]’yi **basılı tut**; ateş yanar ve kamp menüsü açılır.',
-        en: 'You need a **Bedroll** to camp (general store or caravan, {{$:items.bedroll.p}}). Away from towns, **hold** [[B]]; a fire is lit and the camp menu opens.',
+        tr: 'Kamp için **Uyku Tulumu** gerekir (genel mağaza ya da kervan, {{$:items.bedroll.p}}). Kasabalardan uzakta [[B]]’ye bas; ateş yanar ve kamp menüsü açılır.',
+        en: 'You need a **Bedroll** to camp (general store or caravan, {{$:items.bedroll.p}}). Away from towns, press [[B]]; a fire is lit and the camp menu opens.',
       },
       steps: {
         tr: [
@@ -152,14 +152,14 @@
           'Kasabanın içinde kamp kurulmaz; biraz uzaklaş.',
           'Kamp ateşinin yanında [[E]] ile **Kamp Menüsü**: Uyu, Pişir ve Üret, Ateş Başında Bekle, Mızıka Çal, Oyunu Kaydet, Kampı Topla.',
           'Ateş seni en çok {{#:c.SURV.WARM_CAP}} °C’ye kadar ısıtır; soğuk gecelerde can kurtarır.',
-          'Kamp tuşuna kısa basmak kamp kurmaz, büyük radarı açar.',
+          'Ateşin yanında oturup beklersen saat ilerler; kampı istediğin zaman toplarsın.',
         ],
         en: [
           'You buy a bedroll once from a general store or caravan; it never wears out.',
           'You cannot camp inside a town; move away first.',
           'Press [[E]] by the fire for the **Camp Menu**: Sleep, Cook and Craft, Wait by the Fire, Play Harmonica, Save Game, Pack Up Camp.',
           'The fire warms you up to {{#:c.SURV.WARM_CAP}} °C at most, which saves lives on cold nights.',
-          'Tapping the camp key does not make camp; it opens the big radar.',
+          'Sit by the fire and wait to pass the time; pack up the camp whenever you like.',
         ],
       },
       tips: {
@@ -377,8 +377,8 @@
         en: ['what happens when I die', 'I died and lost money', 'does dying delete my save', 'death screen', 'how do I protect my money'],
       },
       a: {
-        tr: '**Hikâye** zorluğunda ölünce bir doktor seni kurtarır: cebindeki paranın dörtte biri gider (bankadaki güvende), en yüksek canın kalıcı olarak 3 azalır ve 18 saat sonra %60 canla uyanırsın. **Tek Hayat**’ta ölüm kalıcıdır, kayıt silinir.',
-        en: 'On **Story** difficulty a doctor saves you: you lose a quarter of the cash in your pocket (bank money is safe), your max health drops by 3 for good, and you wake 18 hours later at 60% health. On **One Life** death is permanent and the save is deleted.',
+        tr: '**Normal** zorlukta ölünce bir doktor seni kurtarır: cebindeki paranın dörtte biri gider (bankadaki güvende), en yüksek canın kalıcı olarak 3 azalır ve 18 saat sonra %60 canla uyanırsın. **Tek Hayat**’ta ölüm kalıcıdır, kayıt silinir.',
+        en: 'On **Normal** difficulty a doctor saves you: you lose a quarter of the cash in your pocket (bank money is safe), your max health drops by 3 for good, and you wake 18 hours later at 60% health. On **One Life** death is permanent and the save is deleted.',
       },
       steps: {
         tr: [
