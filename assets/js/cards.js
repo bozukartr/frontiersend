@@ -33,6 +33,7 @@
       if (kind === 'item' && G.items[id]) return { src: `assets/img/${dir}/${id}.webp`, r: 1 };
       if (kind === 'weapon' && G.weapons[id]) return { src: `assets/img/${dir}/w_${id}.webp`, r: 2 };
       if (kind === 'animal' && G.animals[id]) return { src: `assets/img/canli/a-${id}.webp`, r: 1.45 };
+      if (kind === 'person') return { src: `assets/img/canli/p-${id}.webp`, r: 1 };
       if (kind === 'horse' && G.horses[id]) return { src: `assets/img/canli/h-${id}-${k}.webp`, r: 1.35 };
       return null;
     }

@@ -6,7 +6,7 @@
       doğru makaleyi ilk sıraya (ya da ilk üçe) getirdiği denetlenir. */
 const path = require('path');
 const root = path.join(__dirname, '..', 'assets');
-const FILES = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life'];
+const FILES = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life', 'story'];
 const articles = FILES.flatMap(f => require(path.join(root, 'data', `articles-${f}.js`)));
 const concepts = require(path.join(root, 'data', 'concepts.js'));
 const WS = require(path.join(root, 'js', 'search.js'));

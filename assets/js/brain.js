@@ -1177,7 +1177,7 @@
       if (S1 && !STRONG.has(by) && t0 && t0.sem > 0.86 && !(byId.get(t0.id) || {}).entity && by !== 'fact') conf = Math.min(conf, by === 'entity' ? 0.45 : 0.55);
       // doğrudan yanıt: soru, yanıt bankasındaki bir cümleyle neredeyse aynıysa
       const D_ = T_.say, top = t0 ? t0.sem : 0;
-      const say = D_ && D_.s > 0.7 && D_.s >= top - (D_.u.id === (t0 && t0.id) ? 0.15 : 0.07) && !(q.tag('which') && !/hangi|kaç |which|what/i.test(D_.u.text)) && unk < 0.5 && !(S1 && STRONG.has(by) && conf > 0.9 && D_.s < 0.95)
+      const say = D_ && D_.s > 0.7 && D_.s >= top - (D_.u.id === (t0 && t0.id) ? 0.15 : 0.07) && !(q.tag('which') && !/hangi|kaç |which|what/i.test(D_.u.text)) && unk < 0.5 && !(S1 && D_.s < 0.9 && (byId.get(D_.u.id) || {}).story) && !(S1 && STRONG.has(by) && conf > 0.9 && D_.s < 0.95)
         && !(q.tag('how') && /^(Evet|Yes|Hayır|No)\b/.test(D_.u.say) && !/nasıl|how/i.test(D_.u.text)) ? D_.u : null;   // "nasıl" sorusuna "evet" denmez: konunun adımları gelir
       const res = { L, q, by, S1, conf, T: T_, t0, unk, say };
       return res;

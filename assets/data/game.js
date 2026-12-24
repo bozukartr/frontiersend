@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   const D = {
-    "meta": {"game":"Frontier's End","version":"0.9.0","hash":"06bccf1ec4a4"},
+    "meta": {"game":"Frontier's End","version":"0.9.0","hash":"db4658f89487"},
     "items": {
       "beans": {"n":{"tr":"Konserve Fasulye","en":"Canned Beans"},"c":"food","p":0.2,"max":10,"e":{"hunger":32,"health":4}},
       "bread": {"n":{"tr":"Ekmek","en":"Bread"},"c":"food","p":0.1,"max":10,"e":{"hunger":18}},
@@ -304,7 +304,7 @@
     },
     "buildings": {
       "general": {"n":{"tr":"Genel Mağaza","en":"General Store"},"svc":["shop","news","rob"],"shop":"general"},
-      "saloon": {"n":{"tr":"Saloon","en":"Saloon"},"svc":["meal","shop","poker","blackjack","arm","rumor","guards","rob"],"shop":"saloon"},
+      "saloon": {"n":{"tr":"Saloon","en":"Saloon"},"svc":["meal","shop","poker","blackjack","billiards","darts","arm","rumor","guards","rob"],"shop":"saloon"},
       "sheriff": {"n":{"tr":"Şerif Ofisi","en":"Sheriff's Office"},"svc":["bounty","board"]},
       "doctor": {"n":{"tr":"Doktor","en":"Doctor"},"svc":["heal","shop"],"shop":"doctor"},
       "gunsmith": {"n":{"tr":"Silahçı","en":"Gunsmith"},"svc":["shop","rob"],"shop":"gunsmith"},
@@ -337,14 +337,14 @@
       "smith": {"n":{"tr":"Demirci","en":"Blacksmith"},"svc":["shop","horsecare"],"shop":"smith"},
       "pharmacy": {"n":{"tr":"Eczane","en":"Pharmacy"},"svc":["shop","rob"],"shop":"pharmacy"},
       "laundry": {"n":{"tr":"Çamaşırhane","en":"Laundry"},"svc":["bath"]},
-      "gambling": {"n":{"tr":"Kumarhane","en":"Gambling Hall"},"svc":["poker","blackjack","shop","rumor","guards","rob"],"shop":"saloon"},
+      "gambling": {"n":{"tr":"Kumarhane","en":"Gambling Hall"},"svc":["poker","blackjack","billiards","darts","shop","rumor","guards","rob"],"shop":"saloon"},
       "brewery": {"n":{"tr":"Bira İmalathanesi","en":"Brewery"},"svc":["work","shop"],"shop":"brewery","work":"brewery"},
       "mill": {"n":{"tr":"Değirmen","en":"Mill"},"svc":["work","shop"],"shop":"mill","work":"mill"},
       "county": {"n":{"tr":"İlçe Binası","en":"County Office"},"svc":["property"]},
       "post": {"n":{"tr":"Posta ve Telgraf","en":"Post & Telegraph"},"svc":["stage","news","rumor"]},
       "warehouse": {"n":{"tr":"Toptancı Ambarı","en":"Wholesale Warehouse"},"svc":["shop"],"shop":"warehouse"},
       "market": {"n":{"tr":"Pazar Yeri","en":"Marketplace"},"svc":["shop"],"shop":"market"},
-      "cantina": {"n":{"tr":"Cantina","en":"Cantina"},"svc":["meal","shop","poker","blackjack","arm","rumor","guards","rob"],"shop":"saloon"},
+      "cantina": {"n":{"tr":"Cantina","en":"Cantina"},"svc":["meal","shop","poker","blackjack","billiards","darts","arm","rumor","guards","rob"],"shop":"saloon"},
       "mansion": {"n":{"tr":"Malikane","en":"Mansion"},"svc":[]},
       "club": {"n":{"tr":"Kulüp","en":"Club"},"svc":["shop","poker"],"shop":"club"},
     },

@@ -1,7 +1,7 @@
 /* Frontier's End Wiki — arayüz
    ------------------------------------------------------------
    Adresler: #/ · #/q/<soru> · #/a/<sayfa> · #/topics[/kategori] · #/map[/<sayfa> | /<kasaba>..<kasaba>]
-             #/weapons #/horses #/animals #/items #/towns #/keys (assets/js/pages.js)
+             #/weapons #/horses #/animals #/items #/towns #/keys (assets/js/pages.js) · #/story[/bölüm] (assets/js/story.js)
    Soruyu assets/js/brain.js anlar ve cevaplar; cevabın kartını assets/js/cards.js çizer. */
 (function () {
   'use strict';
@@ -44,6 +44,7 @@
     trophy: '<path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H5.2c0 2.4 1.2 4 2.9 4.3M16 6h2.8c0 2.4-1.2 4-2.9 4.3"/><path d="M12 13.5V17M8.5 20h7"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+    book: '<path d="M12 6.5C10 5 7 4.5 4 4.8v13c3-.3 6 .2 8 1.7 2-1.5 5-2 8-1.7v-13c-3-.3-6 .2-8 1.7zM12 6.5v13"/>',
     link: '<path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
     ask: '<path d="M7 17 17 7M9 7h8v8"/>',
     eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -72,7 +73,7 @@
   };
   const artOf = (A) => (A.entity ? (CARDS.art(A.id) ? [A.id] : []) : (ART[A.id] || '').split(' ').filter(Boolean).map(x => (/:/.test(x) ? x.replace(':', '-') : 'item-' + x)).filter(p => CARDS.art(p)));
   /* makaleden etkileşimli sayfaya kapı */
-  const DOOR = { weapons: 'weapons', aim: 'weapons', guards: 'weapons', 'horse-buy': 'horses', 'horse-ride': 'horses', hunting: 'animals', predators: 'animals', towns: 'towns', services: 'towns', consumables: 'items/food', medicine: 'items/med', herbs: 'items/herb', clothes: 'items/clothing', pelts: 'items/animal', train: 'map', carriage: 'map', keybinds: 'keys' };
+  const DOOR = { weapons: 'weapons', aim: 'weapons', guards: 'weapons', 'horse-buy': 'horses', 'horse-ride': 'horses', hunting: 'animals', predators: 'animals', towns: 'towns', services: 'towns', consumables: 'items/food', medicine: 'items/med', herbs: 'items/herb', clothes: 'items/clothing', pelts: 'items/animal', train: 'map', carriage: 'map', keybinds: 'keys', newgame: 'story', 'place-ghost': 'story/rock' };
 
   /* ---------- dil ---------- */
   const LS = 'fe-wiki-lang';
@@ -90,7 +91,7 @@
   const view = $('#view'), faqBox = $('.faq'), deptBox = $('.depts'), navBox = $('.nav'), toastEl = $('.toast');
   let lastQuery = '', faqAt = Math.floor(Math.random() * FAQ.length);
 
-  const deptArt = (d) => (d.map ? CARDS.spot(d.map, lang, 1.5, d.w || 200) : d.keys ? `<span class="caps">${d.keys.map(k => `<kbd>${k.slice(3)}</kbd>`).join('')}</span>` : CARDS.pic(d.art, true) || CARDS.pic('item-region_map', true));
+  const deptArt = (d) => (d.img ? `<img class="pic still" src="assets/img/hikaye/${d.img}.webp" alt="" decoding="async">` : d.map ? CARDS.spot(d.map, lang, 1.5, d.w || 200) : d.keys ? `<span class="caps">${d.keys.map(k => `<kbd>${k.slice(3)}</kbd>`).join('')}</span>` : CARDS.pic(d.art, true) || CARDS.pic('item-region_map', true));
   function drawFaq() {
     const four = [0, 1, 2, 3].map(i => FAQ[(faqAt + i) % FAQ.length]);
     faqBox.innerHTML = four.map(f => `<a class="chip" href="#/q/${enc(f[lang])}">${esc(f[lang])}</a>`).join('') + `<button type="button" class="again">${esc(T().more)}</button>`;
@@ -147,7 +148,8 @@
   function asksFor(id, L) {
     const A = byId.get(id), tr = L === 'tr';
     if (!A) return [];
-    if (!A.entity) return [...(A.q[L] || []).slice(1, 3), ...(A.rel || []).map(x => byId.get(x)).filter(x => x && !x.entity).map(x => x.q[L][0])].filter(Boolean).map(x => asQ(x, L));
+    if (A.story) return [];   // hikâye soruları kendiliğinden önerilmez
+    if (!A.entity) return [...(A.q[L] || []).slice(1, 3), ...(A.rel || []).map(x => byId.get(x)).filter(x => x && !x.entity && !x.story).map(x => x.q[L][0])].filter(Boolean).map(x => asQ(x, L));
     const n = A.title[L], k = A.key, o = [];
     if (A.entity === 'horse') {
       const hs = Object.keys(G.horses).sort((a, b) => G.horses[a].p - G.horses[b].p), i = hs.indexOf(k), m = hs[i + 1] || hs[i - 1];
@@ -247,7 +249,7 @@
     if (rest.length) {
       html += `<section class="others"><h3 class="sec">${esc(t.others)}</h3>${rest.map(({ article: A }) => {
         const a = artOf(A)[0];
-        return `<a class="item" href="#/a/${A.id}">${a ? CARDS.plate(a) : '<span class="plate none"></span>'}<span class="i-b"><span class="t">${esc(A.title[L])}</span><span class="s">${ENGINE.render(ENGINE.snippet(A, q, L), q, L, () => null).replace(/<a class="ent"[^>]*>(.*?)<\/a>/g, '$1')}</span></span></a>`;
+        return `<a class="item" href="#/a/${A.id}">${a ? CARDS.plate(a) : `<span class="plate none">${A.story ? ico('book', 'big') : ''}</span>`}<span class="i-b"><span class="t">${esc(A.title[L])}</span><span class="s">${ENGINE.render(ENGINE.snippet(A, q, L), q, L, () => null).replace(/<a class="ent"[^>]*>(.*?)<\/a>/g, '$1')}</span></span></a>`;
       }).join('')}</section>`;
     }
     view.innerHTML = html;
@@ -286,6 +288,7 @@
   function showArticle(id, focus) {
     body.dataset.mode = 'view';
     const A = byId.get(id), t = T(), L = lang;
+    if (A && A.story) { showPage('story', A.story); return; }
     if (!A) { view.innerHTML = `<section class="empty sheet"><h2>${esc(t.notFoundArticle)}</h2><div class="chips"><a class="chip" href="#/topics">${esc(t.allTopics)}</a></div></section>`; return; }
     const q = lastQuery, map = A.map;
     input.value = q;
@@ -354,7 +357,7 @@
     const links = (as) => as.map(A => `<a href="#/a/${A.id}">${esc(A.title[lang])}</a>`).join('<span class="sep"> · </span>');
     const boxes = Object.entries(CATS).filter(([, C]) => !C.db).map(([k, C]) => {
       const items = ARTICLES.filter(A => A.cat === k);
-      return items.length ? box(k, C, `<ul>${items.map(A => { const a = artOf(A)[0]; return `<li><a href="#/a/${A.id}">${a ? CARDS.pic(a) : ico(GLYPH[A.id] || 'dial', 'pic')}${esc(A.title[lang])}</a></li>`; }).join('')}</ul>`, items.length) : '';
+      return items.length ? box(k, C, `<ul>${items.map(A => { const a = artOf(A)[0]; return `<li><a href="#/a/${A.id}">${a ? CARDS.pic(a) : ico(GLYPH[A.id] || (A.story ? 'book' : 'dial'), 'pic')}${esc((A.story ? A.chip : A.title)[lang])}</a></li>`; }).join('')}</ul>`, items.length) : '';
     }).join('');
     // veri sayfaları: kısa adlar yan yana; eşyalar kendi türlerine göre gruplanır
     const dbBoxes = Object.entries(CATS).filter(([, C]) => C.db).map(([k, C]) => {
@@ -375,6 +378,8 @@
 
   /* ---------- etkileşimli sayfalar ---------- */
   const PAGES = window.WikiPages.create({ G, R: window.WIKI_ROUTES, D: DATA, MAP, C: CARDS, B: BRAIN, spoil: spoilBlock });
+  const keep = (page, a) => { try { history.replaceState(null, '', '#/' + page + (a ? '/' + a : '')); } catch (e) { /* dosyadan açıldı */ } };
+  Object.assign(PAGES, window.WikiStory.create({ C: CARDS, S: window.WIKI_CHAPTERS, X: window.WIKI_STORY, spoil: spoilBlock, ico, text: (s, L) => r(s, '', L), setArg: keep }));
   function showPage(k, arg) {
     body.dataset.mode = 'view';
     input.value = '';
@@ -401,7 +406,7 @@
     box.classList.toggle('open', open);
     b.setAttribute('aria-expanded', String(open));
     const cc = box.querySelector(':scope > .spoil-c'), s = b.querySelector('.spoil-s');
-    if (cc) cc.setAttribute('aria-hidden', String(!open));
+    if (cc) { cc.setAttribute('aria-hidden', String(!open)); cc.inert = !open; }
     if (s) s.textContent = open ? T().spoil.hide : T().spoil.show;
   });
 
@@ -430,8 +435,8 @@
     const m = new Map();
     const add = (q) => { const k = WS.fold(q).replace(/[^\p{L}\p{N} ]/gu, ''); if (!m.has(k)) m.set(k, { q: asQ(q, L), w: k.split(' ') }); };
     for (const f of FAQ) add(f[L]);
-    for (const A of BASE) for (const q of A.q[L] || []) if (q.includes(' ')) add(q);
-    for (const f of window.WIKI_FACTS) for (const q of f[L === 'tr' ? 1 : 2].split('|')) add(q);
+    for (const A of BASE) if (!A.story) for (const q of A.q[L] || []) if (q.includes(' ')) add(q);
+    for (const f of window.WIKI_FACTS) if (!/^story-/.test(f[0])) for (const q of f[L === 'tr' ? 1 : 2].split('|')) add(q);
     return (asks[L] = [...m.values()]);
   }
   function complete(q, L, n) {
@@ -452,7 +457,7 @@
     const q = input.value.trim();
     if (q.length < 2) { closeSuggest(); return; }
     const a = q.length > 5 && /\s/.test(q) ? BRAIN.ask(q, { lang, ctx: convo.out }) : null, p = a && !a.none && a.parts[0], L = a ? a.lang : lang;
-    const quick = p && (QUICK.has(p.kind) || p.direct) ? { quick: WS.plain(p.text), q } : null;
+    const quick = p && (QUICK.has(p.kind) || p.direct) && !/\|\|/.test(p.text || '') ? { quick: WS.plain(p.text), q } : null;
     const hits = ENGINE.suggest(q, L, quick ? 3 : 5);
     const pages = hits.filter(x => x.score >= hits[0].score * 0.5).map(x => ({ id: x.article.id, A: x.article }));
     items = [quick, ...complete(q, L, quick ? 2 : 3).map(x => ({ q: x })), ...pages].filter(Boolean);

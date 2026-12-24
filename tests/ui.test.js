@@ -172,6 +172,47 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
       await p.waitForSelector('.article .facts .spoil');
       ok(/SPOILER/.test(await p.locator('.article .facts .spoil-b').innerText()), 'İngilizcede de SPOILER düğmesi');
     }],
+    ['hikaye', 'Hikâye', async () => {
+      const p = await page({ locale: 'tr-TR' }), shut = (s) => p.evaluate((s) => { const d = document.createElement('div'); d.innerHTML = document.querySelector(s).innerHTML; d.querySelectorAll('.spoil-c').forEach(x => x.remove()); return d.textContent; }, s);
+      await p.goto(base + 'index.html?lang=tr');
+      await p.click('.dept.d-story');
+      await p.waitForSelector('.chp');
+      const n = await p.locator('.chp').count();
+      ok(n === 11 && await p.locator('.toc a').count() === n, 'on bir bölüm ve içindekiler');
+      ok(!/Silas|Whitlock|Reddick|kinin/i.test(await shut('#view')), 'kapalıyken hikâyeden hiçbir ad görünmez');
+      const st = () => p.evaluate(() => [...document.querySelectorAll('.chp > .spoil')].map(b => { const c = b.querySelector('.spoil-c'); return [b.classList.contains('open'), c.inert, c.clientHeight < 90]; }));
+      ok((await st()).every(x => !x[0] && x[1] && x[2]), 'bölümler kapalı, kısa ve klavyeye kapalı');
+      await p.click('#ch-people > .spoil > .spoil-b');
+      ok((await st()).filter(x => x[0]).length === 1, 'düğme yalnız kendi bölümünü açar');
+      await p.click('#ch-people .faces button:nth-child(4)');
+      ok(/Amos Reddick/.test(await p.locator('#ch-people .who:visible h3').innerText()), 'kişi seçilir');
+      await p.click('.st-in .all');
+      ok((await st()).every(x => x[0] && !x[1]) && /kapat/.test(await p.locator('.st-in .all').innerText()), 'hepsi açılır');
+      ok(await p.locator('.tl li').count() >= 10 && await p.locator('.vo > div').count() >= 50, 'zaman çizelgesi ve cümleler');
+      await p.click('#ch-five .faces button:nth-child(3)');
+      ok(await p.locator('#ch-five .fv:visible .end .opt-b button').count() === 5, 'Reddick yüzleşmesinde beş seçim');
+      await p.click('#ch-five .fv:visible .end .opt-b button:last-child');
+      ok(/onur/.test(await p.locator('#ch-five .fv:visible .out:visible').innerText()), 'seçimin sonucu yazar');
+      const nm = () => p.locator('#ch-1876 .tips li').first().innerText();
+      const m = await nm(); await p.click('[data-sex="1"]'); const f = await nm();
+      ok(/Francis Whitlock/.test(m) && !/Frances/.test(m) && /Frances Whitlock/.test(f) && !/Francis/.test(f), 'kadın karakterin sözleri: ' + m + ' / ' + f);
+      ok(!/undefined|\{P\}|\*\*|\|\||\{[A-Za-z]/.test(await p.locator('#view').textContent()), 'işaret kalmadı');
+      await p.evaluate(() => document.querySelectorAll('#view img').forEach(i => { i.loading = 'eager'; }));
+      await p.waitForFunction(() => [...document.querySelectorAll('#view img')].every(i => i.complete));
+      ok(await p.evaluate(() => [...document.querySelectorAll('#view img')].every(i => i.naturalWidth > 0)), 'çizimler ve film kareleri yüklenir');
+      // bölüm adresi ve arama
+      await p.goto(base + 'index.html?lang=en#/a/story-end');
+      await p.waitForSelector('#ch-end');
+      ok(await p.evaluate(() => Math.abs(document.getElementById('ch-end').getBoundingClientRect().top) < 400) && /The ending/.test(await p.locator('#ch-end h2').innerText()), 'bölümün kendi adresi vardır');
+      ok(!/[ğışĞİŞ]/.test((await p.locator('#view').textContent()).replace(/Türkçe/g, '')), 'İngilizcede Türkçe metin kalmadı');
+      await p.goto(base + 'index.html?lang=tr#/');
+      await p.fill('#q', 'silas kim'); await p.waitForTimeout(350);
+      ok(!/dükkâncısı|Hollow/.test(await p.locator('#suggest').innerText()), 'öneri listesi cevabı ele vermez');
+      await p.keyboard.press('Enter'); await p.waitForSelector('.card .spoil');
+      ok(!/dükkâncısı|çocuğunu/.test(await shut('#view')), 'cevap SPOILER düğmesinin arkasında');
+      await p.click('.card .spoil-b');
+      ok(/dükkâncısı/.test(await p.locator('.card .spoil.open .spoil-c').innerText()), 'düğmeye basınca okunur');
+    }],
     ['harita', 'Dünya haritası', async () => {
       const p = await page({ locale: 'tr-TR' });
       await p.goto(base + 'index.html?lang=tr#/map');
@@ -318,7 +359,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
       await p.waitForSelector('.wm');
       const over3 = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       ok(over3 <= 0, `haritada yatay kaydırma yok (${over3}px)`);
-      for (const h of ['#/', '#/weapons', '#/horses', '#/animals', '#/items', '#/towns', '#/keys', '#/topics', '#/q/' + encodeURIComponent('harlowdan longhorna nasıl giderim'), '#/q/' + encodeURIComponent('mustang mi morgan mı')]) {
+      for (const h of ['#/', '#/story', '#/weapons', '#/horses', '#/animals', '#/items', '#/towns', '#/keys', '#/topics', '#/q/' + encodeURIComponent('harlowdan longhorna nasıl giderim'), '#/q/' + encodeURIComponent('mustang mi morgan mı')]) {
         await p.goto(base + 'index.html?lang=tr' + h);
         await p.waitForTimeout(250);
         const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
