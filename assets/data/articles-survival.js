@@ -570,8 +570,8 @@
         en: ['how do I swim', 'how to cross a river', 'where is a ford', 'can a wagon go into water', 'cross a river on horseback', 'why am I slow in water'],
       },
       a: {
-        tr: 'Su kıyıdan içeri doğru yavaş yavaş derinleşir. Kıyının yaklaşık iki karosu **sığdır**: orada yürüyerek geçersin. Daha derinde karakterin yavaş yavaş batar ve **yüzmeye** başlar. Derinleştikçe yavaşlarsın. Atlar ve hayvanlar da yüzer, ama **arabalar ve otomobiller derin suya girmez**.',
-        en: 'Water gets deeper gradually as you move away from the shore. About two tiles of shoreline are **shallow**, so you can wade across. Further out your character sinks lower and starts to **swim**. The deeper the water, the slower you go. Horses and animals swim too, but **wagons and automobiles cannot enter deep water**.',
+        tr: 'Kıyının yaklaşık iki karosu **sığdır**, yürüyerek geçersin. Daha derinde kendiliğinden **yüzersin**; derinleştikçe yavaşlarsın. Atlar da yüzer. **Vahşi hayvanlar, arabalar ve otomobiller derin suya girmez.**',
+        en: 'About two tiles of shoreline are **shallow**, so you can wade across. Further out you **swim** by yourself; the deeper the water, the slower you go. Horses swim too. **Wild animals, wagons and automobiles stay out of deep water.**',
       },
       steps: {
         tr: [
