@@ -32,5 +32,14 @@ for (const c of C.chapters) for (const b of c.b) {
 }
 for (const k in used) { for (const x of used[k]) ok(S[k] && S[k][x], `${k}.${x} story.js içinde yok`); const miss = Object.keys(S[k]).filter(x => !used[k].has(x) && !(k === 'notes' && JSON.stringify(C.chapters).includes(S.notes[x].x[0]))); ok(!miss.length, `sayfada geçmeyen ${k}: ${miss.join(', ')}`); }
 for (const c of C.chapters) for (const b of c.b) { if (b.im) ok(fs.existsSync(path.join(R, 'assets/img/hikaye', b.im + '.webp')), 'kare yok: ' + b.im); for (const w of b.who || []) for (const f of w.f) ok(fs.existsSync(path.join(R, 'assets/img/canli', 'p-' + f + '.webp')), 'çizim yok: ' + f); }
+/* Hikâye Filmi: tek parça video, iki dilde altyazı, artan sırada bölümler; dosya GitHub sınırının altında */
+{
+  const M = C.movie, V = path.join(R, 'assets/video/hikaye-filmi'), sec = (t) => t.split(':').reduce((a, x) => a * 60 + +x, 0);
+  ok(M.d > 600 && M.ch.length >= 8 && M.ch[0][0] === 0 && M.ch.every((c, i) => c[1].length === 2 && c[1].every(Boolean) && c[0] < M.d && (!i || c[0] > M.ch[i - 1][0])), 'film bölümleri');
+  ok(fs.existsSync(V + '.mp4') && fs.statSync(V + '.mp4').size < 95e6 && fs.readFileSync(V + '.mp4').subarray(4, 8).toString() === 'ftyp', 'film dosyası yerinde ve 95 MB altında');
+  ok(fs.existsSync(path.join(R, 'assets/img/hikaye/film.webp')), 'film afişi');
+  const N = ['tr', 'en'].map(l => { const T = fs.readFileSync(`${V}.${l}.vtt`, 'utf8'), q = [...T.matchAll(/([\d:.]+) --> ([\d:.]+)[^\n]*\n([^\n]+)/g)]; ok(/^WEBVTT/.test(T) && q.length > 60, l + ' altyazı'); ok(q.every(m => sec(m[1]) < sec(m[2]) && sec(m[2]) <= M.d + 1 && m[3].trim()), l + ' altyazı zamanları'); if (l === 'en') ok(!/[ğışĞİŞ]/.test(T), 'İngilizce altyazıda Türkçe kaldı'); return q.length; });
+  ok(N[1] >= N[0] && N[1] <= N[0] * 1.25, `İngilizce altyazıda ayrıca kâğıtların çevirisi var: ${N}`);
+}
 console.log(bad ? `${bad}/${n} hata` : `hikâye: ${n} denetim, hepsi doğru`);
 process.exit(bad ? 1 : 0);

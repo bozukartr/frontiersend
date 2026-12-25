@@ -8,7 +8,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8' };
 
 let fail = 0, pass = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
@@ -18,7 +18,9 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
     const u = decodeURIComponent(req.url.split('?')[0]);
     const f = path.join(ROOT, u === '/' ? 'index.html' : u);
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+    const type = { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Accept-Ranges': 'bytes' }, n = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(req.headers.range || '');
+    if (m) { const a = +m[1], b = m[2] ? Math.min(+m[2], n - 1) : n - 1; res.writeHead(206, { ...type, 'Content-Range': `bytes ${a}-${b}/${n}`, 'Content-Length': b - a + 1 }); fs.createReadStream(f, { start: a, end: b }).pipe(res); return; }   // film ileri sarılırken parça parça istenir
+    res.writeHead(200, type);
     fs.createReadStream(f).pipe(res);
   });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
@@ -182,6 +184,24 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
       ok(!/Silas|Whitlock|Reddick|kinin/i.test(await shut('#view')), 'kapalıyken hikâyeden hiçbir ad görünmez');
       const st = () => p.evaluate(() => [...document.querySelectorAll('.chp > .spoil')].map(b => { const c = b.querySelector('.spoil-c'); return [b.classList.contains('open'), c.inert, c.clientHeight < 90]; }));
       ok((await st()).every(x => !x[0] && x[1] && x[2]), 'bölümler kapalı, kısa ve klavyeye kapalı');
+      // Hikâye Filmi: SPOILER arkasında; açılınca oynatıcı, iki altyazı ve bölüm düğmeleri; açılmadan indirilmez
+      ok(await p.evaluate(() => { const m = document.querySelector('#ch-movie'), v = m.querySelector('video'); return m.querySelector('.spoil-c').inert && v.preload === 'none' && v.querySelectorAll('track').length === 2 && v.networkState !== 2; }), 'film kapalı gelir ve kendiliğinden inmez');
+      await p.click('#ch-movie .spoil-b');
+      ok(await p.locator('#ch-movie video').isVisible() && await p.locator('#ch-movie [data-at]').count() >= 8, 'film açılır, bölümleri var');
+      if (await p.evaluate(() => !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640020, mp4a.40.2"'))) {
+        await p.click('#ch-movie [data-at] >> nth=3');
+        await p.waitForFunction(() => { const v = document.querySelector('#ch-movie video'), b = document.querySelectorAll('#ch-movie [data-at]')[3]; return v.readyState >= 2 && Math.abs(v.currentTime - +b.dataset.at) < 6; }, null, { timeout: 20000 });
+        ok(true, 'bölüm düğmesi filmi oraya sarar'); await p.evaluate(() => document.querySelector('#ch-movie video').pause());
+        // telefonda altyazı videonun altındaki satırdadır; dar ekrandan çıkınca görüntünün üstüne döner, kapatılınca satır da kalkar
+        const say = (t) => p.evaluate(async (t) => { const v = document.querySelector('#ch-movie video'), b = document.querySelector('.mv-s'), w = () => new Promise(r => setTimeout(r, 250)); v.currentTime = t; for (let i = 0; i < 24 && (v.seeking || !b.textContent); i++) await w(); return [b.textContent, getComputedStyle(b).display, [...v.textTracks].map(x => x.mode).join()]; }, t);
+        await p.setViewportSize({ width: 390, height: 844 }); let s = await say(763);
+        ok(/pişmanlığımdan utanıyorum/.test(s[0]) && s[1] === 'block' && s[2] === 'hidden,disabled', 'telefonda altyazı satırı: ' + s.join(' | '));
+        s = await p.evaluate(async () => { const v = document.querySelector('#ch-movie video'), b = document.querySelector('.mv-s'), w = () => new Promise(r => setTimeout(r, 300)), o = []; v.textTracks[0].mode = 'disabled'; await w(); o.push(getComputedStyle(b).display); v.textTracks[0].mode = 'showing'; await w(); o.push(getComputedStyle(b).display, v.textTracks[0].mode); return o; });
+        ok(s.join() === 'none,block,hidden', 'altyazı menüden kapatılıp açılır: ' + s.join());
+        await p.setViewportSize({ width: 1280, height: 800 }); s = await p.evaluate(async () => { await new Promise(r => setTimeout(r, 300)); return [document.querySelector('.mv-s').textContent, document.querySelector('#ch-movie video').textTracks[0].mode]; });
+        ok(s[0] === '' && s[1] === 'showing', 'geniş ekranda altyazı görüntünün üstünde: ' + s.join(' | '));
+      }
+      await p.click('#ch-movie .spoil-b');
       await p.click('#ch-people > .spoil > .spoil-b');
       ok((await st()).filter(x => x[0]).length === 1, 'düğme yalnız kendi bölümünü açar');
       await p.click('#ch-people .faces button:nth-child(4)');
