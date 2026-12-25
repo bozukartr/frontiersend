@@ -386,12 +386,14 @@
           'Zehir ve hastalık geçer; açlık, susuzluk ve uyku bir miktar dolar.',
           'Omzundaki yük öldüğün yerde kalır.',
           'Ölüm ekranı sebebi, seni öldüreni, son iki dakikada aldığın hasarı ve bir öğüt gösterir.',
+          '||Tek Hayat’ta hikâyenin finalinden önce ölürsen kısa bir cenaze sinematiği oynar. Ayrıntısı Hikâye sayfasında, “Finalden sonra” bölümündedir.||',
         ],
         en: [
           'If you were wanted, the chase ends but your bounty stays.',
           'Poison and sickness are cured; hunger, thirst and sleep are partly restored.',
           'Anything on your shoulder stays where you died.',
           'The death screen shows the cause, your killer, the damage you took in the last two minutes and a tip.',
+          '||On One Life, dying before the end of the story plays a short funeral film. The details are on the Story page, under “After the ending”.||',
         ],
       },
       tips: {

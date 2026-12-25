@@ -6,7 +6,7 @@
       doğru makaleyi ilk sıraya (ya da ilk üçe) getirdiği denetlenir. */
 const path = require('path');
 const root = path.join(__dirname, '..', 'assets');
-const FILES = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life', 'story'];
+const FILES = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life', 'town', 'story'];
 const articles = FILES.flatMap(f => require(path.join(root, 'data', `articles-${f}.js`)));
 const concepts = require(path.join(root, 'data', 'concepts.js'));
 const WS = require(path.join(root, 'js', 'search.js'));
@@ -285,7 +285,12 @@ const CASES = [
   ['arazi kazığı nasıl kullanılır', 'tr', 'homestead', 1],
   ['malikane nasıl alınır', 'tr', 'mansion', 1],
   ['kulübe nasıl üye olunur', 'tr', 'club', 1],
-  ['poker nasıl oynanır', 'tr', 'gambling', 1],
+  ['poker nasıl oynanır', 'tr', 'poker', 1],
+  ['dart nerede oynanır', 'tr', 'darts', 1],
+  ['belediye başkanı nasıl olunur', 'tr', 'mayor', 1],
+  ['yangın nasıl söndürülür', 'tr', 'townfire', 1],
+  ['at yarışı', 'tr', 'fair', 2],
+  ['düğüne davet', 'tr', 'ceremonies', 2],
   ['düello nasıl kazanılır', 'tr', 'duel', 1],
   ['onur nasıl artar', 'tr', 'honor', 1],
   ['yumruk atmak suç mu', 'tr', 'brawl', 1],
@@ -355,7 +360,10 @@ const CASES = [
   ['pick a lock', 'en', 'lockpick', 1],
   ['hide a body', 'en', 'evidence', 1],
   ['hogtie', 'en', 'lasso', 1],
-  ['play poker', 'en', 'gambling', 1],
+  ['play poker', 'en', 'poker', 1],
+  ['how do I become mayor', 'en', 'mayor', 1],
+  ['put out a house fire', 'en', 'townfire', 1],
+  ['horse race', 'en', 'fair', 2],
   ['train ticket', 'en', 'train', 1],
   ['private carriage', 'en', 'carriage', 1],
   ['what happens when I die', 'en', 'death', 1],

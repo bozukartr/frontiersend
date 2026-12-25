@@ -43,6 +43,10 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
   - `#/map/harlow..longhorn`: haritanın üstünde yol planlayıcı.
 - **Çizimler**: eşya ve silahlar oyunun kendi arayüz çizimleridir; hayvan ve at portreleri oyunun 3B
   modellerinden aynı çizgiyle üretilir (oyun deposu: `node tools/wiki-art.js`).
+- **Yaşayan kasaba** (`articles-town.js`): kasabalı aileler ve yaşlanma, düğün ve cenaze, yayılan haber, komşu
+  ricaları, panayır ve at yarışı, yangın ve kova zinciri, belediye başkanlığı, kasabalıların tepkileri. Saatler,
+  ücretler ve ödüller oyunun verisinden gelir.
+- **Oyun masaları**: poker (Texas Hold’em, Beş Kart), Yirmi Bir, bilardo ve dart kendi sayfalarındadır.
 - **İki dil**: Türkçe ve İngilizce. Arayüz dili tarayıcıdan, `?lang=` parametresinden ya da sağ üstteki
   düğmeden seçilir ve hatırlanır. Soru hangi dildeyse cevap o dildedir; cevap açıkken dil düğmesine basılınca aynı
   sorunun cevabı öteki dilde yazılır.
@@ -100,7 +104,7 @@ Oyun deposunda `node tools/wiki-map.js` (wiki deposu oyunun yanında klonlu olma
 - `assets/js/map.js`: görüntüleyici. Ekranda kalan döşemeleri yükler, en küçük düzey hep altta durur; en
   ayrıntılı düzeyden de yakına gidilince pikseller keskin büyür.
 
-Dünya her hayatta aynıdır; sayfa bunu söyler. Harita yalnız `js/world.json` ya da oyunun harita çizimi değişince
+Dünya her hayatta aynıdır; sayfa bunu söyler. Harita yalnız `js/world.json`, yollar (`js/roadbed.js`) ya da oyunun harita çizimi değişince
 yeniden üretilmelidir (her üretim depoya yeni döşemeler ekler).
 
 ## Oyun verisi: tek kaynak

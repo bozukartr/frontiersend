@@ -265,13 +265,13 @@
       steps: {
         tr: [
           'Atlı birini kementle eyerden çekebilirsin.',
-          'Küçük ve orta boy hayvanlar bağlanıp omza alınabilir; ayı gibi iri hayvanlar ipi hemen koparır.',
+          'Küçük ve orta boy hayvanlar bağlanıp omza alınabilir; bizon ve ayı gibi iri hayvanlar asılıp birkaç saniyede ipi koparır.',
           'Bağlı kişi ya da hayvan bir süre sonra kurtulur.',
           'Yumrukla yere serilen biri ölmez, bayılır; o da bağlanabilir.',
         ],
         en: [
           'You can yank a rider out of the saddle with the lasso.',
-          'Small and medium animals can be tied and shouldered; big ones like bears snap the rope at once.',
+          'Small and medium animals can be tied and shouldered; big ones like bison and bears pull hard and snap the rope within seconds.',
           'A hogtied person or animal eventually breaks free.',
           'Someone knocked down with fists is unconscious, not dead, and can be hogtied too.',
         ],

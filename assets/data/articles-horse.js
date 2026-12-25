@@ -148,12 +148,14 @@
         tr: [
           'Dururken [[A]] / [[D]] atı yerinde döndürür; dörtnalda daha geniş döner.',
           'Kolda sol analog atı gösterdiği yöne çevirir.',
+          'Yakında silah ya da patlama sesi duyan at ürker; bağı yüksek at daha sakindir.',
           'Eyere {{#:c.HORSE_CAP}} birim yük alınır (kişi ve iri leş 2, post ve küçük leş 1).',
           'Atlıyken [[E]] seni attan indirir; yanında selam verilecek biri varsa kısa basış selamdır, inmek için basılı tut.',
         ],
         en: [
           'When standing still, [[A]] / [[D]] turn the horse in place; at a gallop it turns wider.',
           'On a controller the left stick steers the horse where you point.',
+          'A horse shies at nearby gunfire and explosions; one with a strong bond stays calmer.',
           'The saddle carries {{#:c.HORSE_CAP}} units (a person or big carcass is 2, a pelt or small carcass 1).',
           'While mounted, [[E]] gets you off the horse; if there is someone to greet nearby, a tap greets them and holding it dismounts.',
         ],
@@ -235,20 +237,20 @@
         en: ['is there fast travel', 'where to buy a train ticket', 'how do I get to another town', 'what is the stagecoach', 'how to reach a town without a train'],
       },
       a: {
-        tr: 'İstasyondaki gişede **Tren Bileti Al**: bilet uzaklığa göre en az {{$:svc.trainMin}}’dir ve yanında yolculuğun süresi yazar. Yolcu vagonuna binersin; tren rayda gerçekten yol alır, sen de pencereden kırları seyredersin. Tren geçmeyen kasabalara ahır ya da postaneden **posta arabası** bileti alırsın.',
-        en: 'At a station’s ticket office choose **Buy a Train Ticket**: fares start at {{$:svc.trainMin}} and grow with distance, and the ticket shows how long the trip takes. You board the passenger car and the train really travels along the tracks while you watch the countryside go by. For towns without a railroad, buy a **stagecoach** ticket at a stable or post office.',
+        tr: 'İstasyondaki gişede **Tren Bileti Al**: bilet uzaklığa göre en az {{$:svc.trainMin}}’dir ve yanında yolculuğun süresi yazar. Yolculuk altı saniyelik kısa bir filmdir, sonunda istasyonda inersin. Tren geçmeyen kasabalara ahır ya da postaneden **posta arabası** bileti alırsın.',
+        en: 'At a station’s ticket office choose **Buy a Train Ticket**: fares start at {{$:svc.trainMin}} and grow with distance, and the ticket shows how long the trip takes. The trip is a six-second film that ends with you stepping off at the station. For towns without a railroad, buy a **stagecoach** ticket at a stable or post office.',
       },
       steps: {
         tr: [
-          'Yolculukta [[E]]’yi basılı tutarsan kısa bir tren sinematiği oynar ve kalan yolun süresi kadar zaman geçip varırsın.',
-          'Tren durunca perona inersin; atın yanındadır.',
+          'Beklemek gerekmez: bileti alınca film başlar, saat yolun süresi kadar ilerler.',
+          'Atın da seninle gelir, inince yanındadır.',
           'Posta arabası gittiğin kasabalara ve yakın komşularına sefer yapar.',
           'Posta arabası çoğu yolda trenden çabuk varır ama daha pahalıdır; bazen 1–3 saat gecikir.',
           'Yolculukta zaman geçer: açlık, susuzluk ve uyku da azalır.',
         ],
         en: [
-          'Hold [[E]] during the ride to play a short train cutscene and arrive, with the remaining travel time passing.',
-          'When the train stops you step onto the platform; your horse is right there.',
+          'There is no waiting: buying the ticket starts the film, and the clock moves on by the length of the trip.',
+          'Your horse travels with you and is beside you when you arrive.',
           'Stagecoaches run to towns you have visited and their nearby neighbors.',
           'It usually gets there sooner than the train but costs more; now and then it runs 1–3 hours late.',
           'Time passes during a trip, so hunger, thirst and sleep go down too.',
@@ -265,8 +267,8 @@
       title: { tr: 'Özel fayton', en: 'Private carriage' },
       chip: { tr: 'Fayton', en: 'Carriage' },
       q: {
-        tr: ['özel fayton nasıl alınır', 'fayton nasıl çağrılır', 'arabacı', 'faytonla yolculuğu atlamak'],
-        en: ['how to buy a private carriage', 'how to call the carriage', 'coachman', 'skip the carriage ride'],
+        tr: ['özel fayton nasıl alınır', 'fayton nasıl çağrılır', 'arabacı', 'faytonla nereye gidilir'],
+        en: ['how to buy a private carriage', 'how to call the carriage', 'coachman', 'where can the carriage take me'],
       },
       a: {
         tr: 'Ahırdan **{{$:c.CARRIAGE_PRICE}}**’a çift atlı bir fayton ve arabacısını alırsın (arabacı günde {{$:c.CARRIAGE_WAGE}}). Binince gideceğin yeri seçersin; arabacı yolu kendisi sürer.',
@@ -276,19 +278,19 @@
         tr: [
           'Faytonu ahırdan, postaneden ya da malikanedeki uşaktan çağır.',
           'Hedef seç: bildiğin kasabalar, malikanen, yapıların ya da haritadaki işaretin. Yanında tahmini süre yazar.',
-          'Onay tuşunu ([[Enter]]) basılı tutarsan yol atlanır; süre yine geçer.',
-          '[[E]] ile istediğin yerde inersin. Atın arkadan bağlı gelir.',
+          'Yolculuk kısa bir filmdir; saat yolun süresi kadar ilerler ve varınca kapıda inersin.',
+          'Yakınındaki atın da seninle gelir.',
         ],
         en: [
           'Call the carriage from a stable, a post office or your mansion’s butler.',
           'Choose a destination: known towns, your mansion, your buildings or your map pin, each with an estimated time.',
-          'Hold the confirm key ([[Enter]]) to skip the trip; the time still passes.',
-          'Press [[E]] to get off anywhere. Your horse follows, tied behind.',
+          'The trip is a short film; the clock moves on by the length of the ride and you step off at the door.',
+          'If your horse is nearby, it comes along.',
         ],
       },
       tips: {
-        tr: ['Aranırken ya da omzunda yükle yola çıkılmaz; kanun görünürse ya da saldırıya uğrarsan arabacı durur.', 'Arabacının ücreti iki gün ödenmezse işi bırakır.'],
-        en: ['You cannot set off while wanted or carrying something on your shoulder; the driver stops if the law shows up or you are attacked.', 'A driver left unpaid for two days quits.'],
+        tr: ['Aranırken ya da omzunda yükle yola çıkılmaz.', 'Arabacının ücreti iki gün ödenmezse işi bırakır.'],
+        en: ['You cannot set off while wanted or carrying something on your shoulder.', 'A driver left unpaid for two days quits.'],
       },
       rel: ['train', 'mansion', 'horse-buy'],
     },

@@ -38,6 +38,10 @@
       { id: 'camp', tr: 'Kamp nasıl kurulur?', en: 'How do I make camp?' },
       { id: 'item-bandage', tr: 'Bandaj nasıl yapılır?', en: 'How do I craft a bandage?' },
       { id: 'animal-cougar', tr: 'Puma nerede yaşar?', en: 'Where do cougars live?' },
+      { id: 'mayor', tr: 'Belediye başkanı nasıl olunur?', en: 'How do I become mayor?' },
+      { id: 'townfire', tr: 'Yangın nasıl söndürülür?', en: 'How do I put out a fire?' },
+      { id: 'fair', tr: 'At yarışına nasıl katılırım?', en: 'How do I enter the horse race?' },
+      { id: 'poker', tr: 'Texas Hold’em nasıl oynanır?', en: 'How do I play Texas Hold’em?' },
     ],
     /* bölümler: ana sayfadaki kapılar ve üst çubuk */
     DEPTS: [
