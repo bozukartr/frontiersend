@@ -182,6 +182,16 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
       ok(!/Silas|Whitlock|Reddick|kinin/i.test(await shut('#view')), 'kapalıyken hikâyeden hiçbir ad görünmez');
       const st = () => p.evaluate(() => [...document.querySelectorAll('.chp > .spoil')].map(b => { const c = b.querySelector('.spoil-c'); return [b.classList.contains('open'), c.inert, c.clientHeight < 90]; }));
       ok((await st()).every(x => !x[0] && x[1] && x[2]), 'bölümler kapalı, kısa ve klavyeye kapalı');
+      // Hikâye Filmi: SPOILER arkasında; açılınca oynatıcı, iki altyazı ve bölüm düğmeleri; açılmadan indirilmez
+      ok(await p.evaluate(() => { const m = document.querySelector('#ch-movie'), v = m.querySelector('video'); return m.querySelector('.spoil-c').inert && v.preload === 'none' && v.querySelectorAll('track').length === 2 && v.networkState !== 2; }), 'film kapalı gelir ve kendiliğinden inmez');
+      await p.click('#ch-movie .spoil-b');
+      ok(await p.locator('#ch-movie video').isVisible() && await p.locator('#ch-movie [data-at]').count() >= 8, 'film açılır, bölümleri var');
+      if (await p.evaluate(() => !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640020, mp4a.40.2"'))) {
+        await p.click('#ch-movie [data-at] >> nth=3');
+        await p.waitForFunction(() => { const v = document.querySelector('#ch-movie video'), b = document.querySelectorAll('#ch-movie [data-at]')[3]; return v.readyState >= 2 && Math.abs(v.currentTime - +b.dataset.at) < 6; }, null, { timeout: 20000 });
+        ok(true, 'bölüm düğmesi filmi oraya sarar'); await p.evaluate(() => document.querySelector('#ch-movie video').pause());
+      }
+      await p.click('#ch-movie .spoil-b');
       await p.click('#ch-people > .spoil > .spoil-b');
       ok((await st()).filter(x => x[0]).length === 1, 'düğme yalnız kendi bölümünü açar');
       await p.click('#ch-people .faces button:nth-child(4)');

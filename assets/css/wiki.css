@@ -618,6 +618,17 @@ span.spoil.open > .spoil-b { display: none; }
 .chp h4 { margin: 20px 0 6px; font-size: 17px; font-weight: 700; }
 .chp p { margin: 8px 0; }
 .kr { display: block; width: 100%; height: auto; margin: 16px 0; border: 1px solid var(--rule); background: #14100b; }
+/* Hikâye Filmi: video ve bölümleri */
+.mov { margin-top: 18px; scroll-margin-top: 76px; }
+.mov > h2 { font-size: 27px; font-weight: 800; }
+.mov .ld { margin: 4px 0 0; font-size: 18px; }
+.mov video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 582; background: #0d0a08; border: 1px solid var(--rule); }
+.mov .spoil:not(.open) .mv-c { display: none; }
+.mov .spoil:not(.open) > .spoil-c { padding: 0; } .mov .spoil:not(.open) video { border: 0; margin: 0; }
+.mv-c { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
+.mv-c button { display: flex; gap: 9px; align-items: baseline; padding: 8px 13px 9px; border: 1px solid var(--rule); background: transparent; color: inherit; font: 600 15px/1.2 var(--clar); cursor: pointer; }
+.mv-c button span { color: var(--red); font-variant-numeric: tabular-nums; }
+.mv-c button:hover, .mv-c [aria-current] { background: var(--red); color: var(--red-ink); border-color: var(--red); } .mv-c button:hover span, .mv-c [aria-current] span { color: inherit; }
 .vf, .fem .vm { display: none; } .fem .vf { display: inline; }
 .me { font-style: italic; border-bottom: 1px dotted var(--red); }
 .plate .ico.big { width: 28px; height: 28px; color: var(--muted); }

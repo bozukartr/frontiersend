@@ -75,6 +75,20 @@
     };
     const body = (c, L) => `<p class="ld">${ws(c.s, L)}</p>` + c.b.map(b => (b.talk ? talk(b.talk, L, b.open) : Object.keys(B).filter(k => b[k] !== undefined).map(k => B[k](b[k], L, b)).join(''))).join('');
 
+    const shut = (h, fold) => spoil(h).replace('class="spoil blk"', `class="spoil blk${fold ? ' fold' : ''}"`).replace('class="spoil-c"', 'class="spoil-c" inert');
+
+    /* ---------- Hikâye Filmi: tek parça video, bölümler, iki dilde altyazı ---------- */
+    const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, V = 'assets/video/hikaye-filmi';
+    const movie = (M, L) => `<section class="sheet mov" id="ch-movie"><h2>${ws(M.t, L)}</h2><p class="ld">${ws(M.s, L)}</p>${shut(`<video controls playsinline preload="none" width="1280" height="582" poster="assets/img/hikaye/film.webp" aria-label="${ws(M.t, L)}"><source src="${V}.mp4" type="video/mp4">${[['tr', 'Türkçe'], ['en', 'English']].map(([l, n]) => `<track kind="subtitles" srclang="${l}" label="${n}" src="${V}.${l}.vtt"${l === L ? ' default' : ''}>`).join('')}</video>
+      <ol class="mv-c">${M.ch.map(([t, n]) => `<li><button type="button" data-at="${t}"><span>${clock(t)}</span>${ws(n, L)}</button></li>`).join('')}</ol>`)}</section>`;
+    function player(box, M) {
+      const v = box.querySelector('video'), bs = [...box.querySelectorAll('[data-at]')];
+      const go = (t) => { const f = () => { v.currentTime = t; }; if (v.readyState > 0) f(); else { v.addEventListener('loadedmetadata', f, { once: true }); v.load(); } const p = v.play(); if (p) p.catch(() => {}); };
+      const mark = () => { let on = -1; if (v.currentTime > 0) M.ch.forEach(([t], i) => { if (v.currentTime >= t - 0.3) on = i; }); bs.forEach((b, i) => (i === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); };
+      box.addEventListener('click', (e) => { const b = e.target.closest('[data-at]'); if (b) go(+b.dataset.at); else if (e.target.closest('.spoil-b')) setTimeout(() => { if (!box.querySelector('.spoil.open')) v.pause(); }, 0); });
+      for (const k of ['timeupdate', 'seeking']) v.addEventListener(k, mark);
+    }
+
     let fem = false;
     function story(el, L, arg) {
       const N = S.chapters, all = T(L, 'Hepsini aç', 'Open all'), none = T(L, 'Hepsini kapat', 'Close all');
@@ -85,7 +99,8 @@
           <ol class="toc">${N.map(c => `<li><a href="#/story/${c.k}">${ws(c.t, L)}</a></li>`).join('')}</ol>
           <div class="st-c"><span class="cap" id="st-sex">${T(L, 'Karakterin', 'Your character')}</span><div class="seg" role="group" aria-labelledby="st-sex"><button type="button" data-sex="" aria-pressed="${!fem}">${T(L, 'Erkek', 'Male')}</button><button type="button" data-sex="1" aria-pressed="${fem}">${T(L, 'Kadın', 'Female')}</button></div><button type="button" class="btn all">${esc(all)}</button></div>
         </div>
-        ${N.map((c, i) => `<section class="sheet chp" id="ch-${c.k}"><h2><i>${i + 1}</i>${ws(c.t, L)}</h2>${spoil(body(c, L)).replace('class="spoil blk"', 'class="spoil blk fold"').replace('class="spoil-c"', 'class="spoil-c" inert')}</section>`).join('')}`;
+        ${S.movie.ch.length ? movie(S.movie, L) : ''}
+        ${N.map((c, i) => `<section class="sheet chp" id="ch-${c.k}"><h2><i>${i + 1}</i>${ws(c.t, L)}</h2>${shut(body(c, L), 1)}</section>`).join('')}`;
       const $$ = (s) => [...el.querySelectorAll(s)], btn = el.querySelector('.all');
       el.addEventListener('click', (e) => {
         const t = e.target.closest && e.target.closest('[data-tab]');
@@ -100,6 +115,7 @@
         if (a) { e.preventDefault(); const k = a.getAttribute('href').split('/').pop(); setArg('story', k); jump(k, true); }
         setTimeout(label, 0);
       });
+      const mv = el.querySelector('.mov'); if (mv) player(mv, S.movie);
       const folds = () => $$('.chp > .spoil');
       const label = () => { btn.textContent = folds().every(x => x.classList.contains('open')) ? none : all; };
       btn.addEventListener('click', () => { const open = !folds().every(x => x.classList.contains('open')); for (const f of folds()) if (f.classList.contains('open') !== open) f.querySelector(':scope > .spoil-b').click(); });

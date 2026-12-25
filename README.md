@@ -80,6 +80,9 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
   Konuşmalar, kâğıtlar, defter notları ve seçimlerin sonuçları oyundaki sözlerle yazılıdır; seçeneklere basınca
   o seçimin cevabı ve sonucu görünür. **Erkek / Kadın** düğmesi sözleri karakterine göre değiştirir. Hikâye soruları
   aramada da cevaplanır (“Silas kim”, “küçük mezar kimin”, “final nasıl açılır”), cevap SPOILER düğmesinin arkasında gelir.
+  - **Hikâye Filmi** (`#/story/movie`): oyunun bütün sinematikleri, açılıştan son kışa, tek parça bir film olarak;
+    bölüm düğmeleri ve Türkçe / İngilizce altyazısı vardır, sesler Türkçedir. SPOILER düğmesinin arkasında kapalı gelir,
+    oynatılmadan indirilmez. Film oyundan çekilir (dustbound: `tools/story-film/`).
 - Öteki makalelerin metinleri oyunun kurallarına dayanır ama oyundan birebir alınmamış, sadeleştirilmiştir.
 
 ## Dünya haritası nasıl üretilir?
@@ -204,6 +207,8 @@ assets/data/map.js         dünya haritasının işaretleri (OTOMATİK ÜRETİL�
 assets/map/                dünya haritasının döşemeleri (OTOMATİK ÜRETİLİR)
 assets/img/                logo, kâğıt dokusu; esya/ ve k/ eşya çizimleri, canli/ hayvan, at ve kişi portreleri, (OTOMATİK ÜRETİLİR;
                            dustbound: node tools/wiki-art.js); hikaye/ oyunun sinematiklerinden kareler
+assets/video/              Hikâye Filmi ve altyazıları (OTOMATİK ÜRETİLİR; dustbound: node tools/story-film/run.js);
+                           bölümlerinin saniyeleri articles-story.js içinde `S.movie`
 assets/fonts/              Rye (ad), Besley (başlık ve etiket), Old Standard TT (metin); hepsi SIL Open Font License
 tests/                     veri, arama kalitesi ve tarayıcı testleri
 ```
@@ -249,7 +254,7 @@ node tests/brain.test.js      # soruyu anlama: 311 soru (TR/EN), hesaplanan ceva
                               # (göster: kaçan soruları da yazar)
 node tests/search.test.js     # veri denetimi (yer tutucular, veri sayfaları, bağlantılar) + 200'ü aşkın gerçek soru
                               # (TR/EN, ekli, yazım hatalı, eş anlamlı, fiyat ve satın alma soruları)
-node tests/story.test.js      # hikâye: iki dil tam mı, tırnak içindeki her söz oyundakiyle aynı mı, eksik parça ya da çizim var mı
+node tests/story.test.js      # hikâye: iki dil tam mı, tırnak içindeki her söz oyundakiyle aynı mı, eksik parça ya da çizim var mı, film ve altyazıları yerinde mi
 node tests/ui.test.js         # tarayıcıda arayüz (Playwright gerekir); node tests/ui.test.js harita telefon: yalnız o bölümler
 ```
 
