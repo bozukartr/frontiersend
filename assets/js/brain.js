@@ -225,6 +225,7 @@
       const hits = [];
       for (let i = 0; i < toks.length; i++) {
         if (toks[i].num != null || toks[i].dollar) continue;
+        if (L === 'en' && toks[i].f === 'watch' && (/^(the|all|every|it|them)$/.test((toks[i + 1] || {}).f) || /^(i|to|you)$/.test((toks[i - 1] || {}).f))) continue;   // watch: izlemek; cep saati değil
         const seen = new Set();
         for (const st of stems(L, toks[i].f).keys()) for (const E of LEX[L].get(st) || []) {
           if (seen.has(E)) continue;

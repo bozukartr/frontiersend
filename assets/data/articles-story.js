@@ -27,7 +27,7 @@
   S.movie = {
     t: ['Hikâye Filmi', 'The Story Film'],
     s: ['Hikâyenin tamamı, açılıştan son kışa tek film. Sesler Türkçe, altyazı Türkçe ve İngilizce.', 'The whole story in one film, from the opening to the last winter. Turkish voices, Turkish and English subtitles.'],
-    d: 0, ch: [],
+    d: 862, ch: [[0, ['1876', '1876']], [137, ['Yola çıkış', 'Setting out']], [168, ['Beş yabancı', 'Five strangers']], [252, ['Tepedeki ateş', 'The fire on the hill']], [352, ['Hollow Rock', 'Hollow Rock']], [387, ['Beş imza', 'Five signatures']], [653, ['Ateşin başı', 'By the fire']], [806, ['Son', 'The end']]],
     q: { tr: ['hikaye filmi', 'hikaye filmini izle', 'bütün sinematikleri izle', 'sinematikleri nereden izlerim', 'ara sahneleri tek parça izlemek istiyorum'], en: ['story film', 'watch the story film', 'watch all cinematics', 'where can i watch the cutscenes', 'all cutscenes in one video'] },
   };
 
@@ -385,9 +385,10 @@
     q: c.q, a: { tr: c.s[0], en: c.s[1] }, steps: { tr: flat(c.b, 0), en: flat(c.b, 1) }, rel: ['newgame', 'journal'], spoil: ['lead', 'steps'],
   }));
 
+  const mmss = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   S.articles.unshift({
     id: 'story-movie', cat: 'story', story: 'movie', tags: ['story'], title: { tr: S.movie.t[0], en: S.movie.t[1] }, chip: { tr: S.movie.t[0], en: S.movie.t[1] },
-    q: S.movie.q, a: { tr: S.movie.s[0], en: S.movie.s[1] }, rel: ['newgame', 'journal'],
+    q: S.movie.q, a: { tr: S.movie.s[0], en: S.movie.s[1] }, steps: { tr: S.movie.ch.map(c => mmss(c[0]) + ' ' + c[1][0]), en: S.movie.ch.map(c => mmss(c[0]) + ' ' + c[1][1]) }, rel: ['newgame', 'journal'], spoil: ['steps'],
   });
 
   root.WIKI_CHAPTERS = S;
