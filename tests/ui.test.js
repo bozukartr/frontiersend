@@ -192,6 +192,12 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
         await p.click('#ch-movie [data-at] >> nth=3');
         await p.waitForFunction(() => { const v = document.querySelector('#ch-movie video'), b = document.querySelectorAll('#ch-movie [data-at]')[3]; return v.readyState >= 2 && Math.abs(v.currentTime - +b.dataset.at) < 6; }, null, { timeout: 20000 });
         ok(true, 'bölüm düğmesi filmi oraya sarar'); await p.evaluate(() => document.querySelector('#ch-movie video').pause());
+        // telefonda altyazı videonun altındaki satırdadır; dar ekrandan çıkınca görüntünün üstüne döner, kapatılınca satır da kalkar
+        const say = (t) => p.evaluate(async (t) => { const v = document.querySelector('#ch-movie video'), b = document.querySelector('.mv-s'), w = () => new Promise(r => setTimeout(r, 250)); v.currentTime = t; for (let i = 0; i < 24 && (v.seeking || !b.textContent); i++) await w(); return [b.textContent, getComputedStyle(b).display, [...v.textTracks].map(x => x.mode).join()]; }, t);
+        await p.setViewportSize({ width: 390, height: 844 }); let s = await say(763);
+        ok(/pişmanlığımdan utanıyorum/.test(s[0]) && s[1] === 'block' && s[2] === 'hidden,disabled', 'telefonda altyazı satırı: ' + s.join(' | '));
+        await p.setViewportSize({ width: 1280, height: 800 }); s = await p.evaluate(async () => { await new Promise(r => setTimeout(r, 300)); return [document.querySelector('.mv-s').textContent, document.querySelector('#ch-movie video').textTracks[0].mode]; });
+        ok(s[0] === '' && s[1] === 'showing', 'geniş ekranda altyazı görüntünün üstünde: ' + s.join(' | '));
       }
       await p.click('#ch-movie .spoil-b');
       await p.click('#ch-people > .spoil > .spoil-b');

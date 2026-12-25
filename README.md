@@ -81,7 +81,7 @@ oyunun diliyle (`?lang=tr` ya da `?lang=en`) açar.
   o seçimin cevabı ve sonucu görünür. **Erkek / Kadın** düğmesi sözleri karakterine göre değiştirir. Hikâye soruları
   aramada da cevaplanır (“Silas kim”, “küçük mezar kimin”, “final nasıl açılır”), cevap SPOILER düğmesinin arkasında gelir.
   - **Hikâye Filmi** (`#/story/movie`): oyunun bütün sinematikleri, açılıştan son kışa, tek parça bir film olarak;
-    bölüm düğmeleri ve Türkçe / İngilizce altyazısı vardır, sesler Türkçedir. SPOILER düğmesinin arkasında kapalı gelir,
+    bölüm düğmeleri ve Türkçe / İngilizce altyazısı vardır, sesler Türkçedir. Telefonda altyazı videonun altındaki satırda akar. SPOILER düğmesinin arkasında kapalı gelir,
     oynatılmadan indirilmez. Film oyundan çekilir (dustbound: `tools/story-film/`).
 - Öteki makalelerin metinleri oyunun kurallarına dayanır ama oyundan birebir alınmamış, sadeleştirilmiştir.
 

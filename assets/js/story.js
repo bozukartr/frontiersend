@@ -79,7 +79,7 @@
 
     /* ---------- Hikâye Filmi: tek parça video, bölümler, iki dilde altyazı ---------- */
     const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, V = 'assets/video/hikaye-filmi';
-    const movie = (M, L) => `<section class="sheet mov" id="ch-movie"><h2>${ws(M.t, L)}</h2><p class="ld">${ws(M.s, L)}</p>${shut(`<video controls playsinline preload="none" width="1280" height="582" poster="assets/img/hikaye/film.webp" aria-label="${ws(M.t, L)}"><source src="${V}.mp4" type="video/mp4">${[['tr', 'Türkçe'], ['en', 'English']].map(([l, n]) => `<track kind="subtitles" srclang="${l}" label="${n}" src="${V}.${l}.vtt"${l === L ? ' default' : ''}>`).join('')}</video>
+    const movie = (M, L) => `<section class="sheet mov" id="ch-movie"><h2>${ws(M.t, L)}</h2><p class="ld">${ws(M.s, L)}</p>${shut(`<video controls playsinline preload="none" width="1280" height="582" poster="assets/img/hikaye/film.webp" aria-label="${ws(M.t, L)}"><source src="${V}.mp4" type="video/mp4">${[['tr', 'Türkçe'], ['en', 'English']].map(([l, n]) => `<track kind="subtitles" srclang="${l}" label="${n}" src="${V}.${l}.vtt"${l === L ? ' default' : ''}>`).join('')}</video><p class="mv-s" aria-hidden="true"></p>
       <ol class="mv-c">${M.ch.map(([t, n]) => `<li><button type="button" data-at="${t}"><span>${clock(t)}</span>${ws(n, L)}</button></li>`).join('')}</ol>`)}</section>`;
     function player(box, M) {
       const v = box.querySelector('video'), bs = [...box.querySelectorAll('[data-at]')];
@@ -87,6 +87,19 @@
       const mark = () => { let on = -1; if (v.currentTime > 0) M.ch.forEach(([t], i) => { if (v.currentTime >= t - 0.3) on = i; }); bs.forEach((b, i) => (i === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); };
       box.addEventListener('click', (e) => { const b = e.target.closest('[data-at]'); if (b) go(+b.dataset.at); else if (e.target.closest('.spoil-b')) setTimeout(() => { if (!box.querySelector('.spoil.open')) v.pause(); }, 0); });
       for (const k of ['timeupdate', 'seeking']) v.addEventListener(k, mark);
+      /* dar ekranda altyazı videonun altındaki satırda akar (tarayıcı onu küçük yazar ve yüzlerin üstüne bindirir); tam ekranda görüntünün üstündedir */
+      const bar = box.querySelector('.mv-s'), mq = root.matchMedia('(max-width: 700px)'), tracks = [...v.textTracks]; let cur = null, full = false;
+      const text = () => { bar.textContent = cur && cur.mode === 'hidden' ? [...(cur.activeCues || [])].map(c => c.getCueAsHTML().textContent).join('\n') : ''; };
+      const place = () => {
+        const below = mq.matches && !full, on = tracks.find(t => t.mode === 'showing');
+        if (on) cur = on; else if (cur && cur.mode === 'disabled') cur = null;   // altyazı menüden kapatıldı
+        if (cur) { const m = below ? 'hidden' : 'showing'; if (cur.mode !== m) cur.mode = m; }
+        bar.classList.toggle('on', !!(below && cur && v.played.length)); text();
+      };
+      for (const t of tracks) t.addEventListener('cuechange', text);
+      v.textTracks.addEventListener('change', place); v.addEventListener('play', place); mq.addEventListener('change', place);
+      v.addEventListener('fullscreenchange', () => { full = document.fullscreenElement === v; place(); });
+      v.addEventListener('webkitbeginfullscreen', () => { full = true; place(); }); v.addEventListener('webkitendfullscreen', () => { full = false; place(); });
     }
 
     let fem = false;
