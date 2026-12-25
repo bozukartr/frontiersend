@@ -7,7 +7,7 @@
 const path = require('path');
 const root = path.join(__dirname, '..', 'assets');
 const load = (f) => require(path.join(root, f));
-const articles = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life', 'story'].flatMap(f => load(`data/articles-${f}.js`));
+const articles = ['basics', 'survival', 'horse', 'nature', 'money', 'business', 'law', 'life', 'town', 'story'].flatMap(f => load(`data/articles-${f}.js`));
 const G = load('data/game.js'), D = load('js/gamedata.js'), S = load('js/search.js'), CON = load('data/concepts.js');
 const FACTS = load('data/facts.js'), PH = load('data/phrases.js');
 D.fill(articles, G);

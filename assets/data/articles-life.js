@@ -32,7 +32,7 @@
         tr: ['Her sakinin bir mizacı vardır (şakacı, huysuz, utangaç, dedikoducu, dindar, sakin); adının yanında yazar.'],
         en: ['Every resident has a temperament (jokey, grumpy, shy, gossipy, devout, calm), shown next to their name.'],
       },
-      rel: ['romance', 'brawl', 'honor'],
+      rel: ['favors', 'families', 'gossip', 'reactions'],
     },
     {
       id: 'romance', cat: 'town', tags: ['romance', 'greet', 'property'],
@@ -112,14 +112,14 @@
       },
       steps: {
         tr: [
-          '**Saloon / cantina**: içki, sıcak yemek (50¢), poker, Yirmi Bir, bilek güreşi, söylenti ({{$:svc.rumor}}), koruma.',
+          '**Saloon / cantina**: içki, sıcak yemek (50¢), poker, Yirmi Bir, dart, bilek güreşi, söylenti ({{$:svc.rumor}}), koruma.',
           '**Genel mağaza / postane**: gazete (10¢); gazeteler kasabaların son gelişmelerini yazar.',
           '**Kilise**: bağış (50¢, onur +3) ve günde bir kez dua.',
           '**Tapu dairesi / ilçe binası**: satılık mülkler, işletmeler, arsalar, tapu ve petrol arazisi. İkisi de olmayan kasabada **Tapu İşleri**’ne şerif, banka ya da mağaza bakar.',
           '**Ahır**: at, tımar, yük arabası, posta arabası ve nakliyeciler.',
         ],
         en: [
-          '**Saloon / cantina**: drinks, hot meals (50¢), poker, blackjack, arm wrestling, rumors ({{$:svc.rumor}}), bodyguards.',
+          '**Saloon / cantina**: drinks, hot meals (50¢), poker, blackjack, darts, arm wrestling, rumors ({{$:svc.rumor}}), bodyguards.',
           '**General store / post office**: newspapers (10¢), which report what is happening to the towns.',
           '**Church**: donations (50¢, +3 honor) and a daily prayer.',
           '**Land office / county office**: properties, businesses, lots, deeds and oil land for sale. In towns with neither, the sheriff, bank or store handles **Deeds**.',
@@ -216,6 +216,7 @@
           'Gelişimi kasabanın türü, demiryolu, çevredeki haydutlar ve suçlar etkiler.',
           'Senin işletmelerin ve mülklerin büyüyen kasabayı öne çeker; temizlediğin kamplar ve teslim ettiğin kaçaklar da yardım eder.',
           'Büyüyen kasabaya yeni binalar, taş sokaklar ve elektrik gelir; gerileyende dükkânlar tahta perdeyle kapanır.',
+          'Binalar da tek tek gelişir: yıpranmış, sade, boyalı, tuğla, iki katlı, şehir binası. Çalışma birkaç gün sürer, cepheye iskele kurulur.',
           '**Günlük → Kasabalar** her kasabanın durumunu ve son gelişmeleri gösterir.',
         ],
         en: [
@@ -223,6 +224,7 @@
           'Growth depends on the town’s type, the railroad, nearby bandits and crime.',
           'Your businesses and property help a growing town along; clearing camps and turning in outlaws helps too.',
           'Growing towns get new buildings, paved streets and electricity; in declining ones shops get boarded up.',
+          'Buildings improve one by one too: weathered, plain, painted, brick, two storeys, city building. The work takes a few days behind scaffolding.',
           '**Journal → Towns** shows each town’s state and the latest developments.',
         ],
       },
@@ -230,7 +232,7 @@
         tr: ['Gazeteler ve gazeteci çocuk kasabalardaki gelişmeleri duyurur.'],
         en: ['Newspapers and the paperboy announce what is happening in each town.'],
       },
-      rel: ['services', 'business', 'train'],
+      rel: ['mayor', 'fair', 'services', 'business'],
     },
     {
       id: 'club', cat: 'town', tags: ['club', 'gamble', 'influence'],
@@ -378,20 +380,20 @@
       },
       steps: {
         tr: [
-          '**FPS Göster** (Ayarlar → Genel) kare sayısını yazar.',
+          '**FPS Göster** (Ayarlar → Genel) kare sayısını yazar. Telefon 30’da kalıyorsa Düşük Güç Modu’nu kapat ve soğumasını bekle.',
           '**Güneş Gölgeleri**’ni Düşük’e almak ve **Parçacıklar**’ı azaltmak kalabalık yerlerde rahatlatır.',
           '**Kare Hızı Sınırı** (Sınırsız, 144, 120, 60, 30): 60’ı tutturamayan bilgisayarda 30, dalgalanan kare hızından daha akıcı görünür.',
           '**Yumuşatma** (Kapalı, Hafif, Güçlü) kenarları yumuşatır; Kapalı keskin piksel görünümüdür.',
           'Dizüstünde Windows’ta Ayarlar → Sistem → Ekran → Grafik’ten oyuna güçlü kartı seçtir. Linux’ta Steam başlatma seçeneği: prime-run %command%.',
-          'Telefonda oyun Orta seviyeyle ve 60 karede açılır; uzun süre yavaş kalırsa seviyesi kendiliğinden iner.',
+          'Telefonda oyun Orta seviyeyle ve 60 karede açılır. Yavaşlarsa çizim geçici olarak hafifler, rahatlayınca geri gelir; ayarların değişmez.',
         ],
         en: [
-          '**Show FPS** (Settings → General) displays the frame rate.',
+          '**Show FPS** (Settings → General) displays the frame rate. If a phone is stuck at 30, turn off Low Power Mode and let it cool down.',
           'Setting **Sun Shadows** to Low and lowering **Particles** helps in crowded places.',
           '**Frame Rate Limit** (Unlimited, 144, 120, 60, 30): on a PC that cannot hold 60, a steady 30 looks smoother than a fluctuating frame rate.',
           '**Smoothing** (Off, Light, Strong) softens edges; Off keeps the crisp pixel look.',
           'On a Windows laptop, assign the strong GPU via Settings → System → Display → Graphics. On Linux use the Steam launch option prime-run %command%.',
-          'On a phone the game starts on Medium at 60 frames per second; if it stays slow for a while the level lowers itself.',
+          'On a phone the game starts on Medium at 60 frames per second. If it slows down, drawing gets lighter for a while and then recovers; your settings do not change.',
         ],
       },
       tips: {
@@ -467,7 +469,7 @@
         tr: ['**Günlük → Kasabalar** son vefatları ve kasaba haberlerini gösterir.', 'Mezarlıkların adları: Çamlık, Gün Doğusu, Akşam Tepesi ve İki Selvi.'],
         en: ['**Journal → Towns** lists recent deaths and town news.', 'The cemeteries are Pinewood, Sunrise, Evening Hill and Twin Cypress.'],
       },
-      rel: ['townlife', 'death', 'honor'],
+      rel: ['ceremonies', 'townlife', 'death'],
     },
     {
       id: 'townlife', cat: 'town', tags: ['schedule', 'shop', 'town', 'news'],
@@ -499,7 +501,7 @@
         tr: ['Kasabalı senden hoşlanmıyorsa ya da maskeliysen planını anlatmaz.'],
         en: ['A townsperson who dislikes you, or sees you masked, will not tell you their plans.'],
       },
-      rel: ['social', 'towns', 'memorials'],
+      rel: ['families', 'social', 'towns', 'memorials'],
     },
   ];
   if (typeof module === 'object' && module.exports) module.exports = A;

@@ -222,12 +222,14 @@
       steps: {
         tr: [
           'Yaşlanma hızı: Yavaş (yıl {{#:c.LIFE_PACES.0.dpy}} gün), Normal ({{#:c.LIFE_PACES.1.dpy}} gün), Hızlı ({{#:c.LIFE_PACES.2.dpy}} gün).',
+          'Eski kayıtlarda yaşın ve mevsim yerinde kalır; yeni yıl uzunluğu sıradaki yılbaşında başlar.',
           'Oyun {{#:c.START_YEAR}} yılında başlar; dünya ve kasabalar yıllar içinde değişir.',
           'Uyurken zaman hızlı akar; açlık ve susuzluk uykuda yarı hızda azalır.',
           'Saat ve hava sağ üstteki gün kadranındadır.',
         ],
         en: [
           'Aging pace: Slow (a year is {{#:c.LIFE_PACES.0.dpy}} days), Normal ({{#:c.LIFE_PACES.1.dpy}} days), Fast ({{#:c.LIFE_PACES.2.dpy}} days).',
+          'In older saves your age and the season stay as they were; the new year length starts at the next New Year.',
           'The game starts in {{#:c.START_YEAR}}; the world and its towns change over the years.',
           'Time flies while you sleep; hunger and thirst drop at half speed in your sleep.',
           'The clock and weather are on the day dial in the top-right corner.',

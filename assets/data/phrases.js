@@ -255,8 +255,56 @@
       en: 'I want to sell stuff|who buys items|sell stolen goods|why do shops pay so little|get a discount|how do I shop|where do I sell jewelry|the shop will not buy it|haggle',
     },
     gambling: {
-      tr: 'en iyi poker eli|full house nedir|blöf yapmak|kaç kart alayım|poker nasıl oynanır|kumar oynamak|kart oynamak|blackjack kuralları|21 oynamak|bilek güreşi yapmak|bilardo oynamak|bahis oynamak|kumarda kazanmak|poker kuralları|kumarhane nerede|saloonda ne yapılır|para basmak kumarla|zar atmak|flop ne demek',
-      en: 'best poker hand|what beats a flush|how to bluff|how do I play poker|play cards|blackjack rules|arm wrestling|play pool|win at gambling|poker rules|where can I gamble|place a bet',
+      tr: 'kumar oynamak|kart oynamak|bilek güreşi yapmak|bahis oynamak|kumarda kazanmak|kumarhane nerede|saloonda ne yapılır|para basmak kumarla|zar atmak|oyun masaları nerede|hangi mini oyunlar var|mini oyun|saloonda ne oynanır',
+      en: 'play cards|arm wrestling|win at gambling|where can I gamble|place a bet|what mini games are there|minigames|what can I play in the saloon',
+    },
+    poker: {
+      tr: 'en iyi poker eli|full house nedir|blöf yapmak|kaç kart alayım|poker nasıl oynanır|poker kuralları|flop ne demek|texas holdem oynamak|pot nedir|büyük kör ne|floş mu kare mi büyük|hangi el daha güçlü|all in yapmak|pokerde el sıralaması',
+      en: 'best poker hand|what beats a flush|how to bluff|how do I play poker|poker rules|texas holdem rules|what is the big blind|order of poker hands|go all in|what is the flop',
+    },
+    blackjack: {
+      tr: 'blackjack kuralları|21 oynamak|yirmi bir nasıl oynanır|krupiye kaçta durur|çiftleri bölmek|ikiye katlamak|sigorta almalı mıyım|blackjack kaç öder',
+      en: 'blackjack rules|how do I play twenty one|when does the dealer stand|split my pair|double down|should I take insurance|what does blackjack pay',
+    },
+    billiards: {
+      tr: 'bilardo oynamak|bilardo kuralları|topu sokamıyorum|bilardoda nasıl vurulur|falso vermek|siyah topu sokmak|bilardo masası nerede|istaka nasıl çekilir|8 top oynamak',
+      en: 'play pool|pool rules|how do I shoot in billiards|put spin on the ball|pocket the black ball|where is a pool table|play 8 ball',
+    },
+    darts: {
+      tr: 'dart oynamak|dart tahtası nerede|dart kuralları|dartta nişan titriyor|301 nasıl oynanır|dart atmak|dartta nasıl kazanılır',
+      en: 'play darts|where is a dartboard|darts rules|my aim shakes in darts|how do I play 301|win at darts|throw darts',
+    },
+    families: {
+      tr: 'kasabalıların çocuğu var mı|kimin çocuğu|kasabalılar evlenir mi|bebek doğdu|ihtiyarlar ölür mü|kasabalı yaşlandı|dükkan oğluna kaldı|babasını öldürdüm|ailesi benden nefret ediyor|bu kişinin karısı kim|npc yaşlanıyor mu|npc aileleri|dükkan sahibi emekli oldu|kasabada kim kimin akrabası',
+      en: 'do npcs have families|do npcs age|a baby was born|do old people die|the shop went to the son|I killed his father|his family hates me|who is her husband|who is related to whom|do townsfolk get married|shopkeeper retired|npc families',
+    },
+    ceremonies: {
+      tr: 'düğüne davet edildim|düğün nerede|düğün hediyesi vermek|kasabada düğün var|cenazeye gitmek|cenaze kaçta|kilisede tören var|düğünü kaçırdım|gelini tebrik etmek|düğüne geç kaldım',
+      en: 'invited to a wedding|where is the wedding|give a wedding gift|there is a wedding in town|go to a funeral|what time is the funeral|I missed the wedding|congratulate the bride|ceremony at the church',
+    },
+    gossip: {
+      tr: 'herkes yaptığımı biliyor|hakkımda konuşuyorlar|adım nasıl temizlenir|haberler nasıl yayılıyor|öteki kasabada da biliyorlar|kasabada ne konuşuluyor|dedikodu ne zaman unutulur|cinayeti kim duydu|namım yayıldı|insanlar beni nereden tanıyor',
+      en: 'everyone knows what I did|they are talking about me|how does news travel|they know about it in the next town too|when do people forget|who heard about the murder|my reputation spread|how do people know me|town gossip',
+    },
+    favors: {
+      tr: 'komşu benden bir şey istedi|atı kaçmış getirmem lazım|kaçan at benden kaçıyor|at ürküyor yakalayamıyorum|ilaç götürmek|doktordan ilaç almak|borçlu para vermiyor|alacağını toplamak|ricadan vazgeçmek|birine iyilik yapmak|dükkanda indirim kazanmak|tanıklık ne işe yarar',
+      en: 'a neighbor wants something|bring back his horse|the runaway horse keeps running from me|deliver medicine|pick up medicine from the doctor|he will not pay the debt|collect money for someone|back out of a favor|do someone a favor|get a discount at a shop|what does the alibi do',
+    },
+    fair: {
+      tr: 'panayıra gitmek|panayır hangi kasabada|at yarışına yazılmak|yarışı kazanamıyorum|yarışta ne kadar ödül var|bando çalıyor|yarış saat kaçta|turnuvaya katılmak|haritadaki at nalı ne|festival var mı|şenlik',
+      en: 'go to the fair|which town has the fair|sign up for the race|I cannot win the race|how much is the race prize|what time is the race|enter a tournament|what is the horseshoe on the map|is there a festival',
+    },
+    townfire: {
+      tr: 'ev yanıyor|yangın çıktı|yangını söndüremiyorum|kovayı nereden dolduracağım|su dökmek|çanlar çalıyor|evi kurtarmak|bina yandı|kasabada yangın var|itfaiye|evim yanar mı|yanan bina yeniden yapılır mı',
+      en: 'a house is on fire|I cannot put out the fire|where do I fill the bucket|throw water|the bells are ringing|save the house|the building burned down|there is a fire in town|can my house burn down|will they rebuild the house',
+    },
+    mayor: {
+      tr: 'başkan olmak istiyorum|aday olmak|seçime katılmak|oy kullanmak|seçimi kazanmak|vergiyi değiştirmek|kasabaya okul yaptırmak|şerif yardımcısı artırmak|belediye kasası|görevden alındım|başkanlıktan istifa|seçim konuşması yapmak|adayı desteklemek|kasabayı yönetmek',
+      en: 'I want to be mayor|run for mayor|join the election|cast my vote|win the election|change the tax|build a school in town|hire more deputies|town treasury|I was removed from office|resign as mayor|give an election speech|support a candidate|run the town',
+    },
+    reactions: {
+      tr: 'insanlar neden kaçıyor|silah çekince ne yaparlar|adam ellerini kaldırdı|neden yere eğildiler|npc yumruk sallıyor|npc topallıyor|insanlar neden korkuyor|atım silah sesinden korktu|birine çarptım sendeledi|npc tepkileri',
+      en: 'why are people running|what do they do when I draw|he raised his hands|why did they duck|npc is limping|why are people scared|my horse is scared of gunfire|I bumped into someone|npc reactions|he is shaking his fist',
     },
     duel: {
       tr: 'düello nasıl yapılır|düelloya davet etmek|düelloda ölüyorum|hızlı silah çekmek|birine meydan okumak|düello kazanmak|karşılıklı silah çekme|düelloda ne zaman ateş edeceğim|teke tek',

@@ -22,6 +22,7 @@
           'Çalışan tut: tezgâhtar kuyruğu kısaltır, usta üretimi ve kaliteyi artırır, hamal temizler, bekçi hırsızı caydırır. Emsalinin altında ücret alan gider.',
           'Dükkânında **Tezgâha Geç** dersen siparişleri kendin verirsin; hızlı ve doğru olursan bahşiş ve puan kazanırsın.',
           '**Dükkânı Döşe** ile donanımı kendin yerleştirirsin; donanım işe yarar ama yıpranır.',
+          'Tezgâhta **Binayı Geliştir** cepheyi bir seviye yükseltir: her seviye müşteriyi %5 artırır. En yüksek seviyeyi kasabanın büyüklüğü belirler.',
         ],
         en: [
           'Types for sale: bakery, barber, laundry, butcher, tailor, mill, blacksmith, gunsmith, pharmacy, cantina, stable, general store, lumber mill, saloon, hotel, brewery, wholesale warehouse, gambling hall.',
@@ -30,6 +31,7 @@
           'Hire staff: clerks shorten the line, craftsmen raise output and quality, porters clean, guards deter thieves. Anyone paid below the going rate leaves.',
           'Choose **Mind the Counter** in your shop to fill orders yourself; be quick and correct to earn tips and a better rating.',
           '**Furnish the Shop** lets you place equipment yourself; it does real work but wears out.',
+          '**Improve the Building** at the counter raises the building one level: each level brings 5% more customers. The size of the town sets the highest level.',
         ],
       },
       tips: {

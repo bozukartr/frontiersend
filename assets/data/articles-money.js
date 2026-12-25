@@ -134,27 +134,29 @@
     },
     {
       id: 'gambling', cat: 'money', tags: ['gamble', 'money', 'club'],
-      title: { tr: 'Kumar: poker, Yirmi Bir, bilek güreşi, bilardo', en: 'Gambling: poker, blackjack, arm wrestling, billiards' },
+      title: { tr: 'Kumar ve oyun masaları', en: 'Gambling and table games' },
       chip: { tr: 'Kumar', en: 'Gambling' },
       q: {
-        tr: ['poker nasıl oynanır', 'blackjack nerede', 'bilek güreşi', 'bilardo nasıl oynanır', 'kumar oynamak'],
-        en: ['how to play poker', 'where is blackjack', 'arm wrestling', 'how to play billiards', 'where can I gamble'],
+        tr: ['kumar nerede oynanır', 'saloonda hangi oyunlar var', 'bilek güreşi', 'kumar oynamak', 'kumarda nasıl kazanılır'],
+        en: ['where can I gamble', 'what games are in the saloon', 'arm wrestling', 'gambling', 'how do I win at gambling'],
       },
       a: {
-        tr: 'Saloon, cantina ve kumarhanelerde **poker** ve **Yirmi Bir** oynanır; saloon ve cantinada **bilek güreşi** yapılır. Saint Clement Kulübü’nde yüksek bahisli poker ve **bilardo** vardır.',
-        en: '**Poker** and **blackjack** are played in saloons, cantinas and gambling halls; saloons and cantinas also host **arm wrestling**. The Saint Clement Club offers high-stakes poker and **billiards**.',
+        tr: 'Saloon ve cantinalarda **poker**, **Yirmi Bir**, **dart** ve **bilek güreşi** oynanır; kumarhanede bahisler daha yüksektir. **Bilardo** masası olan salonlarda ve Saint Clement Kulübü’ndedir.',
+        en: 'Saloons and cantinas offer **poker**, **blackjack**, **darts** and **arm wrestling**; gambling halls have higher limits. **Billiards** is played in saloons with a table and at the Saint Clement Club.',
       },
       steps: {
         tr: [
-          'Poker: beş kart çekmeli, üç rakip; giriş 5¢, 10¢ ya da 25¢. En fazla 3 kart değiştirirsin.',
+          'Poker: Texas Hold’em ya da Beş Kart; masada üstten seçilir.',
+          'Yirmi Bir: krupiye 17’de durur, yirmi bir üçe iki öder.',
+          'Dart ve bilardo: {{$:c.DART_BETS.0}}, {{$:c.DART_BETS.1}} ya da {{$:c.DART_BETS.2}} bahis; bahis büyüdükçe rakip ustalaşır.',
           'Bilek güreşi: 25¢ bahis, günde 3 kez.',
-          'Bilardo (yalnız kulüp üyeleri): 7 top, ilk 4 topu sokan kazanır; bahis {{$:c.BILLIARD_BETS.0}}, {{$:c.BILLIARD_BETS.1}} ya da {{$:c.BILLIARD_BETS.2}}.',
           'Kulübün kart odasında bahisler on kat yüksektir.',
         ],
         en: [
-          'Poker: five-card draw against three opponents; antes are 5¢, 10¢ or 25¢. You can swap up to 3 cards.',
+          'Poker: Texas Hold’em or Five-Card Draw; pick one at the top of the table.',
+          'Blackjack: the dealer stands on 17 and a blackjack pays three to two.',
+          'Darts and billiards: {{$:c.DART_BETS.0}}, {{$:c.DART_BETS.1}} or {{$:c.DART_BETS.2}}; the higher the bet, the better the opponent.',
           'Arm wrestling: 25¢ a bout, 3 times a day.',
-          'Billiards (club members only): 7 balls, first to pocket 4 wins; bets are {{$:c.BILLIARD_BETS.0}}, {{$:c.BILLIARD_BETS.1}} or {{$:c.BILLIARD_BETS.2}}.',
           'Stakes in the club’s card room are ten times higher.',
         ],
       },
@@ -162,7 +164,137 @@
         tr: ['**{{n:achievements.gambler}}** başarımı: {{n:achievements.gambler.perk}}.', '**{{n:achievements.arm}}** başarımı: {{n:achievements.arm.perk}}.'],
         en: ['**{{n:achievements.gambler}}** achievement: {{n:achievements.gambler.perk}}.', '**{{n:achievements.arm}}** achievement: {{n:achievements.arm.perk}}.'],
       },
-      rel: ['club', 'duel', 'money'],
+      rel: ['poker', 'blackjack', 'billiards', 'darts', 'club'],
+    },
+    {
+      id: 'poker', cat: 'money', tags: ['poker', 'gamble', 'club'],
+      title: { tr: 'Poker: Texas Hold’em ve Beş Kart', en: 'Poker: Texas Hold’em and Five-Card Draw' },
+      chip: { tr: 'Poker', en: 'Poker' },
+      q: {
+        tr: ['poker nasıl oynanır', 'texas holdem nasıl oynanır', 'hangi el kazanır', 'pokerde kaç kart değiştirilir', 'poker bahsi kaç para'],
+        en: ['how to play poker', 'how to play texas holdem', 'which hand wins', 'how many cards can I swap in poker', 'how much are poker bets'],
+      },
+      a: {
+        tr: 'Kart masasında üç rakiple oynarsın; oyunu üstten seçersin. **Hold’em**’de iki kapalı kartın ve ortadaki beş karttan en iyi beşli kazanır, bahis serbesttir. **Beş Kart**’ta bir kez en çok 3 kart değiştirirsin, bahis sabittir.',
+        en: 'You play three opponents at the card table and choose the game at the top. In **Hold’em** the best five cards out of your two and the five on the table win, with no betting limit. In **Five-Card Draw** you swap up to 3 cards once and bets are fixed.',
+      },
+      steps: {
+        tr: [
+          'Hold’em’de büyük kör {{$:c.HOLDEM.0}}, {{$:c.HOLDEM.1}} ya da {{$:c.HOLDEM.2}}; Beş Kart’ta giriş {{$:c.POKER_ANTES.0}}, {{$:c.POKER_ANTES.1}} ya da {{$:c.POKER_ANTES.2}}.',
+          'Pas, gör ve artır ayrı düğmelerdir; tutar düğmenin üstünde yazar. Hazır artırmalar: yarım pot, pot, hepsi.',
+          'Güçlüden zayıfa: floş ruayal, sıralı floş, kare, ful, renk, sıra, üçlü, iki çift, çift, yüksek kart.',
+          'Elinin adı kartlarının yanında yazar. Çekilince el hızla biter.',
+        ],
+        en: [
+          'The big blind in Hold’em is {{$:c.HOLDEM.0}}, {{$:c.HOLDEM.1}} or {{$:c.HOLDEM.2}}; the ante in Five-Card Draw is {{$:c.POKER_ANTES.0}}, {{$:c.POKER_ANTES.1}} or {{$:c.POKER_ANTES.2}}.',
+          'Fold, call and raise are separate buttons with the amount on them. Quick raises: half pot, pot, all in.',
+          'Strongest to weakest: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card.',
+          'The name of your hand is shown beside your cards. When you fold, the hand finishes quickly.',
+        ],
+      },
+      tips: {
+        tr: ['Rakiplerin huyu ayrıdır: kimi temkinli, kimi gevşek, kimi blöfçü.', 'Kulübün kart odasında Hold’em’in körü {{$:c.HOLDEM_CLUB.0}}, {{$:c.HOLDEM_CLUB.1}} ya da {{$:c.HOLDEM_CLUB.2}}’dir.'],
+        en: ['Opponents have their own habits: some are careful, some loose, some bluff.', 'In the club’s card room the Hold’em big blind is {{$:c.HOLDEM_CLUB.0}}, {{$:c.HOLDEM_CLUB.1}} or {{$:c.HOLDEM_CLUB.2}}.'],
+      },
+      rel: ['gambling', 'blackjack', 'club'],
+    },
+    {
+      id: 'blackjack', cat: 'money', tags: ['blackjack', 'gamble'],
+      title: { tr: 'Yirmi Bir (blackjack)', en: 'Blackjack' },
+      chip: { tr: 'Yirmi Bir', en: 'Blackjack' },
+      q: {
+        tr: ['blackjack nasıl oynanır', 'yirmi bir kuralları', 'blackjackte bölme nedir', 'sigorta nedir', 'blackjack en yüksek bahis'],
+        en: ['how to play blackjack', 'blackjack rules', 'what is splitting in blackjack', 'what is insurance in blackjack', 'highest blackjack bet'],
+      },
+      a: {
+        tr: 'Fişlere dokunarak bahsini koy ve 21’i aşmadan krupiyeyi geç. Krupiye 17’de durur. İki kartla **21** bahsin bir buçuk katını kazandırır.',
+        en: 'Tap the chips to bet and beat the dealer without going over 21. The dealer stands on 17. **21** with two cards wins one and a half times your bet.',
+      },
+      steps: {
+        tr: [
+          '**İkiye katla**: bahsin iki katına çıkar, bir kart daha alır ve durursun.',
+          '**Böl**: aynı değerde iki kartı ayrı ellere ayırırsın; en çok dört el olur.',
+          '**Sigorta**: krupiyenin açık kartı assa önerilir, tutarsa ikiye bir öder.',
+          'En yüksek bahis: saloon ve cantinada {{$:c.BJ_LIMITS.saloon.max}}, kumarhanede {{$:c.BJ_LIMITS.gambling.max}}, kulüpte {{$:c.BJ_LIMITS.club.max}}.',
+        ],
+        en: [
+          '**Double**: double your bet, take one more card and stand.',
+          '**Split**: turn two cards of equal value into separate hands, up to four.',
+          '**Insurance**: offered when the dealer shows an ace; pays two to one if it hits.',
+          'Highest bet: {{$:c.BJ_LIMITS.saloon.max}} in saloons and cantinas, {{$:c.BJ_LIMITS.gambling.max}} in gambling halls, {{$:c.BJ_LIMITS.club.max}} at the club.',
+        ],
+      },
+      tips: {
+        tr: ['Bahsin sonraki elde aynı kalır, bir tuşla yeniden dağıtılır.'],
+        en: ['Your bet stays for the next hand; one press deals again.'],
+      },
+      rel: ['gambling', 'poker', 'club'],
+    },
+    {
+      id: 'billiards', cat: 'money', tags: ['billiards', 'gamble', 'club'],
+      title: { tr: 'Bilardo: 8 Top ve Kısa Oyun', en: 'Billiards: 8-Ball and the Short Game' },
+      chip: { tr: 'Bilardo', en: 'Billiards' },
+      q: {
+        tr: ['bilardo nasıl oynanır', 'bilardoda falso nasıl verilir', 'bilardo nerede oynanır', 'siyah top ne zaman sokulur', 'bilardoda faul nedir'],
+        en: ['how to play billiards', 'how to put spin on the cue ball', 'where is billiards', 'when do I pocket the 8 ball', 'what is a foul in billiards'],
+      },
+      a: {
+        tr: 'İki oyun vardır. **8 Top**: düz ya da çizgili takımını bitir, sonra siyahı sok. **Kısa Oyun**: ilk dört topu sokan kazanır. Bahis salonda {{$:c.BILLIARD_SALOON.0}}–{{$:c.BILLIARD_SALOON.2}}, kulüpte {{$:c.BILLIARD_BETS.0}}–{{$:c.BILLIARD_BETS.2}}; kazanan iki katını alır.',
+        en: 'There are two games. **8-Ball**: clear your solids or stripes, then pocket the black. **Short Game**: first to pocket four wins. Bets are {{$:c.BILLIARD_SALOON.0}}–{{$:c.BILLIARD_SALOON.2}} in saloons and {{$:c.BILLIARD_BETS.0}}–{{$:c.BILLIARD_BETS.2}} at the club; the winner takes double.',
+      },
+      steps: {
+        tr: [
+          'Farede imleç nişan alır; basılı tutup geri çekince güç dolar, bırakınca vurulur. İleri itersen vazgeçersin.',
+          'Telefonda parmağın nişanı ince ince çevirir, istakayı aşağı çekip bırakırsın.',
+          'Beyaz topun resminden **falso** ver: üstten vuruş izletir, alttan vuruş geri çeker, yandan vuruş banttan açılır.',
+          'Beyaz deliğe düşerse ya da yanlış topa değerse fauldür; rakip beyazı istediği yere koyar.',
+          'Siyahı erken ya da beyazla birlikte sokan kaybeder.',
+        ],
+        en: [
+          'With a mouse the cursor aims; hold and pull back to build power, release to shoot. Push forward to cancel.',
+          'On a phone your finger turns the aim finely, and you pull the cue down and let go.',
+          'Set **spin** on the picture of the cue ball: high follows, low draws back, side opens the angle off the cushion.',
+          'It is a foul if the cue ball drops or touches the wrong ball first; the opponent then places it anywhere.',
+          'Pocket the black early, or together with the cue ball, and you lose.',
+        ],
+      },
+      tips: {
+        tr: ['Oyun ortasında kalkarsan bahsi kaybedersin.'],
+        en: ['Leave in the middle of a game and you lose the bet.'],
+      },
+      rel: ['gambling', 'darts', 'club'],
+    },
+    {
+      id: 'darts', cat: 'money', tags: ['darts', 'gamble', 'fair'],
+      title: { tr: 'Dart', en: 'Darts' },
+      chip: { tr: 'Dart', en: 'Darts' },
+      q: {
+        tr: ['dart nasıl oynanır', 'dart nerede oynanır', '301 nedir', 'dartta nasıl nişan alınır', 'saat turu nedir'],
+        en: ['how to play darts', 'where can I play darts', 'what is 301', 'how do I aim in darts', 'what is around the clock'],
+      },
+      a: {
+        tr: 'Saloon, kumarhane ve cantinaların duvarındaki tahtada bir müşteriyle oynarsın. **Basılı tut**: halka küçülür. En küçükken bırak; çok beklersen elin yorulur, halka yeniden büyür.',
+        en: 'Play a patron at the board on the wall of saloons, gambling halls and cantinas. **Hold**: the ring shrinks. Release when it is smallest; wait too long and your hand tires and the ring grows again.',
+      },
+      steps: {
+        tr: [
+          '**301**: 301’den geriye say, tam sıfıra ilk inen kazanır. Fazla gelen tur silinir.',
+          '**Sayı Toplama**: beş turda en çok toplayan kazanır.',
+          '**Saat Turu**: 1’den 12’ye kadar sırayla vur.',
+          'Bahis {{$:c.DART_BETS.0}}, {{$:c.DART_BETS.1}} ya da {{$:c.DART_BETS.2}}; bahis büyüdükçe rakip ustalaşır.',
+        ],
+        en: [
+          '**301**: count down from 301; the first to hit exactly zero wins. A turn that goes over does not count.',
+          '**High Score**: the highest total after five rounds wins.',
+          '**Around the Clock**: hit 1 to 12 in order.',
+          'Bets are {{$:c.DART_BETS.0}}, {{$:c.DART_BETS.1}} or {{$:c.DART_BETS.2}}; the higher the bet, the better the opponent.',
+        ],
+      },
+      tips: {
+        tr: ['Sarhoşken halka büyür.', 'Panayırda {{$:c.FAIR.CUP}} ödüllü dart turnuvası olur.'],
+        en: ['The ring is larger when you are drunk.', 'Fairs hold a darts tournament with a {{$:c.FAIR.CUP}} prize.'],
+      },
+      rel: ['gambling', 'billiards', 'fair', 'drunk'],
     },
     {
       id: 'duel', cat: 'money', tags: ['duel', 'shoot', 'weapon'],

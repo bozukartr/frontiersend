@@ -307,7 +307,7 @@
   /* ================= 9. finalden sonra ================= */
   ch('after', ['Finalden sonra', 'After the ending'],
     ['Silas’la geçen zaman, son kış ve hikâyeyi yarım bırakırsan olanlar.', 'Your time with Silas, the last winter, and what happens if you leave the story unfinished.'],
-    { tr: ['finalden sonra ne oluyor', 'hikaye bitince ne olur', 'silasın son kışı', 'silas dükkanıma geliyor'], en: ['what happens after the ending', 'what happens when the story is over', 'the last winter of silas', 'silas comes to my store'] },
+    { tr: ['finalden sonra ne oluyor', 'hikaye bitince ne olur', 'silasın son kışı', 'silas dükkanıma geliyor', 'tek hayatta ölünce ne oluyor', 'cenaze sinematiği'], en: ['what happens after the ending', 'what happens when the story is over', 'the last winter of silas', 'silas comes to my store', 'what happens if I die on one life', 'funeral cutscene'] },
     [
       { h: ['Akşamlar', 'Evenings'] },
       { p: ['Silas artık her gece ateşinin başındadır. **Yanına Otur** dersen bir saat geçer, +14 enerji alır ve ısınırsın. Arada bir konuşur: “Bu akşam sıcak. Kahve yine kötü.” “Aşağıda ışıkların yanıyor. Saydım.” “Anlatacak bir şey yoksa susalım. O da iyidir.”', 'Silas is at his fire every night now. **Sit beside Him** and an hour passes, you gain 14 energy and warm up. Now and then he speaks: “Warm tonight. The coffee\'s still bad.” “Your lights are on down there. I counted them.” “If there\'s nothing to tell, let\'s be quiet. That\'s good too.”'] },
@@ -334,6 +334,10 @@
       { p: ['1906’ya kadar ateşin başına oturmazsan Silas ölür ve postadan bir paket gelir: teneke bir kupa ve kapalı bir mektup. Mektubu açabilir, açmadan saklayabilir ya da yakabilirsin.', 'If you haven’t sat down at the fire by 1906, Silas dies and a parcel comes in the mail: a tin cup and a sealed letter. You can open the letter, keep it sealed or burn it.'] },
       { paper: 'son' },
       { note: 'paket' },
+      { h: ['Tek Hayat’ta erken ölürsen', 'If you die early on One Life'] },
+      { im: 'cenaze' },
+      { p: ['Zorluk **Tek Hayat** ise ve finalden önce ölürsen, ölüm ekranından önce on üç saniyelik bir film oynar. Ailen ve seni sevenler mezarının başındadır; kimsen yoksa yalnız papaz gelir. Silas uzakta, atının yanında bekler. Herkes gidince şapkasını çıkarıp diz çöker ve taşının üstüne bir çakıl bırakır. Ölen çocuğuna yine senden söz eder, onu sana emanet eder.', 'If the difficulty is **One Life** and you die before the ending, a thirteen-second film plays before the death screen. Your family and the people who liked you stand at your grave; if you have nobody, only the priest comes. Silas waits far off beside his horse. When everyone has gone he takes off his hat, kneels and leaves a pebble on your stone. He speaks to his dead child about you once more, and asks you to look after the little one.'] },
+      { p: ['Finalden sonra ya da Silas senden önce öldüyse bu film oynamaz.', 'The film does not play after the ending, or if Silas died before you.'] },
     ]);
 
   /* ================= 10. uzaktan gelen ses ================= */
