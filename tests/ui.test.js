@@ -196,6 +196,8 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
         const say = (t) => p.evaluate(async (t) => { const v = document.querySelector('#ch-movie video'), b = document.querySelector('.mv-s'), w = () => new Promise(r => setTimeout(r, 250)); v.currentTime = t; for (let i = 0; i < 24 && (v.seeking || !b.textContent); i++) await w(); return [b.textContent, getComputedStyle(b).display, [...v.textTracks].map(x => x.mode).join()]; }, t);
         await p.setViewportSize({ width: 390, height: 844 }); let s = await say(763);
         ok(/pişmanlığımdan utanıyorum/.test(s[0]) && s[1] === 'block' && s[2] === 'hidden,disabled', 'telefonda altyazı satırı: ' + s.join(' | '));
+        s = await p.evaluate(async () => { const v = document.querySelector('#ch-movie video'), b = document.querySelector('.mv-s'), w = () => new Promise(r => setTimeout(r, 300)), o = []; v.textTracks[0].mode = 'disabled'; await w(); o.push(getComputedStyle(b).display); v.textTracks[0].mode = 'showing'; await w(); o.push(getComputedStyle(b).display, v.textTracks[0].mode); return o; });
+        ok(s.join() === 'none,block,hidden', 'altyazı menüden kapatılıp açılır: ' + s.join());
         await p.setViewportSize({ width: 1280, height: 800 }); s = await p.evaluate(async () => { await new Promise(r => setTimeout(r, 300)); return [document.querySelector('.mv-s').textContent, document.querySelector('#ch-movie video').textTracks[0].mode]; });
         ok(s[0] === '' && s[1] === 'showing', 'geniş ekranda altyazı görüntünün üstünde: ' + s.join(' | '));
       }
